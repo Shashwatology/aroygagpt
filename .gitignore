@@ -1,0 +1,14 @@
+/.local/
+/.gradle/
+/.kotlin/
+/local.properties
+**/build/
+**/.cxx/
+.idea/
+*.iml
+*.jks
+*.keystore
+*.litertlm
+*.safetensors
+__pycache__/
+.env
