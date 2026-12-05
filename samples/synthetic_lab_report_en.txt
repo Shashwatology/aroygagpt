@@ -1,0 +1,10 @@
+SYNTHETIC LABORATORY REPORT (DEVELOPMENT SAMPLE - NOT A REAL PATIENT)
+Patient: Synthetic Sample A
+Date: 2026-12-04
+
+Hemoglobin  12.9 g/dL (12.0-15.5)
+Fasting Glucose  94 mg/dL (70-99)
+Total Cholesterol  182 mg/dL (125-200)
+Platelet Count  245 x10^9/L (150-400)
+
+Notes: Reference intervals vary across laboratories. Discuss results with your clinician.

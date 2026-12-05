@@ -1,0 +1,53 @@
+{
+  "algorithm": "multinomial_logistic_regression_char_trigram",
+  "training_rows": 300,
+  "topic_count": 10,
+  "selected_l2": 0.001,
+  "cross_validation_5fold": {
+    "0.001": {
+      "correct": 237,
+      "total": 300,
+      "accuracy": 0.79
+    },
+    "0.003": {
+      "correct": 237,
+      "total": 300,
+      "accuracy": 0.79
+    },
+    "0.01": {
+      "correct": 237,
+      "total": 300,
+      "accuracy": 0.79
+    }
+  },
+  "evaluation": {
+    "en": {
+      "correct": 7,
+      "total": 7
+    },
+    "hi": {
+      "correct": 7,
+      "total": 7
+    },
+    "mr": {
+      "correct": 7,
+      "total": 7
+    }
+  },
+  "errors": [],
+  "extended_evaluation": {
+    "en": {
+      "correct": 20,
+      "total": 20
+    },
+    "hi": {
+      "correct": 20,
+      "total": 20
+    },
+    "mr": {
+      "correct": 20,
+      "total": 20
+    }
+  },
+  "extended_errors": []
+}

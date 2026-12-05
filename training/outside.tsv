@@ -1,0 +1,18 @@
+train	en	Please rewrite my CV
+train	en	Convert a PDF to a spreadsheet
+train	en	How do I open a bank account?
+train	hi	रेलगाड़ी की टिकट चाहिए
+train	hi	कविता लिखने में मदद करो
+train	hi	शेयर की आज की कीमत
+train	mr	नवीन मोबाईल कितीला मिळेल?
+train	mr	उद्या कोणता सामना आहे?
+train	mr	पाकिटाचा रंग निवडा
+dev	en	How do I tune a guitar?
+dev	hi	बस का किराया कितना है?
+dev	mr	सुट्टीची तारीख काय?
+test	en	Write a job application
+test	en	Fix my broken bicycle chain
+test	hi	मेरे ईमेल का जवाब लिखें
+test	hi	क्रिकेट का स्कोर बताओ
+test	mr	हे चित्र रंगवा
+test	mr	परीक्षेचे वेळापत्रक दाखवा
