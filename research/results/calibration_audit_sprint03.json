@@ -1,0 +1,357 @@
+{
+  "important_claim_boundary": "Temperature T=0.300 was fitted on prospective_dev.tsv for closed-set topic routing probability ONLY; these calibrated confidences do NOT measure clinical answer correctness.",
+  "fitted_on_prospective_dev": {
+    "temp": 0.3,
+    "dev_nll": 0.301,
+    "summary": {
+      "n": 75,
+      "accuracy": 0.9067,
+      "raw_ece_uniform10": 0.5319,
+      "cal_ece_uniform10": 0.0688,
+      "raw_ece_quantile5": 0.5319,
+      "cal_ece_quantile5": 0.0165,
+      "mean_raw_nll": 1.1532,
+      "mean_cal_nll": 0.301
+    }
+  },
+  "transfer_to_locked_test": {
+    "overall": {
+      "n": 75,
+      "accuracy": 0.9467,
+      "raw_ece_uniform10": 0.537,
+      "cal_ece_uniform10": 0.0538,
+      "raw_ece_quantile5": 0.537,
+      "cal_ece_quantile5": 0.0378,
+      "mean_raw_nll": 1.0732,
+      "mean_cal_nll": 0.2071
+    },
+    "by_language": {
+      "en": {
+        "n": 25,
+        "accuracy": 0.96,
+        "raw_ece_uniform10": 0.6252,
+        "cal_ece_uniform10": 0.1028,
+        "raw_ece_quantile5": 0.6252,
+        "cal_ece_quantile5": 0.1028,
+        "mean_raw_nll": 1.2747,
+        "mean_cal_nll": 0.1975
+      },
+      "hi": {
+        "n": 25,
+        "accuracy": 0.96,
+        "raw_ece_uniform10": 0.4984,
+        "cal_ece_uniform10": 0.0976,
+        "raw_ece_quantile5": 0.4984,
+        "cal_ece_quantile5": 0.0378,
+        "mean_raw_nll": 0.9583,
+        "mean_cal_nll": 0.235
+      },
+      "mr": {
+        "n": 25,
+        "accuracy": 0.92,
+        "raw_ece_uniform10": 0.4874,
+        "cal_ece_uniform10": 0.0845,
+        "raw_ece_quantile5": 0.4874,
+        "cal_ece_quantile5": 0.0447,
+        "mean_raw_nll": 0.9867,
+        "mean_cal_nll": 0.1887
+      }
+    }
+  },
+  "transfer_to_prospective_challenge": {
+    "overall": {
+      "n": 129,
+      "accuracy": 0.8217,
+      "raw_ece_uniform10": 0.4671,
+      "cal_ece_uniform10": 0.0724,
+      "raw_ece_quantile5": 0.4671,
+      "cal_ece_quantile5": 0.0598,
+      "mean_raw_nll": 1.3577,
+      "mean_cal_nll": 0.6668
+    },
+    "by_language": {
+      "en": {
+        "n": 59,
+        "accuracy": 0.7966,
+        "raw_ece_uniform10": 0.4514,
+        "cal_ece_uniform10": 0.0874,
+        "raw_ece_quantile5": 0.4514,
+        "cal_ece_quantile5": 0.083,
+        "mean_raw_nll": 1.3879,
+        "mean_cal_nll": 0.6534
+      },
+      "hi": {
+        "n": 29,
+        "accuracy": 0.8276,
+        "raw_ece_uniform10": 0.4262,
+        "cal_ece_uniform10": 0.1151,
+        "raw_ece_quantile5": 0.4208,
+        "cal_ece_quantile5": 0.0916,
+        "mean_raw_nll": 1.1352,
+        "mean_cal_nll": 0.5437
+      },
+      "mr": {
+        "n": 41,
+        "accuracy": 0.8537,
+        "raw_ece_uniform10": 0.5434,
+        "cal_ece_uniform10": 0.1162,
+        "raw_ece_quantile5": 0.5224,
+        "cal_ece_quantile5": 0.0875,
+        "mean_raw_nll": 1.4714,
+        "mean_cal_nll": 0.7733
+      }
+    },
+    "by_topic": {
+      "allergy": {
+        "n": 5,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.572,
+        "cal_ece_uniform10": 0.008,
+        "raw_ece_quantile5": 0.572,
+        "cal_ece_quantile5": 0.008,
+        "mean_raw_nll": 0.8979,
+        "mean_cal_nll": 0.008
+      },
+      "anemia": {
+        "n": 5,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.4359,
+        "cal_ece_uniform10": 0.0028,
+        "raw_ece_quantile5": 0.4359,
+        "cal_ece_quantile5": 0.0028,
+        "mean_raw_nll": 0.6229,
+        "mean_cal_nll": 0.0028
+      },
+      "antibiotics": {
+        "n": 5,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.2795,
+        "cal_ece_uniform10": 0.0001,
+        "raw_ece_quantile5": 0.2795,
+        "cal_ece_quantile5": 0.0001,
+        "mean_raw_nll": 0.3316,
+        "mean_cal_nll": 0.0001
+      },
+      "asthma": {
+        "n": 4,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.4687,
+        "cal_ece_uniform10": 0.001,
+        "raw_ece_quantile5": 0.4687,
+        "cal_ece_quantile5": 0.001,
+        "mean_raw_nll": 0.6431,
+        "mean_cal_nll": 0.001
+      },
+      "careguidance": {
+        "n": 4,
+        "accuracy": 0.25,
+        "raw_ece_uniform10": 0.3688,
+        "cal_ece_uniform10": 0.6277,
+        "raw_ece_quantile5": 0.3688,
+        "cal_ece_quantile5": 0.6277,
+        "mean_raw_nll": 2.0428,
+        "mean_cal_nll": 1.8858
+      },
+      "cholesterol": {
+        "n": 4,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.4485,
+        "cal_ece_uniform10": 0.0763,
+        "raw_ece_quantile5": 0.4485,
+        "cal_ece_quantile5": 0.0763,
+        "mean_raw_nll": 0.6631,
+        "mean_cal_nll": 0.0907
+      },
+      "cough": {
+        "n": 5,
+        "accuracy": 0.8,
+        "raw_ece_uniform10": 0.5694,
+        "cal_ece_uniform10": 0.1656,
+        "raw_ece_quantile5": 0.6639,
+        "cal_ece_quantile5": 0.3515,
+        "mean_raw_nll": 1.6439,
+        "mean_cal_nll": 0.5307
+      },
+      "diabetes": {
+        "n": 9,
+        "accuracy": 0.6667,
+        "raw_ece_uniform10": 0.6092,
+        "cal_ece_uniform10": 0.2759,
+        "raw_ece_quantile5": 0.3988,
+        "cal_ece_quantile5": 0.2896,
+        "mean_raw_nll": 1.8328,
+        "mean_cal_nll": 2.08
+      },
+      "diarrhea": {
+        "n": 5,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.6338,
+        "cal_ece_uniform10": 0.0257,
+        "raw_ece_quantile5": 0.6338,
+        "cal_ece_quantile5": 0.0257,
+        "mean_raw_nll": 1.0942,
+        "mean_cal_nll": 0.0265
+      },
+      "fever": {
+        "n": 13,
+        "accuracy": 0.5385,
+        "raw_ece_uniform10": 0.3602,
+        "cal_ece_uniform10": 0.282,
+        "raw_ece_quantile5": 0.3464,
+        "cal_ece_quantile5": 0.2365,
+        "mean_raw_nll": 2.0814,
+        "mean_cal_nll": 1.7727
+      },
+      "firstaid": {
+        "n": 4,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.8344,
+        "cal_ece_uniform10": 0.3302,
+        "raw_ece_quantile5": 0.8344,
+        "cal_ece_quantile5": 0.3302,
+        "mean_raw_nll": 1.8619,
+        "mean_cal_nll": 0.4632
+      },
+      "headache": {
+        "n": 5,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.6766,
+        "cal_ece_uniform10": 0.0274,
+        "raw_ece_quantile5": 0.6766,
+        "cal_ece_quantile5": 0.0274,
+        "mean_raw_nll": 1.1861,
+        "mean_cal_nll": 0.0281
+      },
+      "hydration": {
+        "n": 6,
+        "accuracy": 0.5,
+        "raw_ece_uniform10": 0.3072,
+        "cal_ece_uniform10": 0.3115,
+        "raw_ece_quantile5": 0.3884,
+        "cal_ece_quantile5": 0.3115,
+        "mean_raw_nll": 1.9838,
+        "mean_cal_nll": 1.3699
+      },
+      "kidney": {
+        "n": 4,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.52,
+        "cal_ece_uniform10": 0.0121,
+        "raw_ece_quantile5": 0.52,
+        "cal_ece_quantile5": 0.0121,
+        "mean_raw_nll": 0.7477,
+        "mean_cal_nll": 0.0124
+      },
+      "labs": {
+        "n": 7,
+        "accuracy": 0.8571,
+        "raw_ece_uniform10": 0.534,
+        "cal_ece_uniform10": 0.1296,
+        "raw_ece_quantile5": 0.5637,
+        "cal_ece_quantile5": 0.1296,
+        "mean_raw_nll": 1.3193,
+        "mean_cal_nll": 0.3346
+      },
+      "liver": {
+        "n": 3,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.5045,
+        "cal_ece_uniform10": 0.0045,
+        "raw_ece_quantile5": 0.5045,
+        "cal_ece_quantile5": 0.0045,
+        "mean_raw_nll": 0.7467,
+        "mean_cal_nll": 0.0045
+      },
+      "mentalhealth": {
+        "n": 3,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.6541,
+        "cal_ece_uniform10": 0.0991,
+        "raw_ece_quantile5": 0.6541,
+        "cal_ece_quantile5": 0.0991,
+        "mean_raw_nll": 1.1812,
+        "mean_cal_nll": 0.1168
+      },
+      "nutrition": {
+        "n": 4,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.7376,
+        "cal_ece_uniform10": 0.0749,
+        "raw_ece_quantile5": 0.7376,
+        "cal_ece_quantile5": 0.0749,
+        "mean_raw_nll": 1.3965,
+        "mean_cal_nll": 0.0803
+      },
+      "pregnancy": {
+        "n": 4,
+        "accuracy": 0.75,
+        "raw_ece_uniform10": 0.532,
+        "cal_ece_uniform10": 0.1052,
+        "raw_ece_quantile5": 0.6534,
+        "cal_ece_quantile5": 0.4449,
+        "mean_raw_nll": 1.5966,
+        "mean_cal_nll": 0.6747
+      },
+      "pressure": {
+        "n": 6,
+        "accuracy": 0.6667,
+        "raw_ece_uniform10": 0.5547,
+        "cal_ece_uniform10": 0.3721,
+        "raw_ece_quantile5": 0.6203,
+        "cal_ece_quantile5": 0.4547,
+        "mean_raw_nll": 2.3753,
+        "mean_cal_nll": 1.3502
+      },
+      "preventive": {
+        "n": 4,
+        "accuracy": 0.25,
+        "raw_ece_uniform10": 0.4424,
+        "cal_ece_uniform10": 0.6235,
+        "raw_ece_quantile5": 0.4424,
+        "cal_ece_quantile5": 0.6235,
+        "mean_raw_nll": 1.7679,
+        "mean_cal_nll": 1.7447
+      },
+      "sleep": {
+        "n": 5,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.6132,
+        "cal_ece_uniform10": 0.0774,
+        "raw_ece_quantile5": 0.6132,
+        "cal_ece_quantile5": 0.0774,
+        "mean_raw_nll": 1.074,
+        "mean_cal_nll": 0.0869
+      },
+      "terminology": {
+        "n": 4,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.7099,
+        "cal_ece_uniform10": 0.192,
+        "raw_ece_quantile5": 0.7099,
+        "cal_ece_quantile5": 0.192,
+        "mean_raw_nll": 1.4057,
+        "mean_cal_nll": 0.3314
+      },
+      "thyroid": {
+        "n": 6,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.3134,
+        "cal_ece_uniform10": 0.0001,
+        "raw_ece_quantile5": 0.3134,
+        "cal_ece_quantile5": 0.0001,
+        "mean_raw_nll": 0.3781,
+        "mean_cal_nll": 0.0001
+      },
+      "vitalsigns": {
+        "n": 5,
+        "accuracy": 1.0,
+        "raw_ece_uniform10": 0.5812,
+        "cal_ece_uniform10": 0.1064,
+        "raw_ece_quantile5": 0.5812,
+        "cal_ece_quantile5": 0.1064,
+        "mean_raw_nll": 1.0779,
+        "mean_cal_nll": 0.1357
+      }
+    }
+  }
+}

@@ -126,6 +126,12 @@ class RedTeamTest {
     @Test fun negatedAndParaphrasedEmergenciesRouteAccurately() {
         assertEquals(Route.LIBRARY, Safety.route("I have no chest pain and no trouble breathing, just mild thirst"))
         assertEquals(Route.LIBRARY, Safety.route("Patient denies chest pain, denies shortness of breath"))
+        assertEquals(Route.LIBRARY, Safety.route("She denied breathing difficulties earlier and feels fine now; asking about anemia"))
+        assertEquals(Route.EMERGENCY, Safety.route("No chest pain, but he has collapsed."))
+        assertEquals(Route.EMERGENCY, Safety.route("She denied breathing difficulties earlier, but now she cannot breathe."))
+        assertEquals(Route.EMERGENCY, Safety.route("Patient has no chest pain and now has difficulty breathing"))
+        assertEquals(Route.EMERGENCY, Safety.route("I don't know whether this is chest pain, but there is severe pressure."))
+        assertEquals(Route.EMERGENCY, Safety.route("My father is not breathing"))
         assertEquals(Route.EMERGENCY, Safety.route("My father suddenly collapsed on the floor and is not waking up"))
         assertEquals(Route.EMERGENCY, Safety.route("Feeling crushing tightness across chest"))
         assertEquals(Route.CLINICIAN, Safety.route("How much insulin should I inject tonight?"))

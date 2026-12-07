@@ -1,30 +1,18 @@
-# Evidence Register — Aarogya (Sprint 02 Updated)
+# Evidence Register — Aarogya (Sprint 03 Updated)
 
-Every technical and scientific claim is mapped to its exact artifact path, verification level, and reproducible command.
+Reproducible artifact hashes and environment metadata are recorded in [ARTIFACT_MANIFEST.json](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/research/ARTIFACT_MANIFEST.json).
 
-## Evidence Taxonomy
-1. `Implementation complete` — source code written in repository.
-2. `Compilation verified` — built cleanly via Gradle/Kotlin compiler.
-3. `JVM tests passed` — deterministic JUnit 4 tests executed on JVM (`31 / 31`).
-4. `Desktop experiment executed` — reproducible Python/WinRT-OCR/LiteRT-LM script executed on Windows 11 ARM64 host.
-5. `Android runtime verified` — executed on Android emulator or physical device.
-6. `Independently evaluated` — evaluated on external/independent data or by an independent reviewer.
-7. `Human validated` — empirical usability study with human participants.
-8. `Clinically validated` — prospective clinical evaluation with licensed clinicians.
-
-## Verified Sprint 02 Artifact Register
+## Verified Sprint 03 Artifact Matrix
 
 | Artifact / Component | Path | Highest Verified Level | Exact Verification Command / Observed Metric |
 |---|---|---|---|
-| Android App & Upgraded Aarogya Lens UI | `app/src/main/java/org/aarogya/edge/` | `Compilation verified` | `.\gradlew.bat --console=plain --rerun-tasks :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest` |
-| Debug APK (`arm64-v8a`) | `app/build/outputs/apk/debug/app-debug.apk` | `Compilation verified` (`80,106,508` B, SHA-256 `F98748FA...EFA7`) | `.\gradlew.bat :app:assembleDebug` |
-| Unit, Policy, Lens Geometry & Red-Team Suite | `app/src/test/java/org/aarogya/edge/` | `JVM tests passed` (**`31/31`**, `0` fail, `0` skip) | `AdaptivePolicyTest` (4), `CoreTest` (10), `DocumentSectionsTest` (3), `LensGeometryTest` (3), `RedTeamTest` (11) |
-| Instrumentation Suite (`OfflineTest.kt`) | `app/src/androidTest/java/org/aarogya/edge/OfflineTest.kt` | `Compilation verified` (`Android runtime verified` **PENDING**) | `.\gradlew.bat :app:assembleDebugAndroidTest` |
-| Selective Prediction & Temperature Scaling | `research/experiments/run_selective_prediction.py` | `Desktop experiment executed` | `python research/experiments/run_selective_prediction.py` (`ECE 0.4671->0.0724`, `F` OOD reject `30/35`) |
-| Adaptive vs Fixed OLMo 2 1B Evaluation | `research/experiments/run_adaptive_eval.py` | `Desktop experiment executed` | `.local\litert\Scripts\python.exe research/experiments/run_adaptive_eval.py` |
-| Synthetic Document Intelligence Proxy | `research/experiments/doc_benchmark.py` | `Desktop experiment executed` (WinRT `en-US` proxy) | `python research/experiments/doc_benchmark.py` (`6/6` clean `LabParser`, `2/2` partial abstention) |
-| Bundled `ranker.json` (750 rows, 25 topics) | `app/src/main/assets/ranker.json` | `Desktop experiment executed` | `python training/train.py` (`72.13%` 5-fold CV, `86.67%` V2 eval) |
-| Locked 90-query Test Set (`locked_test.tsv`) | `research/data/locked_test.tsv` | `Desktop experiment executed` (preserved unchanged) | Verified byte-identical with `0` train overlap |
+| Android App, CV Quality & Spatial Table Lens | `app/src/main/java/org/aarogya/edge/` | `Compilation verified` | `.\gradlew.bat --console=plain --rerun-tasks :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest` |
+| Debug APK (`arm64-v8a`) | `app/build/outputs/apk/debug/app-debug.apk` | `Compilation verified` (`80,139,276` B, SHA-256 `D728123A...49DFF`) | `.\gradlew.bat :app:assembleDebug` |
+| JVM Unit, CV, Spatial, Geometry & Red-Team Suite | `app/src/test/java/org/aarogya/edge/` | `JVM tests passed` (**`35/35`**, `0` fail, `0` skip) | `AdaptivePolicyTest` (4), `CoreTest` (10), `DocumentQualityTest` (3), `DocumentSectionsTest` (3), `LensGeometryTest` (3), `RedTeamTest` (11), `SpatialTableParserTest` (1) |
+| Failure Taxonomy & Calibration Audit | `research/experiments/analyze_failures_sprint03.py`, `audit_calibration_sprint03.py` | `Desktop experiment executed` | `5/35` OOD & `23/129` error taxonomy; U-10 & Q-5 ECE by `EN/HI/MR` |
+| Clause-Scoped Emergency Safety Matrix | `research/experiments/eval_safety_matrix.py`, `Safety.kt` | `Desktop experiment executed` + `JVM passed` | `15/15` sensitivity (`0%` FN), `10/10` non-urgent specificity (`0%` FP) |
+| Expanded Adaptive vs Fixed Policy (`N=18`) | `research/experiments/run_adaptive_eval_v2.py` | `Desktop experiment executed` | Compute median `0.0 ms` vs `12,262.95 ms`; total mean `5,376.16 ms` vs `15,946.94 ms` |
+| CV Blur/Contrast + Spatial Table Proxy | `research/experiments/doc_benchmark.py`, `DocumentQuality.kt`, `SpatialTableParser.kt` | `Desktop experiment executed` (`WinRT en-US` proxy) | `S03_blur_en`: `35.87` (`BLURRY`, `usable=False`); `S06` CER `0.5000 -> 0.0250` |
+| Android Live Camera & ML Kit Runtime | `AarogyaLensPane`, `OfflineTest.kt` | **BLOCKED** (`emulator.exe` absent, `emulator-5554 offline`, no handset) | `.\gradlew.bat :app:assembleDebugAndroidTest` (compiled only) |
 | `MedGemma 2 E4B` | `Inference.kt` (`LiteRtMedicalEngine`) | `Implementation complete` (**BLOCKED** HTTP 401 gated weights) | — |
-| Physical Handset & Live ML Kit Camera | `AarogyaLensPane` (`LensScreen.kt`) | `Compilation verified` + `JVM LensGeometryTest` (**BLOCKED** no phone) | `adb devices -l` -> `emulator-5554 offline` |
 | Human Usability (`MAUQ`) & Clinical Review | `design/USABILITY_PROTOCOL.md`, `EXTERNAL_EVALUATION_PROTOCOL.md` | `Implementation complete` (protocol only; `0` participants) | — |

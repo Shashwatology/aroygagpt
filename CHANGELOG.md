@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.5.0-alpha] - 2026-12-07 (Sprint 03 — Validation, Failure Taxonomy, Clause-Scoped Safety & CV Document Understanding)
+
+### Validation & Empirical Methodology
+- **Failure Taxonomy & Calibration Audit** (`research/experiments/analyze_failures_sprint03.py`, `audit_calibration_sprint03.py`, `research/RESEARCH_SPRINT03_FAILURE_AND_CALIBRATION.md`):
+  - Catalogued all `5/35` Strategy F OOD false accepts and `23/129` in-domain errors (`5` cases where stray lexical aliases overrode an accurate ranker `B`) without tuning on the test split.
+  - Verified U-10 and Q-5 ECE reduction across `EN/HI/MR` under `T = 0.300` transfer while separating topic-routing calibration from medical correctness probability.
+- **Expanded Compute vs Routing Latency Study (`N = 18`)** (`research/experiments/run_adaptive_eval_v2.py`, `research/RESEARCH_SPRINT03_REPORT.md`): Compared Knowledge-Only, Fixed-OLMo, Grounded-OLMo (all langs), AdaptivePolicy, and Conservative Selective (`F`) reporting Mean, Median, and P95 total vs compute-only latencies and documenting `A18` Fixed-OLMo numeric dosing leakage + `A17` preserved script bug.
+- **Reproducible Artifact Manifest & Scientific SVGs** (`research/ARTIFACT_MANIFEST.json`, `research/results/plots/*.svg`): Added SHA-256 dataset/script manifest and plots for failure taxonomy, language calibration, CV/OCR spatial comparison, and policy latency percentiles.
+
+### Safety & Computer Vision Hardening
+- **Clause-Scoped Emergency Safety (`Safety.kt`, `RedTeamTest.kt`)**: Replaced whole-string negation replacement with clause splitting + local negation window + uncertainty (`"don't know whether"`) + onset reset cues, raising adversarial safety matrix performance from `30%` FP (`3/10`) to **`0%` FP (`0/10`)** at **`100%` emergency sensitivity (`15/15`)**.
+- **On-Device Document Quality & Spatial Table Reconstruction (`DocumentQuality.kt`, `ui/SpatialTableParser.kt`, `ui/LensScreen.kt`)**:
+  - Added 1:1 center-patch Laplacian blur variance + `P99 - min` ink-on-paper contrast assessment with localized live capture instructions (`Point -> Recognize -> Verify -> Understand`).
+  - Added y-band grouping and horizontal-gutter table splitting (`S06_two_col_table` proxy CER dropped **`0.5000 -> 0.0250`**). Clean Gradle build with **`35 / 35`** JVM unit tests passing.
+
 ## [0.4.0-alpha] - 2026-12-07 (Sprint 02 — Selective Prediction, Hardened Lens, & Safety Audit)
 
 ### Research & Empirical Evaluation

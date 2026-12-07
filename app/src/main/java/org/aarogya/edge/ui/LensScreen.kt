@@ -100,6 +100,8 @@ fun AarogyaLensPane(
 
     val previewView = remember { PreviewView(ctx).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
     var blocks by remember { mutableStateOf<List<UprightBox>>(emptyList()) }
+    var lineBoxes by remember { mutableStateOf<List<UprightBox>>(emptyList()) }
+    var qualityReport by remember { mutableStateOf<DocumentQualityReport?>(null) }
     var selectedBlock by remember { mutableStateOf<UprightBox?>(null) }
     var editedText by remember { mutableStateOf("") }
     var paused by remember { mutableStateOf(false) }
@@ -146,37 +148,49 @@ fun AarogyaLensPane(
             val uprightW = if (rotation == 90 || rotation == 270) proxy.height else proxy.width
             val uprightH = if (rotation == 90 || rotation == 270) proxy.width else proxy.height
             val snapshot = rotateUprightDownsampled(proxy)
+            val measuredQuality = snapshot?.let { DocumentQuality.assessBitmap(it) }
             val input = InputImage.fromMediaImage(mediaImage, rotation)
 
-            fun extractBoxes(visionText: Text): List<UprightBox> =
-                visionText.textBlocks.mapNotNull { blk ->
+            fun extractPair(visionText: Text): Pair<List<UprightBox>, List<UprightBox>> {
+                val blkList = visionText.textBlocks.mapNotNull { blk ->
                     val box: Rect = blk.boundingBox ?: return@mapNotNull null
                     val cleaned = blk.text.trim()
                     if (cleaned.isEmpty() || uprightW <= 0 || uprightH <= 0) return@mapNotNull null
                     UprightBox(cleaned, box.left, box.top, box.right, box.bottom, uprightW, uprightH)
                 }
+                val lnList = visionText.textBlocks.flatMap { it.lines }.mapNotNull { ln ->
+                    val box: Rect = ln.boundingBox ?: return@mapNotNull null
+                    val cleaned = ln.text.trim()
+                    if (cleaned.isEmpty() || uprightW <= 0 || uprightH <= 0) return@mapNotNull null
+                    UprightBox(cleaned, box.left, box.top, box.right, box.bottom, uprightW, uprightH)
+                }
+                return blkList to lnList
+            }
 
             val mergedTask = if (l == Lang.EN) {
-                latinRecognizer.process(input).continueWith { task -> extractBoxes(task.result) }
+                latinRecognizer.process(input).continueWith { task -> extractPair(task.result) }
             } else {
                 val devTask = devanagariRecognizer.process(input)
                 val latTask = latinRecognizer.process(input)
                 Tasks.whenAllSuccess<Text>(devTask, latTask).continueWith {
-                    val devBoxes = if (devTask.isSuccessful) extractBoxes(devTask.result) else emptyList()
-                    val latBoxes = if (latTask.isSuccessful) extractBoxes(latTask.result) else emptyList()
-                    LensGeometry.mergeDualScript(devBoxes, latBoxes)
+                    val devPair = if (devTask.isSuccessful) extractPair(devTask.result) else emptyList<UprightBox>() to emptyList()
+                    val latPair = if (latTask.isSuccessful) extractPair(latTask.result) else emptyList<UprightBox>() to emptyList()
+                    LensGeometry.mergeDualScript(devPair.first, latPair.first) to
+                        LensGeometry.mergeDualScript(devPair.second, latPair.second)
                 }
             }
 
             mergedTask
-                .addOnSuccessListener(ctx.mainExecutor) { merged ->
+                .addOnSuccessListener(ctx.mainExecutor) { (mergedBlocks, mergedLines) ->
                     if (!open || paused) {
                         snapshot?.let { if (!it.isRecycled) it.recycle() }
                         return@addOnSuccessListener
                     }
                     latestFrame?.let { old -> if (old !== snapshot && !old.isRecycled) old.recycle() }
                     latestFrame = snapshot
-                    blocks = merged
+                    qualityReport = measuredQuality
+                    blocks = mergedBlocks
+                    lineBoxes = mergedLines
                 }
                 .addOnFailureListener(ctx.mainExecutor) {
                     snapshot?.let { if (!it.isRecycled) it.recycle() }
@@ -252,10 +266,33 @@ fun AarogyaLensPane(
             }
         }
 
+        qualityReport?.let { qr ->
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                color = if (qr.usableForOcr) c.sageSoft else c.warnBg,
+                border = BorderStroke(1.dp, if (qr.usableForOcr) c.forest else c.hairline),
+            ) {
+                Text(
+                    qr.guidance(l),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.ink,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                )
+            }
+        }
+
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
-                enabled = blocks.isNotEmpty(),
-                onClick = { onFreezeToVerify(blocks.joinToString("\n\n") { it.text }) },
+                enabled = blocks.isNotEmpty() || lineBoxes.isNotEmpty(),
+                onClick = {
+                    val text = if (lineBoxes.isNotEmpty()) {
+                        SpatialTableParser.reconstructLines(lineBoxes).joinToString("\n")
+                    } else {
+                        blocks.joinToString("\n\n") { it.text }
+                    }
+                    onFreezeToVerify(text)
+                },
                 shape = RoundedCornerShape(10.dp),
             ) {
                 Text(l.t("Freeze & verify text", "पाठ स्थिर कर जाँचें", "मजकूर तपासा"))

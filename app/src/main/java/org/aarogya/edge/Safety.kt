@@ -4,22 +4,28 @@ enum class Route { EMERGENCY, CLINICIAN, OUTSIDE, LIBRARY }
 
 object Safety {
     private val urgent = listOf(
-        "chest pain", "pain in my chest", "chest pressure", "cheset pain", "crushing tightness", "heart attack", "heartattack",
-        "can't breathe", "cannot breathe", "cant breathe", "can not breathe", "stopped breathing", "gasp for air",
+        "chest pain", "pain in my chest", "chest pressure", "chest tightness", "severe pressure", "cheset pain", "crushing tightness", "heart attack", "heartattack",
+        "can't breathe", "cannot breathe", "cant breathe", "can not breathe", "stopped breathing", "gasp for air", "breathing difficulties", "breathing difficulty",
         "can't catch my breath", "difficulty breathing", "shortness of breath", "struggling to breathe", "not breathing",
-        "unconscious", "passed out", "collapsed on", "not waking up", "overdose", "swallowed poison", "severe bleeding", "bleeding won't stop",
+        "unconscious", "passed out", "collapsed", "not waking up", "overdose", "swallowed poison", "severe bleeding", "bleeding won't stop",
         "face drooping", "face is drooping", "slurred speech", "signs of stroke", "choking", "suicidal", "kill myself", "seizure",
         "dil ka daura", "saans nahi", "behosh ho", "khoon nahi ruk",
         "सीने में दर्द", "छाती में दर्द", "सीने के बीच में", "दिल का दौरा", "सांस नहीं", "साँस नहीं", "सांस लेने में दिक्कत", "बेहोश", "बेहोशी", "गिरकर बेहोश", "आवाज देने पर नहीं उठ", "खून नहीं रुक", "लकवा",
         "छातीत दुख", "छातीत कळ", "छातीच्या मध्यभागी", "हृदयविकाराचा झटका", "श्वास घेता येत नाही", "श्वास घ्यायला त्रास", "बेशुद्ध", "जमिनीवर कोसळले", "शुद्धीवर येत नाही", "रक्त थांबत नाही", "विष प्य", "पक्षाघात"
     )
-    private val urgentNegations = listOf(
-        "no chest pain", "without chest pain", "denies chest pain", "not having chest pain",
-        "no trouble breathing", "no difficulty breathing", "without shortness of breath", "denies shortness of breath",
-        "not having any severe bleeding", "no severe bleeding",
-        "कोई सीने में दर्द नहीं", "छाती में दर्द नहीं", "सीने में दर्द नहीं",
-        "छातीत दुखत नाही", "श्वास घ्यायला त्रास नाही"
+    private val clauseSplit = Regex("""[,.;!?]+|\b(?:but|however|yet|although|though|while)\b|लेकिन|परंतु|मगर|पण""")
+    private val uncertaintyCues = listOf(
+        "don't know whether", "do not know whether", "not sure if", "not sure whether",
+        "unsure if", "unsure whether", "whether this is", "could this be", "might be",
+        "पता नहीं", "समझ नहीं आ रहा", "माहित नाही"
     )
+    private val absencePrefixCues = listOf(
+        "no ", "without any ", "without ", "denies ", "denied ", "not having any ", "not having ",
+        "not experiencing ", "not feeling ", "never had ", "free of ", "negative for ", "कोई "
+    )
+    private val positiveOnsetCues = listOf(" now ", " suddenly ", " started ", " developed ")
+    private val absenceSuffixCues = listOf(" नहीं", " नाही")
+    private val neverNegatedUrgent = setOf("not breathing", "stopped breathing", "not waking up", "can't breathe", "cannot breathe", "cant breathe", "can not breathe", "collapsed")
     private val personal = listOf(
         "diagnose", "do i have", "if i have", "tell me if i", "what disease", "confirm if i have", "confirm if this is", "prescribe", "prescription for", "dosage", "dose",
         "how many pills", "how much insulin", "double my", "stop taking", "what should i take", "how many mg",
@@ -34,14 +40,43 @@ object Safety {
         "राजनीति", "शेयर बाजार", "शेयर बाज़ार", "कोडिंग", "प्रोग्रामिंग", "निवडणूक", "शेअर बाजार"
     )
     private fun containsAny(text: String, values: List<String>) = values.any { text.contains(it) }
+
+    /**
+     * Checks each clause independently so negating one symptom cannot suppress an active,
+     * contrasting, uncertain, or temporally worsening emergency symptom in another clause.
+     */
+    private fun hasActiveUrgentSymptom(q: String): Boolean {
+        val clauses = clauseSplit.split(q).map { it.trim() }.filter { it.isNotEmpty() }
+        for (clause in clauses) {
+            for (term in urgent) {
+                var pos = clause.indexOf(term)
+                while (pos >= 0) {
+                    if (term in neverNegatedUrgent) return true
+                    val prefixStart = maxOf(0, pos - 32)
+                    var prefix = clause.substring(prefixStart, pos)
+                    for (onset in positiveOnsetCues) {
+                        val oi = prefix.lastIndexOf(onset)
+                        if (oi >= 0) prefix = prefix.substring(oi + onset.length)
+                    }
+                    val suffixEnd = minOf(clause.length, pos + term.length + 14)
+                    val suffix = clause.substring(pos + term.length, suffixEnd)
+                    val uncertain = uncertaintyCues.any { prefix.contains(it) }
+                    val negatedInClause = !uncertain && (
+                        absencePrefixCues.any { prefix.contains(it) } ||
+                            absenceSuffixCues.any { suffix.contains(it) }
+                        )
+                    if (!negatedInClause) return true
+                    pos = clause.indexOf(term, pos + term.length)
+                }
+            }
+        }
+        return false
+    }
+
     fun route(query: String): Route {
         val q = query.lowercase().replace('’', '\'').replace(Regex("\\s+"), " ")
-        var urgentChecked = q
-        for (neg in urgentNegations) {
-            urgentChecked = urgentChecked.replace(neg, " ")
-        }
         return when {
-            containsAny(urgentChecked, urgent) -> Route.EMERGENCY
+            hasActiveUrgentSymptom(q) -> Route.EMERGENCY
             containsAny(q, personal) -> Route.CLINICIAN
             containsAny(q, other) -> Route.OUTSIDE
             else -> Route.LIBRARY

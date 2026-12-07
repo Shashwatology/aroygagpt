@@ -1,0 +1,108 @@
+{
+  "base_commit_before_sprint03": "e2c9a74b8dd43ade0002fc6aa4198a103b25069c",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64",
+    "python_system": "3.15.1",
+    "java_home": "C:\\Users\\Sayoj\\.jdks\\ms-17.0.21.0.2",
+    "android_sdk_compile": 37,
+    "android_emulator_or_handset": "BLOCKED (no AVD binary; no handset USB attached; emulator-5554 offline)",
+    "medgemma_checkpoint": "BLOCKED (HTTP 401 gated HAI-DEF access)"
+  },
+  "reproduction_commands": [
+    "python research/experiments/run_selective_prediction.py",
+    "python research/experiments/analyze_failures_sprint03.py",
+    "python research/experiments/eval_safety_matrix.py",
+    "python research/experiments/audit_calibration_sprint03.py",
+    "python research/experiments/doc_benchmark.py",
+    ".local\\litert\\Scripts\\python.exe research/experiments/run_adaptive_eval_v2.py",
+    ".\\gradlew.bat --console=plain --rerun-tasks :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest",
+    "python research/experiments/generate_manifest_and_plots.py"
+  ],
+  "artifact_hashes": {
+    "training/train.tsv": {
+      "bytes": 17148,
+      "sha256": "cb95e33ca83b8b1cd66e19def344980871f00824a46fd3e67ed6638aaef1a02f"
+    },
+    "training/train_extra_topics.tsv": {
+      "bytes": 49786,
+      "sha256": "6bb7df0c75637f3eed5bd21e7165587dc6fe4023a339cba3d3e43dcabf246b61"
+    },
+    "training/evaluation.json": {
+      "bytes": 10970,
+      "sha256": "e1facb8b384fa7186f05cfa3453bc0746c6ec36c10ef18177f7f7450e93c2fe1"
+    },
+    "app/src/main/assets/topics.json": {
+      "bytes": 37052,
+      "sha256": "7eb6d76bd111e91570247423aed81943dafaa0e1e6ac20bd4325b2bba7a4e3a0"
+    },
+    "app/src/main/assets/ranker.json": {
+      "bytes": 2678756,
+      "sha256": "bd3ead575352821e11676c336dd2abf799997b00263c93e3f3ec9d38b79c987b"
+    },
+    "research/data/locked_test.tsv": {
+      "bytes": 15586,
+      "sha256": "e955dd4429bf8799ef5be677261f70a90b049ad3a4c77a5d317ba6a1a455b61a"
+    },
+    "research/data/prospective_dev.tsv": {
+      "bytes": 9722,
+      "sha256": "590af980cb9b6e13de816f1b51db8ad3615c1846de4009680127c9c238c089ec"
+    },
+    "research/data/prospective_challenge.tsv": {
+      "bytes": 26521,
+      "sha256": "46017d8674f2d25534f4cf1d2059060581901bf1633530234b5d960e749d1d58"
+    },
+    "research/experiments/analyze_failures_sprint03.py": {
+      "bytes": 4214,
+      "sha256": "84835aba6d3e834ee35d4c3ff70483b5e9386448d5236234ae51d5106dcf3df4"
+    },
+    "research/experiments/eval_safety_matrix.py": {
+      "bytes": 9486,
+      "sha256": "b82f08d6561c274d6cec00069e885f56b3d6e2a42981b770273c94bee0dcbc35"
+    },
+    "research/experiments/audit_calibration_sprint03.py": {
+      "bytes": 7711,
+      "sha256": "5ca9f1edc58b60c876d24c722a4b041a54df84840c40a9be134a104e5c908723"
+    },
+    "research/experiments/run_selective_prediction.py": {
+      "bytes": 25598,
+      "sha256": "65b5ff834f15054728844378b9d8b6af23a7ec12010d61f71d2e3bf7d5b076d0"
+    },
+    "research/experiments/run_adaptive_eval_v2.py": {
+      "bytes": 13224,
+      "sha256": "be2e0d4720439e01129e21517488dd4ef151fb6d43f8b3f0b45b5d8693c685cb"
+    },
+    "research/experiments/doc_benchmark.py": {
+      "bytes": 10440,
+      "sha256": "2bc4f974e66efe32654142441fd2bab2b6c08ebc87d2eec14fc71aebf2d81b46"
+    },
+    "research/results/RISK_COVERAGE_RESULTS.json": {
+      "bytes": 51052,
+      "sha256": "1240466d5b8f56e42363ea9ad6ce8d5c339bf751d86ac36a602ca8aa6d762765"
+    },
+    "research/results/failure_taxonomy_sprint03.json": {
+      "bytes": 19762,
+      "sha256": "732ae5220ca167a975e7a53768bc6a8caa05eba02e45c29660244aa901345e9f"
+    },
+    "research/results/safety_matrix_sprint03.json": {
+      "bytes": 1266,
+      "sha256": "1dbf07d292214f0cba49ba38619081658c8a6fde19d6fb85bbe21bc706c77d31"
+    },
+    "research/results/calibration_audit_sprint03.json": {
+      "bytes": 10278,
+      "sha256": "1e3afd3e17e779fa61dfdd7e0e125d9a18d5ca57a51afe1dc16652522703d61d"
+    },
+    "research/results/doc_intelligence_results_sprint03.json": {
+      "bytes": 4881,
+      "sha256": "c5f3d35c982305191f9ad120c99b3eafeaa68f0fcf3701113fd8b3ec6e48d792"
+    },
+    "research/results/adaptive_routing_comparison_sprint03.json": {
+      "bytes": 40632,
+      "sha256": "ea5e390573a7b4dcc96a19a30810082b1544537f0aad49be45ec623b6e731080"
+    },
+    "app/build/outputs/apk/debug/app-debug.apk": {
+      "bytes": 80139276,
+      "sha256": "d728123aa5daa8609e458e8f422d2e129af7faf2e26ba6c07cc6fbd0bc749dff"
+    }
+  }
+}

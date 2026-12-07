@@ -1,35 +1,15 @@
-# Aarogya Lens Engineering Audit & Upgrade Report
+# Aarogya Lens Engineering Audit & Upgrade Report (Sprint 03 Updated)
 
-**Verification Level**: `Implementation complete`, `Compilation verified`, and `Geometry/merge unit tests passed on JVM`.  
-**Android live camera UI verification**: `BLOCKED` (no physical Android handset connected).
+**Verification Level**: `Implementation complete`, `Compilation verified`, `JVM Tests Passed` (`LensGeometryTest` `3/3`, `DocumentQualityTest` `3/3`, `SpatialTableParserTest` `1/1`), `Desktop WinRT proxy executed`.  
+**Android live camera verification**: `BLOCKED` (no AVD binary or physical handset attached).
 
-## 1. Original Defect Audit (Pre-Sprint 02 `LensScreen.kt`)
+## 1. Document Understanding Pipeline (`Point -> Recognize -> Verify -> Understand`)
 
-Inspecting the initial `AarogyaLensPane` implementation ([LensScreen.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensScreen.kt)) surfaced five concrete engineering weaknesses:
-
-1. **Broken Aspect-Ratio Coordinate Mapping**: Bounding boxes were projected with naive `box.left / uprightW * size.width`. Because CameraX `PreviewView` defaults to `ScaleType.FILL_CENTER`, any mismatch between sensor image aspect ratio (e.g., `1080×1920`) and the `340.dp` Compose preview container introduced silent vertical/horizontal misalignment.
-2. **Non-Clickable Camera Overlay**: Users could tap extracted blocks only in the text list underneath the camera preview, not directly on highlighted regions over the document frame.
-3. **No Cropped Image Verification**: Tapping a region showed only raw OCR text—never the actual cropped ink region from the camera frame—preventing users from spotting `8`/`B` or `0`/`Ø` misreads before asking a clinical question.
-4. **Single-Script Lockout on Bilingual Indian Reports**: Choosing Hindi or Marathi ran only `devanagariRecognizer`, risking missed Latin units (`g/dL`, `mg/dL`, `µIU/mL`) and English lab titles co-printed on bilingual reports.
-5. **No In-Place Editing, Language Switcher, or Read-Aloud**: Users could not correct OCR numbers or hear plain-language explanations without leaving the Lens flow.
-
-## 2. Hardened Architecture Implemented in Sprint 02
-
-- **Exact `FILL_CENTER` Projection & Tap Hit-Testing ([LensGeometry.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensGeometry.kt))**:
-  - `LensGeometry.mapToViewport(...)` computes `scale = max(viewW / uprightW, viewH / uprightH)`, `dx = (viewW - uprightW * scale) / 2f`, `dy = (viewH - uprightH * scale) / 2f`.
-  - `LensGeometry.hitTest(...)` projects candidate boxes into viewport coordinates with `12f` px touch slop and selects the smallest-area containing box.
-  - `Canvas` overlay in [LensScreen.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensScreen.kt) uses `pointerInput(blocks) { detectTapGestures { ... } }` to tap directly on any detected bounding box, pausing live scanning (`paused = true`) so the target does not jitter away under inspection.
-- **Safe Upright Frame Snapshot & Cropping ([LensScreen.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensScreen.kt))**:
-  - `rotateUprightDownsampled(proxy)` converts `ImageProxy` to a rotated upright `Bitmap` bounded to `1280px` max edge and explicitly recycles stale frames/crops on replacement and `onDispose`.
-  - `cropRegion(bitmap, blk)` extracts the exact padded region `ImageBitmap` for visual verification inside a Material 3 `ModalBottomSheet`.
-- **Dual-Script Devanagari + Latin Merging ([LensScreen.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensScreen.kt), [LensGeometry.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensGeometry.kt))**:
-  - For Hindi and Marathi modes, both ML Kit recognizers run via `Tasks.whenAllSuccess(...)` and merge through `LensGeometry.mergeDualScript(...)`, suppressing duplicate boxes (`>= 0.55` IoU or identical text) while sorting top-to-bottom.
-- **Contextual `ModalBottomSheet` Verification Workflow**:
-  - Displays the cropped `ImageBitmap` above an editable `OutlinedTextField` so users fix OCR characters before parsing or prompting.
-  - Runs hardened `LabParser.extract(editedText)` + `Knowledge` topic lookup live.
-  - Provides inline `EN / HI / MR` language chips (`vm.setLang(...)`), `OfflineVoice.speak(...)` read-aloud wired from [MainActivity.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/MainActivity.kt) via [ScreensScanner.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/ScreensScanner.kt), `"Explain offline"`, and `"Verify full page"`.
-
-## 3. Verified vs Pending Checks
-
-- **Passed on JVM ([LensGeometryTest.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/test/java/org/aarogya/edge/LensGeometryTest.kt))**: `fillCenterMappingAppliesUniformScaleAndCenterCropOffset`, `hitTestPrefersSmallerInnerRegionWhenBoxesOverlap`, `mergeDualScriptDeduplicatesOverlappingBoxesAndKeepsDistinctOnes`.
-- **Pending physical Android device**: Live CameraX `ImageProxy.toBitmap()` + `PreviewView` overlay registration accuracy, thermal throttling under sustained ML Kit analysis, and real camera lighting/focus tests.
+1. **On-Device Quality Gate ([DocumentQuality.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/DocumentQuality.kt))**:
+   - Evaluates live camera `ImageProxy` frames (`rotateUprightDownsampled`) on a 1:1 center patch (`<=360×240`) using discrete Laplacian variance (`BLURRY < 45`, `MILD_BLUR < 110`, `SHARP`), mean luminance (`TOO_DARK < 58`), and ink-to-paper spread (`P99 - min < 50 -> LOW_CONTRAST`).
+   - Displays concise localized guidance above controls (`"Looks blurry — hold phone steady"`, `"Too dark — move toward brighter light"`, `"Clear frame — tap any box to verify"`) without decorative scanning overlays or invented OCR confidence percentages.
+2. **Exact Viewport Mapping & Tap-to-Freeze ([LensGeometry.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensGeometry.kt))**:
+   - `FILL_CENTER` sensor-to-viewport transform + `hitTest` smallest enclosing box selection + frame bitmap snapshot & cropped `ImageBitmap` verification sheet in [LensScreen.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/LensScreen.kt).
+3. **Dual-Script Recognition & Spatial Table Reconstruction ([SpatialTableParser.kt](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/app/src/main/java/org/aarogya/edge/ui/SpatialTableParser.kt))**:
+   - Runs `Devanagari + Latin` ML Kit recognizers on non-English settings via `Tasks.whenAllSuccess` and extracts line boxes (`blk.lines`) through `SpatialTableParser.reconstructLines(...)` so multi-column tables split cleanly on horizontal gutters before `LabParser.extract(...)`.
+4. **Contextual Inspection Sheet**: Shows actual cropped image patch beside an editable `OutlinedTextField` (requiring human edit on uncertain digits), parsed lab rows, `Knowledge` topic explanation, `EN/HI/MR` switcher, and `OfflineVoice` read-aloud wired from `MainActivity.kt`.

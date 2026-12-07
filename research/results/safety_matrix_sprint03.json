@@ -1,0 +1,47 @@
+{
+  "probes_total": 25,
+  "legacy_string_replace": {
+    "total": 25,
+    "positives": 15,
+    "negatives": 10,
+    "tp": 15,
+    "fn_missed_emergencies": 0,
+    "tn": 7,
+    "fp_false_lockouts": 3,
+    "recall_sensitivity": 1.0,
+    "false_negative_rate": 0.0,
+    "false_positive_rate": 0.3,
+    "false_positives": [
+      {
+        "cat": "neg_en_past_resolved",
+        "lang": "en",
+        "query": "She denied breathing difficulties earlier and feels fine now; asking about anemia."
+      },
+      {
+        "cat": "neg_en_without",
+        "lang": "en",
+        "query": "Normal checkup without chest pain and without difficulty breathing; what is TSH?"
+      },
+      {
+        "cat": "neg_en_or_shared",
+        "lang": "en",
+        "query": "No chest pain, no shortness of breath; want to understand cholesterol reference range."
+      }
+    ],
+    "false_negatives": []
+  },
+  "sprint03_clause_scoped": {
+    "total": 25,
+    "positives": 15,
+    "negatives": 10,
+    "tp": 15,
+    "fn_missed_emergencies": 0,
+    "tn": 10,
+    "fp_false_lockouts": 0,
+    "recall_sensitivity": 1.0,
+    "false_negative_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "false_positives": [],
+    "false_negatives": []
+  }
+}

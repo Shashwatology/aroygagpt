@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360">
+<rect width="700" height="360" fill="#FAF7F0"/>
+<rect x="60" y="60" width="580" height="240" fill="#FFFDF8" stroke="#D7D2C5"/>
+<text x="350" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#164234">Desktop Proxy OCR CER: Flat WinRT vs SpatialTableParser</text>
+<text x="18" y="180" text-anchor="middle" transform="rotate(-90 18 180)" font-family="sans-serif" font-size="12" fill="#525C54">Character Error Rate (CER, lower is better)</text>
+<line x1="60" y1="300.0" x2="640" y2="300.0" stroke="#ECE7DB"/>
+<text x="52" y="304.0" text-anchor="end" font-size="11" fill="#525C54">0.0</text>
+<line x1="60" y1="220.0" x2="640" y2="220.0" stroke="#ECE7DB"/>
+<text x="52" y="224.0" text-anchor="end" font-size="11" fill="#525C54">0.2</text>
+<line x1="60" y1="140.0" x2="640" y2="140.0" stroke="#ECE7DB"/>
+<text x="52" y="144.0" text-anchor="end" font-size="11" fill="#525C54">0.4</text>
+<line x1="60" y1="60.0" x2="640" y2="60.0" stroke="#ECE7DB"/>
+<text x="52" y="64.0" text-anchor="end" font-size="11" fill="#525C54">0.6</text>
+<rect x="82.3" y="295.4" width="24" height="4.6" fill="#8B4A3B"/>
+<text x="94.3" y="290.4" text-anchor="middle" font-size="9.5" fill="#1B241E">0.011</text>
+<rect x="110.3" y="295.4" width="24" height="4.6" fill="#164234"/>
+<text x="122.3" y="290.4" text-anchor="middle" font-size="9.5" fill="#1B241E">0.011</text>
+<text x="108.3" y="318" text-anchor="middle" font-size="10.5" fill="#164234">S01_clean</text>
+<rect x="179.0" y="284.1" width="24" height="15.9" fill="#8B4A3B"/>
+<text x="191.0" y="279.1" text-anchor="middle" font-size="9.5" fill="#1B241E">0.040</text>
+<rect x="207.0" y="284.1" width="24" height="15.9" fill="#164234"/>
+<text x="219.0" y="279.1" text-anchor="middle" font-size="9.5" fill="#1B241E">0.040</text>
+<text x="205.0" y="318" text-anchor="middle" font-size="10.5" fill="#164234">S02_rot4</text>
+<rect x="275.7" y="268.2" width="24" height="31.8" fill="#8B4A3B"/>
+<text x="287.7" y="263.2" text-anchor="middle" font-size="9.5" fill="#1B241E">0.080</text>
+<rect x="303.7" y="268.2" width="24" height="31.8" fill="#164234"/>
+<text x="315.7" y="263.2" text-anchor="middle" font-size="9.5" fill="#1B241E">0.080</text>
+<text x="301.7" y="318" text-anchor="middle" font-size="10.5" fill="#164234">S03_blur</text>
+<rect x="372.3" y="290.9" width="24" height="9.1" fill="#8B4A3B"/>
+<text x="384.3" y="285.9" text-anchor="middle" font-size="9.5" fill="#1B241E">0.023</text>
+<rect x="400.3" y="290.9" width="24" height="9.1" fill="#164234"/>
+<text x="412.3" y="285.9" text-anchor="middle" font-size="9.5" fill="#1B241E">0.023</text>
+<text x="398.3" y="318" text-anchor="middle" font-size="10.5" fill="#164234">S04_lowcontrast</text>
+<rect x="469.0" y="100.0" width="24" height="200.0" fill="#8B4A3B"/>
+<text x="481.0" y="95.0" text-anchor="middle" font-size="9.5" fill="#1B241E">0.500</text>
+<rect x="497.0" y="290.0" width="24" height="10.0" fill="#164234"/>
+<text x="509.0" y="285.0" text-anchor="middle" font-size="9.5" fill="#1B241E">0.025</text>
+<text x="495.0" y="318" text-anchor="middle" font-size="10.5" fill="#164234">S06_two_col</text>
+<rect x="565.7" y="155.7" width="24" height="144.3" fill="#8B4A3B"/>
+<text x="577.7" y="150.7" text-anchor="middle" font-size="9.5" fill="#1B241E">0.361</text>
+<rect x="593.7" y="155.7" width="24" height="144.3" fill="#164234"/>
+<text x="605.7" y="150.7" text-anchor="middle" font-size="9.5" fill="#1B241E">0.361</text>
+<text x="591.7" y="318" text-anchor="middle" font-size="10.5" fill="#164234">S07_devanagari</text>
+<rect x="440" y="72" width="12" height="10" fill="#8B4A3B"/><text x="458" y="81" font-size="11" fill="#1B241E">Flat WinRT OCR</text>
+<rect x="440" y="90" width="12" height="10" fill="#164234"/><text x="458" y="99" font-size="11" fill="#1B241E">SpatialTableParser</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380">
+<rect width="680" height="380" fill="#FAF7F0"/>
+<rect x="65" y="65" width="550" height="250" fill="#FFFDF8" stroke="#D7D2C5"/>
+<text x="340" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#164234">Expected Calibration Error (ECE) by Language — Before vs After T=0.3</text>
+<text x="18" y="190" text-anchor="middle" transform="rotate(-90 18 190)" font-family="sans-serif" font-size="12" fill="#525C54">ECE (lower is better calibrated)</text>
+<line x1="65" y1="315.0" x2="615" y2="315.0" stroke="#ECE7DB"/>
+<text x="57" y="319.0" text-anchor="end" font-size="11" fill="#525C54">0.0</text>
+<line x1="65" y1="238.1" x2="615" y2="238.1" stroke="#ECE7DB"/>
+<text x="57" y="242.1" text-anchor="end" font-size="11" fill="#525C54">0.2</text>
+<line x1="65" y1="161.2" x2="615" y2="161.2" stroke="#ECE7DB"/>
+<text x="57" y="165.2" text-anchor="end" font-size="11" fill="#525C54">0.4</text>
+<line x1="65" y1="84.2" x2="615" y2="84.2" stroke="#ECE7DB"/>
+<text x="57" y="88.2" text-anchor="end" font-size="11" fill="#525C54">0.6</text>
+<rect x="98.7" y="141.4" width="30" height="173.6" fill="#8B4A3B"/>
+<text x="113.7" y="136.4" text-anchor="middle" font-size="10" fill="#1B241E">0.45</text>
+<rect x="136.7" y="281.4" width="30" height="33.6" fill="#164234"/>
+<text x="151.7" y="276.4" text-anchor="middle" font-size="10" fill="#1B241E">0.09</text>
+<rect x="174.7" y="74.5" width="30" height="240.5" fill="#C49A6C"/>
+<text x="189.7" y="69.5" text-anchor="middle" font-size="10" fill="#1B241E">0.63</text>
+<rect x="212.7" y="275.5" width="30" height="39.5" fill="#5E6B47"/>
+<text x="227.7" y="270.5" text-anchor="middle" font-size="10" fill="#1B241E">0.10</text>
+<text x="171.7" y="335" text-anchor="middle" font-size="13" font-weight="bold" fill="#164234">EN</text>
+<rect x="282.0" y="151.1" width="30" height="163.9" fill="#8B4A3B"/>
+<text x="297.0" y="146.1" text-anchor="middle" font-size="10" fill="#1B241E">0.43</text>
+<rect x="320.0" y="270.7" width="30" height="44.3" fill="#164234"/>
+<text x="335.0" y="265.7" text-anchor="middle" font-size="10" fill="#1B241E">0.12</text>
+<rect x="358.0" y="123.3" width="30" height="191.7" fill="#C49A6C"/>
+<text x="373.0" y="118.3" text-anchor="middle" font-size="10" fill="#1B241E">0.50</text>
+<rect x="396.0" y="277.5" width="30" height="37.5" fill="#5E6B47"/>
+<text x="411.0" y="272.5" text-anchor="middle" font-size="10" fill="#1B241E">0.10</text>
+<text x="355.0" y="335" text-anchor="middle" font-size="13" font-weight="bold" fill="#164234">HI</text>
+<rect x="465.3" y="106.0" width="30" height="209.0" fill="#8B4A3B"/>
+<text x="480.3" y="101.0" text-anchor="middle" font-size="10" fill="#1B241E">0.54</text>
+<rect x="503.3" y="270.3" width="30" height="44.7" fill="#164234"/>
+<text x="518.3" y="265.3" text-anchor="middle" font-size="10" fill="#1B241E">0.12</text>
+<rect x="541.3" y="127.5" width="30" height="187.5" fill="#C49A6C"/>
+<text x="556.3" y="122.5" text-anchor="middle" font-size="10" fill="#1B241E">0.49</text>
+<rect x="579.3" y="282.5" width="30" height="32.5" fill="#5E6B47"/>
+<text x="594.3" y="277.5" text-anchor="middle" font-size="10" fill="#1B241E">0.08</text>
+<text x="538.3" y="335" text-anchor="middle" font-size="13" font-weight="bold" fill="#164234">MR</text>
+<rect x="80" y="71" width="12" height="10" fill="#8B4A3B"/>
+<text x="98" y="80" font-size="11" fill="#1B241E">Challenge Raw (T=1.0)</text>
+<rect x="80" y="89" width="12" height="10" fill="#164234"/>
+<text x="98" y="98" font-size="11" fill="#1B241E">Challenge Scaled (T=0.3)</text>
+<rect x="360" y="71" width="12" height="10" fill="#C49A6C"/>
+<text x="378" y="80" font-size="11" fill="#1B241E">Locked Raw (T=1.0)</text>
+<rect x="360" y="89" width="12" height="10" fill="#5E6B47"/>
+<text x="378" y="98" font-size="11" fill="#1B241E">Locked Scaled (T=0.3)</text>
+</svg>

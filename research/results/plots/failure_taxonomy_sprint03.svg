@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360">
+<rect width="700" height="360" fill="#FAF7F0"/>
+<text x="350" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#164234">Strategy F Failure Taxonomy (Prospective Challenge, N=186: 23 In-Domain + 5 OOD)</text>
+<text x="280" y="76.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">In-Domain: Multi-Topic Valid Secondary</text>
+<rect x="290" y="61.0" width="360.0" height="20" fill="#5E6B47" rx="3"/>
+<text x="658.0" y="76.0" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">6</text>
+<text x="280" y="109.1" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">In-Domain: Semantic Concept Overlap</text>
+<rect x="290" y="94.1" width="360.0" height="20" fill="#5E6B47" rx="3"/>
+<text x="658.0" y="109.1" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">6</text>
+<text x="280" y="142.2" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">In-Domain: Lexical Overrode Ranker (B ok!)</text>
+<rect x="290" y="127.2" width="300.0" height="20" fill="#B58A4A" rx="3"/>
+<text x="598.0" y="142.2" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">5</text>
+<text x="280" y="175.4" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">In-Domain: Romanized / Hinglish Abstained</text>
+<rect x="290" y="160.4" width="300.0" height="20" fill="#5E6B47" rx="3"/>
+<text x="598.0" y="175.4" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">5</text>
+<text x="280" y="208.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">In-Domain: Other</text>
+<rect x="290" y="193.5" width="60.0" height="20" fill="#7A827D" rx="3"/>
+<text x="358.0" y="208.5" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">1</text>
+<text x="280" y="241.6" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">OOD False Accept: Trigram Overconfidence</text>
+<rect x="290" y="226.6" width="120.0" height="20" fill="#8B4A3B" rx="3"/>
+<text x="418.0" y="241.6" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">2</text>
+<text x="280" y="274.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">OOD False Accept: Permissive Alias</text>
+<rect x="290" y="259.8" width="120.0" height="20" fill="#8B4A3B" rx="3"/>
+<text x="418.0" y="274.8" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">2</text>
+<text x="280" y="307.9" text-anchor="end" font-family="sans-serif" font-size="11" fill="#1B241E">OOD False Accept: Med-Vocab Non-Med Task</text>
+<rect x="290" y="292.9" width="60.0" height="20" fill="#8B4A3B" rx="3"/>
+<text x="358.0" y="307.9" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1B241E">1</text>
+</svg>
