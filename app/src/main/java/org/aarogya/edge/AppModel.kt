@@ -272,15 +272,29 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
         }
         launchWork(status) {
             val matches = withContext(worker) { library.value.retrieve(q) }
-            if (matches.isEmpty()) {
+            val decision = AdaptivePolicy.decide(
+                RoutingSignals(
+                    route = route,
+                    language = l,
+                    evidenceCount = matches.size,
+                    totalRamBytes = files.ram,
+                    medicalModelReady = activeSpec == ModelSpec.MEDICAL,
+                    lightweightModelReady = activeSpec == ModelSpec.LIGHT,
+                )
+            )
+            if (decision.pathway == ExecutionPathway.SAFE_ABSTENTION || matches.isEmpty()) {
                 append(Turn(q, "", Safety.message(Route.OUTSIDE, l), null, "", l))
                 persistHistorySnapshot()
                 return@launchWork
             }
+            val activeEngine: InferenceEngine = when (decision.pathway) {
+                ExecutionPathway.MEDICAL_GROUNDED, ExecutionPathway.LIGHTWEIGHT_GROUNDED -> engine
+                else -> KnowledgeOnlyEngine()
+            }
             val slot = append(Turn(q, matches.first().title(l), "", matches.first().url, "", l))
             withContext(worker) {
                 try {
-                    engine.generateStream(q, matches, l, scanContext).collect { answer ->
+                    activeEngine.generateStream(q, matches, l, scanContext).collect { answer ->
                         val topic = answer.topic
                         val bodyText = answer.generatedText ?: topic?.body(l) ?: Safety.message(Route.OUTSIDE, l)
                         val updated = Turn(
@@ -380,6 +394,7 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
     }
 
     fun editText(text: String) { transcription = text.take(24000); confirmed = false }
+    fun loadFromLens(text: String) { scan = Scan(listOf(text), 1, 1); editText(text); pageType = null }
     fun confirm() { confirmed = transcription.isNotBlank() }
     fun forgetScan() { scan = null; editText(""); pageType = null }
     fun classifyPage() = launchWork(language.t("Inspecting page type…", "पृष्ठ का प्रकार देखा जा रहा है…", "पानाचा प्रकार तपासला जात आहे…")) {

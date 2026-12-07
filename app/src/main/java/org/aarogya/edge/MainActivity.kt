@@ -246,6 +246,7 @@ fun AarogyaShell(vm: AppModel) {
                             vm = vm,
                             onScanned = { navigateTo(AppScreen.OCR_VERIFY) },
                             onOpenDetail = { navigateTo(AppScreen.DOCUMENT_DETAIL) },
+                            onAskTerm = { navigateTo(AppScreen.CONVERSATION) },
                         )
                         AppScreen.OCR_VERIFY -> OcrVerifyScreen(
                             vm = vm,

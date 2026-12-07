@@ -20,10 +20,14 @@ fun ScannerScreen(
     vm: AppModel,
     onScanned: () -> Unit,
     onOpenDetail: () -> Unit,
+    onAskTerm: () -> Unit,
 ) {
     val l = vm.language
     val c = LocalAarogyaColors.current
-    var camera by remember { mutableStateOf(false) }
+    var liveLens by remember { mutableStateOf(false) }
+    var capturePhoto by remember { mutableStateOf(false) }
+    var lensMode by remember { mutableStateOf(true) }
+
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let { vm.read(it); onScanned() }
     }
@@ -33,33 +37,59 @@ fun ScannerScreen(
         "कॅमेरा परवानगी मिळाली नाही. तुम्ही जतन केलेला फोटो किंवा PDF निवडू शकता."
     )
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (ok) camera = true else vm.tell(denied)
+        if (ok) {
+            if (lensMode) liveLens = true else capturePhoto = true
+        } else {
+            vm.tell(denied)
+        }
     }
 
     ScreenColumn {
-        EditorialHeading(l.t("Document scanner", "दस्तावेज़ स्कैनर", "कागदपत्र स्कॅनर"))
+        EditorialHeading(l.t("Aarogya Lens & Scanner", "आरोग्य लेंस और स्कैनर", "आरोग्य लेन्स आणि स्कॅनर"))
         Text(
             l.t(
-                "Capture a page or choose an image, PDF, or video. Bundled OCR reads English, Hindi and Marathi offline.",
-                "कैमरा से फ़ोटो लें या इमेज, PDF या वीडियो चुनें। बंडल किया गया OCR ऑफ़लाइन पढ़ता है।",
-                "कॅमेराने फोटो घ्या किंवा इमेज, PDF किंवा व्हिडिओ निवडा. अंतर्भूत OCR ऑफलाइन वाचते."
+                "Point the camera at a medical report to inspect recognized text live, or import a photo, PDF, or video offline.",
+                "रिपोर्ट पर कैमरा रखकर शब्दों को तुरंत देखें, या फ़ोटो, PDF या वीडियो ऑफ़लाइन चुनें।",
+                "अहवालावर कॅमेरा धरून मजकूर थेट तपासा, किंवा फोटो, PDF किंवा व्हिडिओ ऑफलाइन निवडा."
             ),
             style = MaterialTheme.typography.bodyMedium,
             color = c.muted,
         )
 
-        if (camera) {
+        if (liveLens) {
+            QuietPanel {
+                AarogyaLensPane(
+                    vm = vm,
+                    onFreezeToVerify = { text ->
+                        liveLens = false
+                        vm.loadFromLens(text)
+                        onScanned()
+                    },
+                    onAskTerm = { picked ->
+                        liveLens = false
+                        vm.loadFromLens(picked)
+                        vm.ask(picked, scanContext = picked)
+                        onAskTerm()
+                    },
+                    onClose = { liveLens = false },
+                    onCameraError = {
+                        liveLens = false
+                        vm.tell(denied)
+                    },
+                )
+            }
+        } else if (capturePhoto) {
             QuietPanel {
                 Capture(
                     lang = l,
                     onImage = { file ->
-                        camera = false
+                        capturePhoto = false
                         vm.read(Uri.fromFile(file), file)
                         onScanned()
                     },
-                    onClose = { camera = false },
+                    onClose = { capturePhoto = false },
                     onError = {
-                        camera = false
+                        capturePhoto = false
                         vm.tell(denied)
                     },
                 )
@@ -72,17 +102,24 @@ fun ScannerScreen(
                 ) {
                     Button(
                         enabled = !vm.busy,
-                        onClick = { pick.launch(arrayOf("image/*", "application/pdf", "video/*")) },
+                        onClick = { lensMode = true; permission.launch(Manifest.permission.CAMERA) },
                         shape = RoundedCornerShape(10.dp),
                     ) {
-                        Text(l.t("Choose file", "फ़ाइल चुनें", "फाइल निवडा"))
+                        Text(l.t("Open Aarogya Lens", "आरोग्य लेंस खोलें", "आरोग्य लेन्स उघडा"))
                     }
                     OutlinedButton(
                         enabled = !vm.busy,
-                        onClick = { permission.launch(Manifest.permission.CAMERA) },
+                        onClick = { pick.launch(arrayOf("image/*", "application/pdf", "video/*")) },
                         shape = RoundedCornerShape(10.dp),
                     ) {
-                        Text(l.t("Open camera", "कैमरा खोलें", "कॅमेरा उघडा"))
+                        Text(l.t("Choose file / PDF", "फ़ाइल / PDF चुनें", "फाइल / PDF निवडा"))
+                    }
+                    OutlinedButton(
+                        enabled = !vm.busy,
+                        onClick = { lensMode = false; permission.launch(Manifest.permission.CAMERA) },
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(l.t("Single photo", "फ़ोटो लें", "फोटो घ्या"))
                     }
                 }
                 Text(

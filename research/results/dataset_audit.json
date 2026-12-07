@@ -1,0 +1,60 @@
+{
+  "train_total": 750,
+  "train_exact_duplicates": 0,
+  "train_internal_near_dupes_jaccard_085": 0,
+  "topics": 25,
+  "class_balance": {
+    "fever": 30,
+    "hydration": 30,
+    "diabetes": 30,
+    "pressure": 30,
+    "nutrition": 30,
+    "firstaid": 30,
+    "labs": 30,
+    "terminology": 30,
+    "preventive": 30,
+    "careguidance": 30,
+    "cough": 30,
+    "headache": 30,
+    "asthma": 30,
+    "anemia": 30,
+    "thyroid": 30,
+    "cholesterol": 30,
+    "kidney": 30,
+    "liver": 30,
+    "antibiotics": 30,
+    "allergy": 30,
+    "sleep": 30,
+    "mentalhealth": 30,
+    "pregnancy": 30,
+    "diarrhea": 30,
+    "vitalsigns": 30
+  },
+  "language_balance": {
+    "en": 250,
+    "hi": 250,
+    "mr": 250
+  },
+  "eval_leakage_audit": {
+    "antigravity": {
+      "count": 21,
+      "exact_overlap_with_train": 0,
+      "near_overlap_jaccard_075": 0
+    },
+    "extended": {
+      "count": 60,
+      "exact_overlap_with_train": 0,
+      "near_overlap_jaccard_075": 0
+    },
+    "v2": {
+      "count": 150,
+      "exact_overlap_with_train": 0,
+      "near_overlap_jaccard_075": 0
+    },
+    "locked_test": {
+      "count": 90,
+      "exact_overlap_with_train": 0,
+      "near_overlap_jaccard_075": 0
+    }
+  }
+}

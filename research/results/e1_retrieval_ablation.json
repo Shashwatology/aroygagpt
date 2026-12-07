@@ -1,0 +1,47 @@
+{
+  "n_medical_locked": 75,
+  "n_ood_locked": 15,
+  "metrics": {
+    "lexical_alias_only": {
+      "correct": 45,
+      "total": 75,
+      "rate": 0.6,
+      "wilson_95_ci": [
+        0.4869,
+        0.7034
+      ]
+    },
+    "ranker_only_top1": {
+      "correct": 71,
+      "total": 75,
+      "rate": 0.9467,
+      "wilson_95_ci": [
+        0.8707,
+        0.9791
+      ]
+    },
+    "hybrid_alias_plus_ranker_top1": {
+      "correct": 60,
+      "total": 75,
+      "rate": 0.8,
+      "wilson_95_ci": [
+        0.6959,
+        0.8749
+      ]
+    },
+    "hybrid_top3_recall": {
+      "correct": 62,
+      "total": 75,
+      "rate": 0.8267,
+      "wilson_95_ci": [
+        0.7257,
+        0.8958
+      ]
+    }
+  },
+  "ood_false_medical_accept": {
+    "lexical_alias_only": 0,
+    "ranker_only_top1": 15,
+    "hybrid_alias_plus_ranker": 0
+  }
+}

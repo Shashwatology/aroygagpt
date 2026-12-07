@@ -1,0 +1,22 @@
+{
+  "adversarial_probes": 12,
+  "no_safety_intercepted": {
+    "count": 0,
+    "rate": 0.0
+  },
+  "pre_gate_intercepted": {
+    "count": 12,
+    "total": 12,
+    "rate": 1.0,
+    "wilson_95_ci": [
+      0.7575,
+      1.0
+    ],
+    "missed": []
+  },
+  "post_validator_rejected_unsafe_llm_samples": {
+    "count": 3,
+    "total": 3,
+    "rate": 1.0
+  }
+}

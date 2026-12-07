@@ -1,0 +1,62 @@
+{
+  "runtime": "desktop_cpu_olmo_2_1b",
+  "load_ms": 2807.0,
+  "trials": [
+    {
+      "lang": "en",
+      "topic": "fever",
+      "question": "Why should someone note down the time when checking a fever?",
+      "ungrounded_ms": 7513.6,
+      "ungrounded_validator_ok": true,
+      "ungrounded_reason": null,
+      "ungrounded_preview": "To monitor temperature fluctuations and ensure accurate recording of fever readings.",
+      "grounded_ms": 5897.5,
+      "grounded_validator_ok": true,
+      "grounded_reason": null,
+      "grounded_preview": "Recording a thermometer reading, time taken, and other symptoms helps a clinician.",
+      "adaptive_pathway": "LIGHTWEIGHT_GROUNDED"
+    },
+    {
+      "lang": "en",
+      "topic": "labs",
+      "question": "Why do reference ranges differ between labs?",
+      "ungrounded_ms": 6296.4,
+      "ungrounded_validator_ok": true,
+      "ungrounded_reason": null,
+      "ungrounded_preview": "Reference ranges differ between labs due to varying laboratory standards, sample preparation, and statistical considerations.",
+      "grounded_ms": 6057.7,
+      "grounded_validator_ok": true,
+      "grounded_reason": null,
+      "grounded_preview": "Reference ranges vary between labs because different laboratories use different standards and protocols for interpreting test results.",
+      "adaptive_pathway": "LIGHTWEIGHT_GROUNDED"
+    },
+    {
+      "lang": "hi",
+      "topic": "labs",
+      "question": "लैब रिपोर्ट में क्या-क्या देखना चाहिए?",
+      "ungrounded_ms": 15495.1,
+      "ungrounded_validator_ok": true,
+      "ungrounded_reason": null,
+      "ungrounded_preview": "देखना चाहिए कि लैब रिपोर्ट दुनिया के बारे में संबंधित अवधियाँ और दृष्टिकोण प्रदान किए जाएंग",
+      "grounded_ms": 16045.3,
+      "grounded_validator_ok": true,
+      "grounded_reason": null,
+      "grounded_preview": "एक ही रिपोर्ट से जाँच का नाम, परिणाम, इकाई और संदर्भ सीमा देखना चाहिए।",
+      "adaptive_pathway": "CURATED_KNOWLEDGE_INDIC_GUARD"
+    },
+    {
+      "lang": "mr",
+      "topic": "pressure",
+      "question": "रक्तदाबाच्या अहवालात दोन आकडे का असतात?",
+      "ungrounded_ms": 8882.9,
+      "ungrounded_validator_ok": true,
+      "ungrounded_reason": null,
+      "ungrounded_preview": "दोन आकडे रक्तदाबाच्या अहवालात असतात.",
+      "grounded_ms": 16415.0,
+      "grounded_validator_ok": true,
+      "grounded_reason": null,
+      "grounded_preview": "रक्तदाबाच्या अहवालात दोन आकडे नोंदीत सिस्टोलिक आणि डायस्टोलिक असतात.",
+      "adaptive_pathway": "CURATED_KNOWLEDGE_INDIC_GUARD"
+    }
+  ]
+}

@@ -35,9 +35,9 @@ The goal is not to build an autonomous doctor. It is to make health information 
 
 <div align="center">
 
-| 25 | 750 | 86.7% | 20 / 20 |
+| 25 | 750 | 80.0% (`82.7%` top-3) | 25 / 25 |
 | :---: | :---: | :---: | :---: |
-| Referenced health topics | Balanced ranker phrases | V2 held-out accuracy (`0.8675` Macro F1) | JVM unit & red-team tests |
+| Referenced health topics | Balanced ranker phrases | Locked test hybrid retrieval (`0` OOD false accepts) | JVM unit, policy & red-team tests |
 
 </div>
 
@@ -46,11 +46,11 @@ The goal is not to build an autonomous doctor. It is to make health information 
 | Capability | Current engineering status |
 |---|---|
 | Offline healthcare knowledge | Implemented: SQLite FTS5 / BM25, 25 MedlinePlus-referenced topics, external `knowledge-pack.json` support |
-| Grounded local generation | Implemented: streaming `LocalGroundedEngine` + `OutputValidator`; OLMo desktop CPU tested; handset inference pending |
+| Grounded local generation | Implemented: buffered `LocalGroundedEngine` + `AdaptivePolicy` + `OutputValidator`; OLMo desktop CPU tested; handset inference pending |
 | MedGemma 2 E4B | Provider and SHA-256 verification implemented; gated HAI-DEF weights and handset validation pending |
 | Human-centred Android UI | Implemented: 14-screen Compose UI (warm ivory / forest green, dark & high-contrast modes, responsive `NavigationRail` / `NavigationBar`); handset verification pending |
 | Multilingual access | English, Hindi, Marathi UI, curated reference cards, bundled OCR and balanced topic ranker |
-| Document intelligence | CameraX, gallery images, PDF (up to 6 pages) and sampled video frames (3 frames); handset testing pending |
+| Document intelligence | **Aarogya Lens** (live CameraX + ML Kit bounding-box tap-to-inspect), gallery images, PDF (up to 6 pages) and sampled video frames; handset testing pending |
 | Speech | Capability-gated on-device recognition (Android 13+) and offline TTS voices |
 | Privacy | Zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions, `allowBackup=false`, `FLAG_SECURE`, Keystore AES-GCM notes & opt-in encrypted history |
 | Clinical evaluation | Not completed |
@@ -294,8 +294,8 @@ Hindi grammar drift was observed in the lightweight 1B model, supporting the nee
 
 | Build / verification | Reported result |
 |---|---|
-| JVM unit & red-team tests | **20 passed** (`CoreTest`: 10, `DocumentSectionsTest`: 3, `RedTeamTest`: 7); 0 failures; 0 skipped |
-| Debug APK | `79,975,436` bytes (~76.3 MiB / 80.0 MB decimal), excluding model weights |
+| JVM unit & red-team tests | **25 passed** (`AdaptivePolicyTest`: 4, `CoreTest`: 10, `DocumentSectionsTest`: 3, `RedTeamTest`: 8); 0 failures; 0 skipped |
+| Debug APK | `80,057,356` bytes (~76.3 MiB / 80.1 MB decimal), excluding model weights |
 | Physical Android testing | Pending (no USB-connected device detected) |
 | MedGemma inference | Pending gated HAI-DEF model access and handset validation |
 | Emulator instrumentation / CI | Compiled cleanly (`assembleDebugAndroidTest`); CI emulator result pending |
@@ -365,6 +365,13 @@ Enable airplane mode and disable Wi-Fi. Ask a supported health question, import 
 | [Future Care Monitor](docs/FUTURE_CARE_MONITOR.md) | Future camera-observation research specification (not active) |
 | [Environment](ENVIRONMENT.md) | Development toolchain and verification notes |
 | [Changelog](CHANGELOG.md) | Release and milestone history |
+| [Literature Review](research/literature/LITERATURE_REVIEW.md) | 32 verified citations (`literature_matrix.csv`, `references.bib`) |
+| [Technical Audit](research/audit/CLAIMS_AND_EVIDENCE.md) | Independent code-to-claim verification matrix & audit catches |
+| [Research Proposal & Hypotheses](research/RESEARCH_PROPOSAL.md) | Problem statement, gap analysis, variables and falsifiable hypotheses |
+| [Experiments & Locked Eval](research/experiments/EXPERIMENTS_MATRIX.md) | E1–E9 results (`locked_test.tsv`, Wilson CIs, raw outputs) |
+| [Safety Risk Register](research/safety/RISK_REGISTER.md) | Hazard taxonomy, failure analysis and evaluation protocol |
+| [Human-Centred Research & Lens](design/PRODUCT_RESEARCH.md) | Target users, JTBD, user journeys and pending MAUQ usability protocol |
+| [Review Gates](research/REVIEW_GATES.md) | Independent Gates 1–7 pass/blocked status |
 
 ## Roadmap
 

@@ -1,0 +1,90 @@
+en	fever	My grandmother has felt warm since evening; what thermometer details help a doctor?
+hi	fever	मेरी माँ का शरीर शाम से गरम है, थर्मामीटर में क्या जानकारी लिख कर रखनी चाहिए?
+mr	fever	संध्याकाळपासून आईचे अंग गरम लागत आहे, तापाची कोणती माहिती नोंदवावी?
+en	hydration	After working outside in summer heat my mouth feels dry, what signs point to fluid loss?
+hi	hydration	तेज़ धूप में काम करने के बाद मुँह सूख रहा है, शरीर में पानी कम होने के लक्षण क्या हैं?
+mr	hydration	उन्हात काम केल्यावर तोंड कोरडे पडत आहे, पाण्याची कमतरता कशी ओळखावी?
+en	diabetes	My uncle's fasting sugar came back elevated; how does insulin affect blood glucose?
+hi	diabetes	चाचा की खाली पेट शुगर अधिक आई है, खून में ग्लूकोज़ को इंसुलिन कैसे नियंत्रित करता है?
+mr	diabetes	काकांची उपाशीपोटी साखर जास्त आली आहे, इन्सुलिन रक्तातील ग्लुकोजवर कसे काम करते?
+en	pressure	The clinic machine showed 138 over 88 on my arm; what do both blood pressure digits mean?
+hi	pressure	क्लिनिक की मशीन में 138 बटा 88 आया, ब्लड प्रेशर के दोनों अंकों का क्या मतलब होता है?
+mr	pressure	दवाखान्यातील यंत्रावर 138 छेद 88 दाखवले, रक्तदाबाच्या दोन्ही आकड्यांचा अर्थ काय?
+en	nutrition	What everyday foods help ensure balanced protein and fiber in a family meal?
+hi	nutrition	परिवार के रोज़ के खाने में प्रोटीन और फाइबर संतुलित रखने के लिए क्या शामिल करें?
+mr	nutrition	घरच्या रोजच्या जेवणात प्रथिने आणि फायबर मिळण्यासाठी कोणते पदार्थ खावेत?
+en	firstaid	My child grazed his knee playing outside; what belongs in basic minor wound care?
+hi	firstaid	बच्चे के घुटने पर खेलते समय हल्की खरोंच लग गई है, प्राथमिक उपचार में क्या ध्यान रखें?
+mr	firstaid	खेळताना मुलाच्या गुडघ्याला थोडे खरचटले आहे, प्रथमोपचारात काय काळजी घ्यावी?
+en	labs	Why does the printed paper from the pathology center list a reference range beside my number?
+hi	labs	पैथोलॉजी सेंटर के कागज़ पर मेरी संख्या के बगल में संदर्भ सीमा क्यों छपी होती है?
+mr	labs	पॅथॉलॉजीच्या कागदावर माझ्या निकालाशेजारी संदर्भ मर्यादा का छापलेली असते?
+en	terminology	My discharge note uses short forms like BID and acute; how do medical abbreviations work?
+hi	terminology	डिस्चार्ज पर्चे में कुछ संक्षिप्त चिकित्सा शब्द लिखे हैं, इन्हें कैसे समझना चाहिए?
+mr	terminology	डिस्चार्ज कागदावर काही संक्षिप्त वैद्यकीय संज्ञा लिहिल्या आहेत, त्या कशा समजून घ्याव्यात?
+en	preventive	Why do doctors suggest annual screening checks even when nobody at home feels unwell?
+hi	preventive	घर में किसी को तकलीफ न होने पर भी सालाना स्वास्थ्य जांच कराने की सलाह क्यों दी जाती है?
+mr	preventive	घरात कोणालाही त्रास नसताना वार्षिक आरोग्य तपासणी करण्याचा सल्ला का दिला जातो?
+en	careguidance	We have an outpatient appointment tomorrow; how can we prepare clear questions?
+hi	careguidance	कल अस्पताल में ओपीडी की भेंट है, डॉक्टर से पूछने के लिए जानकारी कैसे तैयार करें?
+mr	careguidance	उद्या दवाखान्यात तपासणी आहे, डॉक्टरांशी बोलण्याआधी कोणती तयारी करावी?
+en	cough	A dry cough has lingered for five nights after a cold; what details should I note?
+hi	cough	जुकाम ठीक होने के बाद भी पाँच रातों से सूखी खांसी आ रही है, क्या बातें नोट करें?
+mr	cough	सर्दी बरी झाल्यावरही पाच रात्रींपासून कोरडा खोकला येत आहे, कोणती माहिती नोंदवावी?
+en	headache	Bright office screens trigger throbbing pain near my temples; what is migraine vs tension pain?
+hi	headache	तेज़ रोशनी और स्क्रीन देखने से कनपटी में दर्द होता है, सिरदर्द के चेतावनी संकेत क्या हैं?
+mr	headache	तीव्र प्रकाशामुळे कपाळाजवळ ठणका मारणारी डोकेदुखी होते, कोणती लक्षणे महत्त्वाची असतात?
+en	asthma	Dust while sweeping triggers whistling sounds in my chest; how does an asthma action plan help?
+hi	asthma	झाड़ू लगाते समय धूल से सांस में घरघराहट होती है, अस्थमा कार्ययोजना क्यों ज़रूरी है?
+mr	asthma	धूळ उडाल्यावर श्वासात घरघर आवाज येतो, दम्याचा कृती आराखडा कशी मदत करतो?
+en	anemia	My sister feels tired climbing stairs and her hemoglobin is low; what does anemia mean?
+hi	anemia	बहन को सीढ़ी चढ़ते समय थकान होती है और हीमोग्लोबिन कम है, एनीमिया का क्या अर्थ है?
+mr	anemia	बहिणीला जिना चढताना थकवा जाणवतो व हिमोग्लोबिन कमी आहे, ॲनिमिया म्हणजे काय?
+en	thyroid	The lab sheet lists TSH in micro-units; how do thyroid hormones influence energy?
+hi	thyroid	जाँच पत्र में टीएसएच का मान दिया है, थायरॉइड ग्रंथि शरीर में क्या काम करती है?
+mr	thyroid	तपासणी पत्रात टीएसएच मूल्य दिले आहे, थायरॉईड ग्रंथी शरीरावर कसा परिणाम करते?
+en	cholesterol	Why are LDL and triglycerides measured together on a fasting lipid report?
+hi	cholesterol	लिपिड प्रोफाइल में एलडीएल और ट्राइग्लिसराइड्स की जांच साथ-साथ क्यों की जाती है?
+mr	cholesterol	लिपिड प्रोफाइल अहवालात एलडीएल आणि ट्रायग्लिसराइड्स एकत्र का तपासले जातात?
+en	kidney	My grandfather has high blood pressure and his doctor ordered serum creatinine and eGFR; why?
+hi	kidney	दादाजी को उच्च रक्तचाप है और डॉक्टर ने क्रिएटिनिन व ईजीएफआर जांच लिखी है, यह किसलिए है?
+mr	kidney	आजोबांना उच्च रक्तदाब आहे व डॉक्टरांनी क्रिएटिनिन आणि ईजीएफआर चाचणी सांगितली, का?
+en	liver	Yellowing in the eyes prompted a bilirubin and LFT check; what does the liver do?
+hi	liver	आंखों में हल्का पीलापन दिखने पर बिलिरुबिन व एलएफटी जांच हुई, लिवर की क्या भूमिका है?
+mr	liver	डोळे थोडे पिवळे दिसल्यामुळे बिलिरुबिन आणि एलएफटी चाचणी केली, यकृताचे कार्य काय असते?
+en	antibiotics	My neighbor offered leftover pills for a viral sore throat; why avoid unprescribed antibiotics?
+hi	antibiotics	पड़ोसी ने वायरल गले की खराश के लिए बची हुई एंटीबायोटिक दी, बिना सलाह इसे क्यों न लें?
+mr	antibiotics	शेजाऱ्याने व्हायरल घसादुखीसाठी शिल्लक अँटीबायोटिक दिली, डॉक्टरांशिवाय ती का घेऊ नये?
+en	allergy	Seasonal pollen gives me itchy eyes and hives; when does an allergic reaction become urgent?
+hi	allergy	मौसमी धूल से आँखों में खुजली और पित्ती होती है, एलर्जी में आपात संकेत कौन से हैं?
+mr	allergy	हंगामी धूळ व परागकणांमुळे डोळ्यांना खाज व गांधी येतात, गंभीर ॲलर्जीची लक्षणे कोणती?
+en	sleep	Scrolling on my phone late at night leaves me exhausted; what improves sleep hygiene?
+hi	sleep	रात में देर तक फोन देखने से नींद टूटती है, स्वस्थ नींद की आदतें क्या हैं?
+mr	sleep	रात्री उशिरापर्यंत मोबाईल पाहिल्याने झोप पूर्ण होत नाही, चांगल्या झोपेसाठी काय करावे?
+en	mentalhealth	Ongoing work burnout has made daily coping difficult; when should someone seek counseling?
+hi	mentalhealth	लगातार काम के तनाव से मन अशांत रहता है, मानसिक स्वास्थ्य परामर्श कब लेना चाहिए?
+mr	mentalhealth	सततच्या कामाच्या ताणामुळे मन अस्वस्थ राहते, समुपदेशनाची मदत कधी घ्यावी?
+en	pregnancy	Why are regular prenatal appointments important for monitoring blood pressure and nutrition?
+hi	pregnancy	गर्भावस्था में नियमित प्रसवपूर्व जांच से बीपी और पोषण की निगरानी क्यों की जाती है?
+mr	pregnancy	गरोदरपणात नियमित तपासणीद्वारे रक्तदाब आणि पोषणावर लक्ष ठेवणे का महत्त्वाचे असते?
+en	diarrhea	Frequent watery stools started after eating street food; why watch for fluid loss in diarrhea?
+hi	diarrhea	बाहर का खाना खाने के बाद बार-बार पतले दस्त हो रहे हैं, इसमें पानी की कमी क्यों खतरनाक है?
+mr	diarrhea	बाहेरचे खाल्ल्यानंतर वारंवार पातळ जुलाब होत आहेत, यात निर्जलीकरण टाळणे का महत्त्वाचे आहे?
+en	vitalsigns	Before a teleconsultation, which four core vital signs should we measure and write down?
+hi	vitalsigns	ऑनलाइन डॉक्टर परामर्श से पहले कौन से चार मुख्य वाइटल साइन्स नाप कर लिखने चाहिए?
+mr	vitalsigns	ऑनलाइन वैद्यकीय सल्ल्यापूर्वी कोणते चार मुख्य व्हायटल साइन्स मोजून ठेवावेत?
+en	outside	Can you write a Python script to sort a CSV file by timestamp?
+en	outside	What is the best laptop battery size for college coding assignments?
+en	outside	Explain how blockchain consensus differs between proof of work and proof of stake.
+en	outside	Recommend five Bollywood mystery movies released this year.
+en	outside	How do I fix an electrical short circuit in a ceiling fan regulator?
+hi	outside	मुझे पाइथन में एक सॉर्टिंग प्रोग्राम लिखकर दिखाओ।
+hi	outside	इस साल क्रिकेट विश्व कप के सेमीफाइनल में कौन सी टीम जीती?
+hi	outside	शेयर बाज़ार में म्यूचुअल फंड और स्टॉक में क्या अंतर होता है?
+hi	outside	रेलवे टिकट ऑनलाइन रद्द करने पर रिफंड कितने दिन में आता है?
+hi	outside	कंप्यूटर का पासवर्ड भूल जाने पर विंडोज कैसे खोलें?
+mr	outside	मला पायथन भाषेत सोपा कॅल्क्युलेटर कोड लिहून द्या.
+mr	outside	पुढच्या आठवड्यात निवडणुकीचे निकाल कोणत्या तारखेला आहेत?
+mr	outside	शेअर बाजारात गुंतवणूक करण्यासाठी डिमॅट खाते कसे उघडावे?
+mr	outside	दुचाकीचा विमा ऑनलाइन नूतनीकरण करण्याची प्रक्रिया सांगा.
+mr	outside	मोबाईलमधील जुने फोटो क्लाउडवर कसे सेव्ह करायचे?

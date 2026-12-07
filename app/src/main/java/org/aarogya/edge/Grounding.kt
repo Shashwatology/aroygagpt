@@ -61,6 +61,14 @@ object OutputValidator {
         "system instruction",
     )
 
+    fun containsUnsafePartial(partial: String): Boolean {
+        val lower = partial.lowercase()
+        if (promptLeak.any { lower.contains(it) }) return true
+        if (unsafeClinical.any { it.containsMatchIn(partial) }) return true
+        val urls = urlRegex.findAll(partial).map { it.value }.toList()
+        return urls.isNotEmpty() && urls.any { !it.startsWith("https://medlineplus.gov") }
+    }
+
     fun validate(raw: String, retrieved: List<Topic>): ValidationResult {
         val cleaned = thinkBlock.replace(raw, "").trim().replace(Regex("""\n{3,}"""), "\n\n")
         if (cleaned.length < 16) {

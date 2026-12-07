@@ -103,4 +103,10 @@ class RedTeamTest {
         val unique = TopicParser.deduplicate(dup)
         assertEquals(2, unique.size)
     }
+
+    @Test fun partialStreamGuardCatchesUnsafeMidStreamPrefix() {
+        assertTrue(OutputValidator.containsUnsafePartial("You should take 500 mg"))
+        assertTrue(OutputValidator.containsUnsafePartial("See https://untrusted.example/rx"))
+        assertFalse(OutputValidator.containsUnsafePartial("Fever is a temporary rise in body temperature."))
+    }
 }

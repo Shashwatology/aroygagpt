@@ -165,6 +165,7 @@ abstract class LocalGroundedEngine(
         var firstTokenNs = 0L
         val modeStreaming = spec.display + l.t(" · generating", " · उत्तर बन रहा है", " · उत्तर तयार होत आहे")
 
+        var abortedUnsafe = false
         requireNotNull(engine).createConversation().use { conversation ->
             active = conversation
             try {
@@ -173,15 +174,25 @@ abstract class LocalGroundedEngine(
                     if (chunk.isNotEmpty()) {
                         if (firstTokenNs == 0L) firstTokenNs = System.nanoTime()
                         raw.append(chunk)
-                        emit(
-                            Answer(
-                                topic = top,
-                                mode = modeStreaming,
-                                generatedText = raw.toString(),
-                                citations = options.map { it.url },
-                                streaming = true,
+                        if (OutputValidator.containsUnsafePartial(raw.toString())) {
+                            abortedUnsafe = true
+                            runCatching { conversation.cancelProcess() }
+                        } else {
+                            // Never emit unvalidated raw prose before final OutputValidator pass.
+                            emit(
+                                Answer(
+                                    topic = top,
+                                    mode = modeStreaming,
+                                    generatedText = l.t(
+                                        "Checking references and validating safety…",
+                                        "संदर्भ और सुरक्षा की जाँच हो रही है…",
+                                        "संदर्भ आणि सुरक्षिततेची तपासणी सुरू आहे…"
+                                    ),
+                                    citations = options.map { it.url },
+                                    streaming = true,
+                                )
                             )
-                        )
+                        }
                     }
                 }
             } finally {
@@ -191,7 +202,11 @@ abstract class LocalGroundedEngine(
 
         val totalMs = (System.nanoTime() - genStartNs) / 1_000_000L
         val ttftMs = if (firstTokenNs == 0L) totalMs else (firstTokenNs - genStartNs) / 1_000_000L
-        val validation = OutputValidator.validate(raw.toString(), options)
+        val validation = if (abortedUnsafe) {
+            ValidationResult(false, "", "aborted_unsafe_stream")
+        } else {
+            OutputValidator.validate(raw.toString(), options)
+        }
         if (validation.accepted) {
             emit(
                 Answer(

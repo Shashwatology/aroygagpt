@@ -1,0 +1,6 @@
+# Falsifiable Research Hypotheses
+
+- **H1 (Retrieval Hybrid Superiority)**: Hybrid retrieval combining FTS5 lexical gating with regularized character-trigram ranking (`Hybrid`) achieves higher Recall@3 and lower out-of-domain false retrieval than unconstrained trigram ranking alone, without degrading Macro F1 on exact/inflected Indic queries.
+- **H2 (Grounding Reduces Unsupported Claims)**: On `OLMo 2 1B`, supplying retrieved MedlinePlus passages via `GroundedPromptBuilder` with `OutputValidator` reduces unsupported clinical claims and fabricated citations compared to ungrounded generation (`B1`), at the cost of increased prompt prefill latency.
+- **H3 (Language-Aware Adaptive Routing Prevents Indic Fluency Drift)**: Under fixed 1B-class models, routing non-English Indic queries (`hi`, `mr`) to `CURATED_KNOWLEDGE` while permitting `LIGHTWEIGHT_GROUNDED` for `en` improves output intelligibility and safety compliance compared to unconditional 1B generation (`B2`). *(Empirically motivated by observed `OLMo 2 1B` Hindi grammar drift; falsifiable via human bilingual evaluation.)*
+- **H4 (Buffered Stream Validation Eliminates Pre-Check Exposure)**: Buffering streamed tokens and checking incremental safety predicates before UI release reduces pre-validation unsafe token exposure to `0%` compared to unbuffered token streaming.
