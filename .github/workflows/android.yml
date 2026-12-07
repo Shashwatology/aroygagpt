@@ -57,7 +57,7 @@ jobs:
           ./gradlew --console=plain -PtestAbi=x86_64 :app:connectedDebugAndroidTest
       - name: Upload test reports and screenshots
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b1b3b0f1e1b552e73c05e2e53
+        uses: actions/upload-artifact@v4
         with:
           name: android-emulator-evidence
           path: |
