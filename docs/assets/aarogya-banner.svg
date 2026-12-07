@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Aarogya Edge — Healthcare intelligence, beyond connectivity">
+  <rect width="1200" height="320" rx="18" fill="#FAF7F0"/>
+  <rect x="16" y="16" width="1168" height="288" rx="14" fill="#FFFDF8" stroke="#D7D2C5" stroke-width="1.5"/>
+
+  <!-- Subtle asymmetric botanical stem & leaves on right -->
+  <g transform="translate(880, 34)" fill="none">
+    <path d="M40 230 Q105 135 215 35" stroke="#5E6B47" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+    <path d="M95 158 Q25 130 42 66 Q112 84 95 158 Z" fill="#DCE6DD" stroke="#5E6B47" stroke-width="1.8"/>
+    <path d="M148 102 Q226 94 236 146 Q172 154 148 102 Z" fill="#E6EAD9" stroke="#5E6B47" stroke-width="1.8"/>
+    <path d="M175 72 Q152 24 198 16 Q216 54 175 72 Z" fill="#DCE6DD" stroke="#164234" stroke-width="1.5" opacity="0.8"/>
+    <!-- Minimal pulse line integrated cleanly -->
+    <path d="M18 205 H72 L92 162 L114 232 L132 188 H196" stroke="#164234" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  </g>
+
+  <!-- Brand eyebrow -->
+  <g transform="translate(64, 62)">
+    <rect x="0" y="0" width="218" height="28" rx="6" fill="#DCE6DD" stroke="#C5D3C6" stroke-width="1"/>
+    <text x="14" y="19" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.8" fill="#164234">OFFLINE EDGE HEALTHCARE AI</text>
+  </g>
+
+  <!-- Editorial serif title -->
+  <text x="64" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="600" fill="#164234" letter-spacing="-1">aarogya.</text>
+
+  <!-- Subtitle -->
+  <text x="66" y="198" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400" fill="#525C54">Healthcare intelligence, beyond connectivity.</text>
+
+  <!-- Clean capability tags -->
+  <g transform="translate(64, 232)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="500">
+    <rect x="0" y="0" width="142" height="32" rx="8" fill="#164234"/>
+    <text x="16" y="21" fill="#FAF7F0">Android · Compose</text>
+
+    <rect x="154" y="0" width="136" height="32" rx="8" fill="#E6EAD9" stroke="#D7D2C5" stroke-width="1"/>
+    <text x="170" y="21" fill="#1B241E">LiteRT-LM Edge</text>
+
+    <rect x="302" y="0" width="128" height="32" rx="8" fill="#E6EAD9" stroke="#D7D2C5" stroke-width="1"/>
+    <text x="318" y="21" fill="#1B241E">EN · HI · MR</text>
+
+    <rect x="442" y="0" width="166" height="32" rx="8" fill="#F1ECE0" stroke="#D7D2C5" stroke-width="1"/>
+    <text x="458" y="21" fill="#1B241E">Zero Internet Perm</text>
+  </g>
+</svg>
