@@ -1,16 +1,16 @@
-# Model Card — Aarogya Edge (V2)
+# Model Card — Aarogya Edge (Phase III)
 
 ## 1. Trained On-Device Multilingual Topic Ranker (`ranker.json`)
 
 - **Model type**: Multinomial Logistic Regression over unique normalized character trigrams (`^word$` windowed by 3), trained in pure Python (`training/train.py`).
-- **Role in V2**: Acts as the routing/ranking intelligence over SQLite FTS5-retrieved candidates across 25 medical topics in English (`en`), Hindi (`hi`), and Marathi (`mr`).
-- **Training corpus**: `570` synthetic phrases (`210` in `training/train.tsv` across 7 core topics + `360` in `training/train_extra_topics.tsv` across 18 V2 topics; `190` EN, `190` HI, `190` MR).
+- **Role in V2/V3**: Acts as the routing/ranking intelligence over SQLite FTS5-retrieved candidates across 25 medical topics in English (`en`), Hindi (`hi`), and Marathi (`mr`).
+- **Training corpus**: `750` balanced synthetic phrases (`210` in `training/train.tsv` across 7 core topics + `540` in `training/train_extra_topics.tsv` across 18 V2 topics; `30` per class, `250` EN, `250` HI, `250` MR, including Romanized/Hinglish and spelling variations).
 - **Dataset audit**: `0` exact training duplicates, `0` train/test near-duplicates at Jaccard >= 0.85, strict disjointness enforced against all evaluation files.
-- **5-fold stratified CV**: `362/570 = 63.51%` (`selected_l2 = 0.0005`).
+- **5-fold stratified CV**: `541/750 = 72.13%` (`selected_l2 = 0.0005`, up from `63.51%`).
 - **Held-out evaluations**:
-  - `fixtures/antigravity-eval.tsv` (21 queries, 7 core topics): **21/21** (`1.0` Macro F1 across EN, HI, MR).
-  - `fixtures/extended-eval.tsv` (60 queries, 10 V1 topics): **60/60** (`1.0` Macro F1 across EN, HI, MR).
-  - `fixtures/v2-eval.tsv` (150 unseen queries across all 25 topics): **82.0% accuracy (`123/150`)**, **0.8084 Macro F1** (`en`: `43/50`, `0.864` F1; `hi`: `40/50`, `0.7747` F1; `mr`: `40/50`, `0.7802` F1).
+  - `fixtures/antigravity-eval.tsv` (21 queries, 7 core topics): **20/21** (`0.9714` Macro F1; `en`: `6/7`, `hi`: `7/7`, `mr`: `7/7`).
+  - `fixtures/extended-eval.tsv` (60 queries, 10 V1 topics): **59/60** (`0.9909` Macro F1; `en`: `20/20`, `hi`: `19/20`, `mr`: `20/20`).
+  - `fixtures/v2-eval.tsv` (150 unseen queries across all 25 topics): **86.67% accuracy (`130/150`)**, **0.8675 Macro F1** (`en`: `41/50`, `0.8213` F1; `hi`: `45/50`, `0.9002` F1; `mr`: `44/50`, `0.8760` F1).
 - **Clinical disclaimer**: Topic-classification accuracy measures retrieval routing only and does not establish clinical or diagnostic accuracy.
 
 ## 2. Local Generative Models (LiteRT-LM 0.20.1)

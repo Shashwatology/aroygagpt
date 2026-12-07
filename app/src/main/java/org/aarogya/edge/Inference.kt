@@ -32,6 +32,7 @@ class ModelFiles(private val app: Context) {
     fun file(m: ModelSpec) = File(dir, m.sha + ".litertlm")
     fun supported(m: ModelSpec) = "arm64-v8a" in Build.SUPPORTED_ABIS && ram >= m.minRam
     fun installed(m: ModelSpec) = file(m).let { it.isFile && it.length() == m.bytes }
+    fun delete(m: ModelSpec): Boolean = file(m).delete()
     suspend fun import(uri: Uri, spec: ModelSpec) {
         require(supported(spec)) { "device" }
         val cr = app.contentResolver

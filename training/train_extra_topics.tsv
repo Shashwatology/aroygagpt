@@ -358,3 +358,183 @@ mr	vitalsigns	पल्स ऑक्सिमीटरवरील ऑक्स�
 mr	vitalsigns	तपासणीपूर्वी व्हायटल साइन्सची अचूक नोंद ठेवणे
 mr	vitalsigns	nadi thoke ani spo2 oxygen level mahiti
 mr	vitalsigns	नाडी व श्वासोच्छ्वासातील बदल नोंदवणे
+en	cough	wet cough with chest congestion for a week
+en	cough	dry tickling coff after viral cold
+en	cough	khansi coming continuously while lying down
+en	cough	mucus color and cough duration notes
+hi	cough	लगातार खांसी आने से गले में दर्द और बलगम
+hi	cough	रात को सोते समय सूखी खांसी बढ़ना
+hi	cough	sardi ke baad lambi khansi aur kaph
+hi	cough	खांसी में कफ और सीने में जकड़न महसूस होना
+mr	cough	सतत येणाऱ्या खोकल्यामुळे झोप न लागणे
+mr	cough	सर्दीनंतरही आठवडाभर खोकला आणि कफ टिकणे
+mr	cough	khokla ani ghashat khavkhav karne
+mr	cough	ओला खोकला आणि छातीत कफ साचणे
+en	headache	pounding migraine pain behind one eye
+en	headache	head ache from skipping meals or water
+en	headache	sir dard with sensitivity to loud noise
+en	headache	warning signs of sudden thunderclap head pain
+hi	headache	पानी कम पीने और तनाव से सिरदर्द होना
+hi	headache	माथे में भारीपन और माइग्रेन का दर्द
+hi	headache	aadhe sir mein dard aur roshni se chubhan
+hi	headache	अचानक तेज़ सिरदर्द के साथ धुंधला दिखना
+mr	headache	पाणी कमी प्यायल्यामुळे होणारी डोकेदुखी
+mr	headache	ताण व झोप न झाल्याने कपाळ दुखणे
+mr	headache	ardhashishi dokedukhi ani ulti watne
+mr	headache	डोकेदुखीसोबत मान आखडणे आणि तीव्र वेदना
+en	asthma	wheezing breath and chest tightness at night
+en	asthma	asthama rescue inhaler technique check
+en	asthma	pollen smoke and exercise induced asthma
+en	asthma	recording peak expiratory flow daily
+hi	asthma	रात में सांस फूलना और सीने से सीटी की आवाज
+hi	asthma	अस्थमा पंप या इन्हेलर लेने का तरीका
+hi	asthma	dhool aur dhuen se dama ka daura padna
+hi	asthma	अस्थमा में श्वास नली की सूजन कम करना
+mr	asthma	रात्री श्वास घ्यायला त्रास आणि घरघर आवाज
+mr	asthma	दम्याचा पंप किंवा इन्हेलर योग्य वापरणे
+mr	asthma	dhur ani thand haveshi asthama vadne
+mr	asthma	श्वसननलिका आकुंचन पावल्यामुळे दम लागणे
+en	anemia	low hb count and constant tiredness
+en	anemia	iron deficiency anemia symptoms in women
+en	anemia	pale lower eyelids and dizziness from anemia
+en	anemia	cbc hemoglobin ferritin and mcv lab test
+hi	anemia	खून में हीमोग्लोबिन कम होने से चक्कर आना
+hi	anemia	आयरन की कमी और एनीमिया की जांच
+hi	anemia	khoon ki kami hb kam hona thakan
+hi	anemia	त्वचा पीली पड़ना और सीढ़ी चढ़ते सांस फूलना
+mr	anemia	रक्तातील हिमोग्लोबिन कमी झाल्याने थकवा व चक्कर
+mr	anemia	लोहाच्या कमतरतेमुळे होणारा ॲनिमिया तपासणे
+mr	anemia	hb kami hone ani ashaktapana yene
+mr	anemia	नखे पांढरी पडणे आणि काम करताना दम लागणे
+en	thyroid	underactive thyroid weight gain and fatigue
+en	thyroid	overactive hyperthyroidism rapid pulse anxiety
+en	thyroid	thyroid panel t3 t4 tsh blood report
+en	thyroid	swelling at base of neck goiter check
+hi	thyroid	थायरॉइड बढ़ने या घटने के लक्षण समझना
+hi	thyroid	टी3 टी4 और टीएसएच ब्लड टेस्ट रिपोर्ट
+hi	thyroid	thyroid badhne se wajan aur thakan
+hi	thyroid	हाइपोथायरॉइड में सुस्ती और ठंड ज्यादा लगना
+mr	thyroid	थायरॉईड कमी किंवा जास्त होण्याची लक्षणे
+mr	thyroid	टी3 टी4 आणि टीएसएच रक्त तपासणी अहवाल
+mr	thyroid	thyroid gland suj ani vajan vadne
+mr	thyroid	थायरॉईड संप्रेरकांच्या असंतुलनाचा शरीरावर परिणाम
+en	cholesterol	high ldl cholesterol and plaque buildup risk
+en	cholesterol	ways lifestyle affects hdl and triglycerides
+en	cholesterol	understanding lipid profile cholestrol numbers
+en	cholesterol	fasting cholesterol check every few years
+hi	cholesterol	खून में खराब एलडीएल कोलेस्ट्रॉल बढ़ना
+hi	cholesterol	ट्राइग्लिसराइड्स और एचडीएल स्तर का महत्व
+hi	cholesterol	cholesterol badhne se dil ki nason par asar
+hi	cholesterol	लिपिड प्रोफाइल जांच से पहले खाली पेट रहना
+mr	cholesterol	रक्तातील वाईट एलडीएल कोलेस्टेरॉल वाढण्याचा धोका
+mr	cholesterol	एचडीएल चांगले कोलेस्टेरॉल आणि ट्रायग्लिसराइड्स
+mr	cholesterol	cholesterol vadne ani lipid profile ahaval
+mr	cholesterol	हृदयविकाराचा धोका टाळण्यासाठी कोलेस्टेरॉल तपासणी
+en	kidney	rising serum creatinine and low egfr meaning
+en	kidney	foamy urine proteinuria and kidney screening
+en	kidney	protecting renal function in hypertension
+en	kidney	kidney stone versus chronic kidney check
+hi	kidney	सीरम क्रिएटिनिन बढ़ने और ईजीएफआर घटने का अर्थ
+hi	kidney	पेशाब में झाग या प्रोटीन और किडनी की सुरक्षा
+hi	kidney	kidney kharab hone ke shuruati lakshan
+hi	kidney	बिना सलाह दर्द की गोली से किडनी पर असर
+mr	kidney	सीरम क्रिएटिनिन वाढणे आणि ईजीएफआर कमी होणे
+mr	kidney	लघवीत फेस किंवा प्रथिने दिसणे मूत्रपिंड तपासणी
+mr	kidney	kidney creatinine ani mutrapind kalji
+mr	kidney	उच्च रक्तदाब व मधुमेहात मूत्रपिंडाची तपासणी
+en	liver	elevated sgot sgpt alt ast enzymes
+en	liver	fatty liver ultrasound finding follow up
+en	liver	jaundice yellow sclera and high bilirubin
+en	liver	hepatitis screening and liver panel lft
+hi	liver	एसजीओटी एसजीपीटी और लिवर एंजाइम बढ़ना
+hi	liver	पीलिया में बिलिरुबिन बढ़ना और आंख पीली होना
+hi	liver	fatty liver sgot sgpt badhne par kya karein
+hi	liver	लिवर फंक्शन टेस्ट रिपोर्ट में एंजाइम स्तर
+mr	liver	एसजीओटी एसजीपीटी आणि यकृत एन्झाईम्स वाढणे
+mr	liver	काविळीत डोळे पिवळे होणे व बिलिरुबिन वाढणे
+mr	liver	fatty liver ani lft ahaval mahiti
+mr	liver	यकृताचे कार्य तपासण्यासाठी एलएफटी रक्त चाचणी
+en	antibiotics	why stopping antibiotics early causes resistance
+en	antibiotics	antibiotics do not help viral flu or sore throat
+en	antibiotics	taking antibotic only with valid prescription
+en	antibiotics	gut upset side effects during antibiotic course
+hi	antibiotics	अधूरी एंटीबायोटिक छोड़ने से दवा बेअसर होना
+hi	antibiotics	जुकाम और वायरल बुखार में एंटीबायोटिक की जरूरत नहीं
+hi	antibiotics	antibiotic course poora karna kyun zaroori hai
+hi	antibiotics	जीवाणु संक्रमण के लिए चिकित्सक द्वारा दी एंटीबायोटिक
+mr	antibiotics	अँटीबायोटिकचा कोर्स अर्धवट सोडण्याचे तोटे
+mr	antibiotics	व्हायरल ताप व सर्दीमध्ये अँटीबायोटिक न घेणे
+mr	antibiotics	antibiotic aushadh doctor sallyashivay nako
+mr	antibiotics	जिवाणू संसर्गावर योग्य अँटीबायोटिक वापरणे
+en	allergy	itchy watery eyes and pollen hay fever
+en	allergy	red itchy skin welts hives from food allergy
+en	allergy	drug allergy rash warning for clinic chart
+en	allergy	anaphylaxis throat swelling urgent emergency
+hi	allergy	आंखों में खुजली पानी आना और धूल से एलर्जी
+hi	allergy	दवा या खाने से शरीर पर लाल चकत्ते पित्ती उछलना
+hi	allergy	allergy ke daane aur gale mein sujan
+hi	allergy	गंभीर एलर्जी प्रतिक्रिया में सांस अटकने के संकेत
+mr	allergy	धूळ किंवा अन्नामुळे डोळे चुरचुरणे व शिंका येणे
+mr	allergy	औषध किंवा अन्नाच्या ॲलर्जीमुळे अंगावर लाल गांधी
+mr	allergy	allergy mule angavar khaj ani gandhi
+mr	allergy	गंभीर ॲलर्जीत चेहरा किंवा घसा सुजणे तातडीची स्थिती
+en	sleep	trouble falling asleep and waking up tired
+en	sleep	sleep hygiene habits blue light and caffeine
+en	sleep	loud snoring pauses in breathing sleep apnea
+en	sleep	why seven to eight hours of sleep restores body
+hi	sleep	रात में देर तक नींद न आना और करवटें बदलना
+hi	sleep	अच्छी नींद के लिए सोने का समय और कमरा शांत रखना
+hi	sleep	raat ko neend tutna aur kharrate aana
+hi	sleep	अनिद्रा से दिन में सुस्ती और काम पर असर
+mr	sleep	रात्री लवकर झोप न लागणे आणि मध्येच जाग येणे
+mr	sleep	शांत झोपेसाठी झोपेची वेळ व सवयी सुधारणे
+mr	sleep	zop na lagne ani ratri ghorne
+mr	sleep	अपुऱ्या झोपेमुळे दिवसा थकवा व चिडचिडेपणा जाणवणे
+en	mentalhealth	persistent worry racing thoughts and panic
+en	mentalhealth	feeling low hopeless and losing interest
+en	mentalhealth	stress burnout recovery and counseling help
+en	mentalhealth	supporting mental wellness alongside physical health
+hi	mentalhealth	लगातार घबराहट बेचैनी और मानसिक तनाव रहना
+hi	mentalhealth	मन उदास रहना और किसी काम में मन न लगना
+hi	mentalhealth	tanav chinta aur mansik thakan se kaise ubrein
+hi	mentalhealth	तनाव कम करने के लिए परामर्श और परिवार का सहयोग
+mr	mentalhealth	सतत काळजी अस्वस्थता आणि मानसिक ताण जाणवणे
+mr	mentalhealth	मन उदास राहणे व कामात उत्साह न वाटणे
+mr	mentalhealth	mansik tanav ghabrat ani samupdeshan
+mr	mentalhealth	भावनिक ताणासाठी तज्ज्ञ डॉक्टर किंवा समुपदेशकाची मदत
+en	pregnancy	iron folic acid calcium in antenatal care
+en	pregnancy	trimester checkups ultrasound and blood pressure
+en	pregnancy	pregnancy warning signs bleeding or severe swelling
+en	pregnancy	safe diet hydration and rest when pregnant
+hi	pregnancy	गर्भावस्था में आयरन कैल्शियम और फोलिक एसिड
+hi	pregnancy	प्रेग्नेंसी में बीपी शुगर और सोनोग्राफी जांच
+hi	pregnancy	garbhavastha mein sujan ya raktasrav sanket
+hi	pregnancy	गर्भवती महिला के लिए पौष्टिक आहार और आराम
+mr	pregnancy	गरोदरपणात लोह फॉलिक ॲसिड आणि कॅल्शियम तपासणी
+mr	pregnancy	गर्भारपणात बीपी साखर व सोनोग्राफी तपासणी
+mr	pregnancy	garodarpanat suj raktasrav ani arogya
+mr	pregnancy	प्रसूतीपूर्वी पौष्टिक आहार आणि नियमित वैद्यकीय भेट
+en	diarrhea	watery stools stomach cramps and dehydration risk
+en	diarrhea	mixing oral rehydration salts ors packet safely
+en	diarrhea	food poisoning loose motions and clean water
+en	diarrhea	red flags with diarrhea blood or high fever
+hi	diarrhea	पतले दस्त पेट में मरोड़ और पानी की कमी
+hi	diarrhea	ओआरएस का घोल सही मात्रा में पानी में बनाना
+hi	diarrhea	dast aur pet kharab hone par ors peena
+hi	diarrhea	दस्त के साथ खून आना या पेशाब बंद होना गंभीर संकेत
+mr	diarrhea	पाण्यासारखे जुलाब पोटात मुरडा आणि थकवा येणे
+mr	diarrhea	ओआरएस पावडर स्वच्छ पाण्यात योग्य प्रमाणात मिसळणे
+mr	diarrhea	julab ani pot dukhne ors dravan upay
+mr	diarrhea	जुलाबामध्ये ताप किंवा रक्त दिसल्यास तातडीची तपासणी
+en	vitalsigns	normal adult pulse bpm and respiratory rate
+en	vitalsigns	using finger pulse oximeter for spo2 reading
+en	vitalsigns	measuring temperature pulse breathing and bp
+en	vitalsigns	what low oxygen saturation below 94 means
+hi	vitalsigns	सामान्य नाड़ी गति सांस की दर और पल्स ऑक्सीमीटर
+hi	vitalsigns	उंगली पर ऑक्सीमीटर से एसपीओ2 ऑक्सीजन मापना
+hi	vitalsigns	pulse rate spo2 aur bp kaise note karein
+hi	vitalsigns	बुखार नाड़ी और सांस की गिनती एक साथ दर्ज करना
+mr	vitalsigns	सामान्य नाडीचे ठोके श्वासोच्छ्वासाचा दर आणि ऑक्सिजन
+mr	vitalsigns	बोटावरील ऑक्सिमीटरने एसपीओ2 पातळी तपासणे
+mr	vitalsigns	pulse spo2 ani tapman nond kashi thevavi
+mr	vitalsigns	तपासणीपूर्वी चार मुख्य व्हायटल साइन्स नोंदवून ठेवणे

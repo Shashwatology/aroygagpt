@@ -1,4 +1,4 @@
-# Data Sources & Licensing Manifest (V2)
+# Data Sources & Licensing Manifest (Phase III)
 
 All 25 bundled medical reference topics in `app/src/main/assets/topics.json` contain project-authored educational summaries inspired by public MedlinePlus pages, paired with explicit source URLs and `edition = 2026-12-07`.
 
@@ -39,7 +39,7 @@ External expansion packs can be loaded at runtime from `<noBackupFilesDir>/knowl
 | File | Rows / Items | Provenance | Patient Data |
 | --- | --- | --- | --- |
 | `training/train.tsv` | 210 rows (7 core topics × 3 langs × 10) | Synthetic project-authored educational queries | None |
-| `training/train_extra_topics.tsv` | 360 rows (18 V2 topics × 3 langs) | Synthetic project-authored + transliterated queries | None |
+| `training/train_extra_topics.tsv` | 540 rows (18 V2 topics × 3 langs × 10) | Synthetic, Hinglish, Romanized, and typo-variant queries | None |
 | `fixtures/antigravity-eval.tsv` | 21 rows (7 core topics × 3 langs) | Synthetic held-out queries generated via Antigravity CLI | None |
 | `fixtures/extended-eval.tsv` | 60 rows (10 V1 topics × 3 langs × 2) | Synthetic held-out queries | None |
 | `fixtures/v2-eval.tsv` | 150 rows (25 V2 topics × 3 langs × 2) | Synthetic held-out queries | None |

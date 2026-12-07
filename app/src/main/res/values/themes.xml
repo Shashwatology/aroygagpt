@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AarogyaEdge" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FAF7F0</item>
+        <item name="android:windowSplashScreenBackground">#FAF7F0</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#164234</item>
+    </style>
+</resources>

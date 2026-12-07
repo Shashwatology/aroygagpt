@@ -1,41 +1,41 @@
 {
   "algorithm": "multinomial_logistic_regression_char_trigram",
-  "training_rows": 570,
+  "training_rows": 750,
   "topic_count": 25,
   "dataset_audit": {
     "train_exact_duplicates": 0,
     "train_test_near_duplicates_jaccard_085": 0,
-    "class_min_count": 18,
+    "class_min_count": 30,
     "class_max_count": 30,
     "language_counts": {
-      "en": 190,
-      "hi": 190,
-      "mr": 190
+      "en": 250,
+      "hi": 250,
+      "mr": 250
     }
   },
   "selected_l2": 0.0005,
   "cross_validation_5fold": {
     "0.0005": {
-      "correct": 362,
-      "total": 570,
-      "accuracy": 0.6351
+      "correct": 541,
+      "total": 750,
+      "accuracy": 0.7213
     },
     "0.002": {
-      "correct": 361,
-      "total": 570,
-      "accuracy": 0.6333
+      "correct": 541,
+      "total": 750,
+      "accuracy": 0.7213
     },
     "0.005": {
-      "correct": 361,
-      "total": 570,
-      "accuracy": 0.6333
+      "correct": 539,
+      "total": 750,
+      "accuracy": 0.7187
     }
   },
   "evaluation": {
     "en": {
-      "correct": 7,
+      "correct": 6,
       "total": 7,
-      "macro_f1": 1.0
+      "macro_f1": 0.8571
     },
     "hi": {
       "correct": 7,
@@ -48,8 +48,15 @@
       "macro_f1": 1.0
     }
   },
-  "antigravity_macro_f1": 1.0,
-  "errors": [],
+  "antigravity_macro_f1": 0.9714,
+  "errors": [
+    [
+      "en",
+      "fever",
+      "vitalsigns",
+      "Why does body temperature rise when the immune system responds to an infection?"
+    ]
+  ],
   "extended_evaluation": {
     "en": {
       "correct": 20,
@@ -57,9 +64,9 @@
       "macro_f1": 1.0
     },
     "hi": {
-      "correct": 20,
+      "correct": 19,
       "total": 20,
-      "macro_f1": 1.0
+      "macro_f1": 0.9667
     },
     "mr": {
       "correct": 20,
@@ -67,38 +74,45 @@
       "macro_f1": 1.0
     }
   },
-  "extended_macro_f1": 1.0,
-  "extended_errors": [],
+  "extended_macro_f1": 0.9909,
+  "extended_errors": [
+    [
+      "hi",
+      "hydration",
+      "diarrhea",
+      "ज्यादा पसीना आने या दस्त होने पर शरीर में पानी की कमी कैसे हो जाती है?"
+    ]
+  ],
   "v2_evaluation": {
-    "accuracy": 0.82,
-    "macro_f1": 0.8084,
+    "accuracy": 0.8667,
+    "macro_f1": 0.8675,
     "per_language": {
       "en": {
-        "correct": 43,
+        "correct": 41,
         "total": 50,
-        "macro_f1": 0.864
+        "macro_f1": 0.8213
       },
       "hi": {
-        "correct": 40,
+        "correct": 45,
         "total": 50,
-        "macro_f1": 0.7747
+        "macro_f1": 0.9002
       },
       "mr": {
-        "correct": 40,
+        "correct": 44,
         "total": 50,
-        "macro_f1": 0.7802
+        "macro_f1": 0.876
       }
     },
     "per_class": {
       "allergy": {
-        "precision": 1.0,
+        "precision": 0.75,
         "recall": 1.0,
-        "f1": 1.0
+        "f1": 0.8571
       },
       "anemia": {
         "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6667
+        "recall": 0.6667,
+        "f1": 0.8
       },
       "antibiotics": {
         "precision": 1.0,
@@ -111,9 +125,9 @@
         "f1": 1.0
       },
       "careguidance": {
-        "precision": 0.4,
-        "recall": 1.0,
-        "f1": 0.5714
+        "precision": 0.4167,
+        "recall": 0.8333,
+        "f1": 0.5556
       },
       "cholesterol": {
         "precision": 1.0,
@@ -126,29 +140,29 @@
         "f1": 0.8
       },
       "diabetes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "diarrhea": {
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6
+      },
+      "fever": {
         "precision": 0.8571,
         "recall": 1.0,
         "f1": 0.9231
       },
-      "diarrhea": {
-        "precision": 1.0,
-        "recall": 0.1667,
-        "f1": 0.2857
-      },
-      "fever": {
-        "precision": 0.75,
-        "recall": 1.0,
-        "f1": 0.8571
-      },
       "firstaid": {
         "precision": 1.0,
-        "recall": 0.8333,
-        "f1": 0.9091
+        "recall": 0.6667,
+        "f1": 0.8
       },
       "headache": {
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0
+        "recall": 0.8333,
+        "f1": 0.9091
       },
       "hydration": {
         "precision": 0.6667,
@@ -157,18 +171,18 @@
       },
       "kidney": {
         "precision": 1.0,
-        "recall": 0.6667,
-        "f1": 0.8
+        "recall": 1.0,
+        "f1": 1.0
       },
       "labs": {
-        "precision": 0.6667,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.8
+        "f1": 1.0
       },
       "liver": {
         "precision": 1.0,
-        "recall": 0.8333,
-        "f1": 0.9091
+        "recall": 1.0,
+        "f1": 1.0
       },
       "mentalhealth": {
         "precision": 1.0,
@@ -176,34 +190,34 @@
         "f1": 1.0
       },
       "nutrition": {
-        "precision": 0.8571,
-        "recall": 1.0,
-        "f1": 0.9231
-      },
-      "pregnancy": {
-        "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6667
-      },
-      "pressure": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0
       },
-      "preventive": {
-        "precision": 0.5556,
+      "pregnancy": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "pressure": {
+        "precision": 1.0,
         "recall": 0.8333,
-        "f1": 0.6667
+        "f1": 0.9091
+      },
+      "preventive": {
+        "precision": 0.8333,
+        "recall": 0.8333,
+        "f1": 0.8333
       },
       "sleep": {
-        "precision": 0.5,
-        "recall": 0.1667,
-        "f1": 0.25
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6
       },
       "terminology": {
-        "precision": 0.625,
+        "precision": 0.8333,
         "recall": 0.8333,
-        "f1": 0.7143
+        "f1": 0.8333
       },
       "thyroid": {
         "precision": 1.0,
@@ -221,9 +235,8 @@
         "allergy": 6
       },
       "anemia": {
-        "anemia": 3,
+        "anemia": 4,
         "terminology": 1,
-        "careguidance": 1,
         "sleep": 1
       },
       "antibiotics": {
@@ -233,7 +246,8 @@
         "asthma": 6
       },
       "careguidance": {
-        "careguidance": 6
+        "allergy": 1,
+        "careguidance": 5
       },
       "cholesterol": {
         "cholesterol": 6
@@ -247,33 +261,31 @@
       },
       "diarrhea": {
         "hydration": 3,
-        "diarrhea": 1,
-        "fever": 1,
-        "labs": 1
+        "diarrhea": 3
       },
       "fever": {
         "fever": 6
       },
       "firstaid": {
-        "firstaid": 5,
-        "careguidance": 1
+        "firstaid": 4,
+        "allergy": 1,
+        "pregnancy": 1
       },
       "headache": {
-        "headache": 6
+        "diarrhea": 1,
+        "headache": 5
       },
       "hydration": {
         "hydration": 6
       },
       "kidney": {
-        "kidney": 4,
-        "labs": 2
+        "kidney": 6
       },
       "labs": {
         "labs": 6
       },
       "liver": {
-        "liver": 5,
-        "nutrition": 1
+        "liver": 6
       },
       "mentalhealth": {
         "mentalhealth": 6
@@ -282,22 +294,19 @@
         "nutrition": 6
       },
       "pregnancy": {
-        "terminology": 1,
-        "pregnancy": 3,
-        "careguidance": 1,
-        "preventive": 1
+        "pregnancy": 6
       },
       "pressure": {
-        "pressure": 6
+        "pressure": 5,
+        "careguidance": 1
       },
       "preventive": {
         "preventive": 5,
-        "diabetes": 1
+        "pregnancy": 1
       },
       "sleep": {
-        "sleep": 1,
-        "careguidance": 3,
-        "preventive": 2
+        "sleep": 3,
+        "careguidance": 3
       },
       "terminology": {
         "terminology": 5,
@@ -307,7 +316,7 @@
         "thyroid": 6
       },
       "vitalsigns": {
-        "terminology": 1,
+        "pregnancy": 1,
         "vitalsigns": 3,
         "preventive": 1,
         "fever": 1
@@ -317,6 +326,12 @@
   "v2_errors": [
     [
       "en",
+      "firstaid",
+      "allergy",
+      "When should someone call emergency dispatchers instead of relying only on first aid?"
+    ],
+    [
+      "en",
       "terminology",
       "careguidance",
       "Why should patients ask a pharmacist to clarify unfamiliar abbreviations on notes?"
@@ -324,8 +339,20 @@
     [
       "en",
       "preventive",
-      "diabetes",
+      "pregnancy",
       "How do regular checkups support early awareness of high blood pressure and sugar?"
+    ],
+    [
+      "en",
+      "careguidance",
+      "allergy",
+      "What details about current medicines, supplements, and allergies help at a clinic visit?"
+    ],
+    [
+      "en",
+      "headache",
+      "diarrhea",
+      "What everyday factors like tension or dehydration can contribute to headaches?"
     ],
     [
       "en",
@@ -341,12 +368,6 @@
     ],
     [
       "en",
-      "pregnancy",
-      "terminology",
-      "Why do regular antenatal visits review nutrition, supplements, and safe medicines?"
-    ],
-    [
-      "en",
       "diarrhea",
       "hydration",
       "Why does frequent watery diarrhea increase the risk of fluid and salt loss?"
@@ -354,8 +375,14 @@
     [
       "en",
       "vitalsigns",
-      "terminology",
+      "pregnancy",
       "Which four core measurements make up routine vital signs in a checkup?"
+    ],
+    [
+      "hi",
+      "pressure",
+      "careguidance",
+      "बीपी जांच की दोनों संख्याओं को एक साथ नोट करना क्यों ज़रूरी होता है?"
     ],
     [
       "hi",
@@ -365,51 +392,15 @@
     ],
     [
       "hi",
-      "anemia",
-      "careguidance",
-      "एनीमिया के कारण होने वाली थकान की जड़ जानने के लिए डॉक्टर जांच क्यों करते हैं?"
-    ],
-    [
-      "hi",
-      "kidney",
-      "labs",
-      "गुर्दे की कार्यप्रणाली जांचने में पेशाब के प्रोटीन टेस्ट की क्या भूमिका होती है?"
-    ],
-    [
-      "hi",
-      "liver",
-      "nutrition",
-      "पोषक तत्वों को संसाधित करने और रक्त साफ करने में लिवर क्या भूमिका निभाता है?"
-    ],
-    [
-      "hi",
-      "sleep",
-      "preventive",
-      "शांत अंधेरा कमरा और नियमित समय स्वस्थ नींद की आदतों में कैसे मदद करते हैं?"
-    ],
-    [
-      "hi",
       "sleep",
       "careguidance",
       "लगातार अनिद्रा या तेज़ खर्राटों की समस्या पर डॉक्टर से परामर्श क्यों लेना चाहिए?"
     ],
     [
       "hi",
-      "pregnancy",
-      "careguidance",
-      "गर्भवती महिलाओं को कोई भी दवा लेने से पहले प्रसूति चिकित्सक से क्यों पूछना चाहिए?"
-    ],
-    [
-      "hi",
       "diarrhea",
       "hydration",
       "दस्त के कारण शरीर में पानी और इलेक्ट्रोलाइट्स की कमी होने का खतरा क्यों बढ़ जाता है?"
-    ],
-    [
-      "hi",
-      "diarrhea",
-      "fever",
-      "अतिसार के साथ तेज़ बुखार या मल में खून दिखने पर तुरंत चिकित्सकीय जांच क्यों ज़रूरी है?"
     ],
     [
       "hi",
@@ -420,7 +411,7 @@
     [
       "mr",
       "firstaid",
-      "careguidance",
+      "pregnancy",
       "गंभीर आपत्कालीन प्रसंगी स्थानिक आपत्कालीन सेवेला कधी फोन करावा?"
     ],
     [
@@ -437,39 +428,15 @@
     ],
     [
       "mr",
-      "kidney",
-      "labs",
-      "मूत्रपिंडाचे कार्य तपासताना लघवीतील प्रथिनांची चाचणी का उपयुक्त ठरते?"
-    ],
-    [
-      "mr",
-      "sleep",
-      "preventive",
-      "झोपण्याची नियमित वेळ आणि शांत खोली चांगल्या झोपेला कशी मदत करतात?"
-    ],
-    [
-      "mr",
       "sleep",
       "careguidance",
       "सतत निद्रानाश किंवा मोठ्याने घोरण्याचा त्रास डॉक्टरांना का सांगावा?"
     ],
     [
       "mr",
-      "pregnancy",
-      "preventive",
-      "गरोदरपणातील नियमित तपासण्या आई आणि बाळाच्या आरोग्याचे रक्षण कसे करतात?"
-    ],
-    [
-      "mr",
       "diarrhea",
       "hydration",
       "वारंवार जुलाब झाल्यास शरीरातील पाणी व क्षार कमी होण्याचा धोका का वाढतो?"
-    ],
-    [
-      "mr",
-      "diarrhea",
-      "labs",
-      "जुलाबासोबत जास्त ताप किंवा रक्ताचे प्रमाण दिसल्यास तात्काळ तपासणी का करावी?"
     ],
     [
       "mr",

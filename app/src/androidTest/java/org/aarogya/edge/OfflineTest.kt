@@ -75,4 +75,14 @@ class OfflineTest {
         compose.waitUntil(15000) { compose.onAllNodesWithText("https://medlineplus.gov/fever.html").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Library · retrieved text").assertExists()
     }
+    @Test fun navigationLibraryPrivacyAndHindiDevanagariWork() {
+        compose.onNodeWithText("Library").performClick()
+        compose.onNodeWithText("Offline health library").assertExists()
+        compose.onNodeWithText("More").performClick()
+        compose.onNodeWithText("Privacy centre").performClick()
+        compose.onNodeWithText("• INTERNET permission: Removed").assertExists()
+        compose.onNodeWithText("Home").performClick()
+        compose.onNodeWithText("हिन्दी").performClick()
+        compose.onNodeWithText("पूछें").assertExists()
+    }
 }
