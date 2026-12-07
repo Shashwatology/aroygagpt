@@ -1,0 +1,46 @@
+name: Android offline checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Select JDK 17
+        run: echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+      - name: Verify model export is reproducible
+        run: |
+          python3 training/train.py
+          git diff --exit-code -- app/src/main/assets/ranker.json training/evaluation.json
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+          cmdline-tools-version: 17093898
+      - name: Install Android platform and emulator image
+        run: |
+          sdkmanager "platforms;android-37.0" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          echo 'no' | avdmanager create avd -n offline -k 'system-images;android-35;google_apis;x86_64'
+          sudo chmod a+rw /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd offline -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/emulator.pid"
+      - name: Build and test
+        run: |
+          ./gradlew --console=plain -PtestAbi=x86_64 :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
+          timeout 360 adb wait-for-device
+          timeout 360 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 3; done'
+          adb shell input keyevent 82
+          adb shell cmd connectivity airplane-mode enable
+          test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+          ./gradlew --console=plain -PtestAbi=x86_64 :app:connectedDebugAndroidTest
+      - if: failure()
+        name: Collect emulator diagnostics
+        run: |
+          tail -80 "$RUNNER_TEMP/emulator.log" || true
+          adb logcat -d -s AndroidRuntime:E TestRunner:I | tail -120 || true
+          find app/build/outputs/androidTest-results -name '*.xml' -exec cat {} \; || true
