@@ -65,8 +65,11 @@ object OutputValidator {
         val lower = partial.lowercase()
         if (promptLeak.any { lower.contains(it) }) return true
         if (unsafeClinical.any { it.containsMatchIn(partial) }) return true
-        val urls = urlRegex.findAll(partial).map { it.value }.toList()
-        return urls.isNotEmpty() && urls.any { !it.startsWith("https://medlineplus.gov") }
+        val urls = urlRegex.findAll(partial).map { it.value.lowercase() }.toList()
+        val allowedBase = "https://medlineplus.gov"
+        return urls.isNotEmpty() && urls.any { u ->
+            !u.startsWith(allowedBase) && !allowedBase.startsWith(u)
+        }
     }
 
     fun validate(raw: String, retrieved: List<Topic>): ValidationResult {

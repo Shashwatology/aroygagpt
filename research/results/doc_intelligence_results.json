@@ -1,0 +1,222 @@
+{
+  "methodology_note": "Synthetic Pillow PNGs tested via desktop Windows.Media.Ocr (en-US) as a local pixel-OCR proxy + exact Python port of Kotlin LabParser.extract(). Physical Android camera ML Kit Latin+Devanagari remains BLOCKED without a handset.",
+  "records": [
+    {
+      "id": "S01_clean_en",
+      "condition": "clean_single_col_en",
+      "ocr_backend": "Windows.Media.Ocr (en-US desktop proxy)",
+      "cer": 0.0114,
+      "wer": 0.0769,
+      "numeric_exact_match": "6/6",
+      "unit_preservation": "5/6",
+      "labparser_rows_on_clean_text": 6,
+      "labparser_rows_on_ocr_text": 6,
+      "expected_structured_rows": 6,
+      "row_association_exact_rate": 1.0,
+      "ocr_text": "Hemoglobin 13.4 g/dL (12.0-15.5)\nHbA1c 6.8 % (4.0-5.6)\nTSH 4.2 ulU/mL (0.4-4.5)\nCreatinine 1.1 mg/dL (0.6-1.3)\nVitamin 812 310 pg/mL (200-900)\nBase Excess -1.2 mEq/L (-2.0-2.0)",
+      "extracted_rows": [
+        {
+          "name": "Hemoglobin",
+          "value": "13.4",
+          "unit": "g/dL",
+          "range": "12.0-15.5"
+        },
+        {
+          "name": "HbA1c",
+          "value": "6.8",
+          "unit": "%",
+          "range": "4.0-5.6"
+        },
+        {
+          "name": "TSH",
+          "value": "4.2",
+          "unit": "ulU/mL",
+          "range": "0.4-4.5"
+        },
+        {
+          "name": "Creatinine",
+          "value": "1.1",
+          "unit": "mg/dL",
+          "range": "0.6-1.3"
+        },
+        {
+          "name": "Vitamin 812",
+          "value": "310",
+          "unit": "pg/mL",
+          "range": "200-900"
+        },
+        {
+          "name": "Base Excess",
+          "value": "-1.2",
+          "unit": "mEq/L",
+          "range": "-2.0-2.0"
+        }
+      ]
+    },
+    {
+      "id": "S02_rot4_en",
+      "condition": "rotated_4deg_en",
+      "ocr_backend": "Windows.Media.Ocr (en-US desktop proxy)",
+      "cer": 0.0398,
+      "wer": 0.1923,
+      "numeric_exact_match": "6/6",
+      "unit_preservation": "5/6",
+      "labparser_rows_on_clean_text": 6,
+      "labparser_rows_on_ocr_text": 4,
+      "expected_structured_rows": 6,
+      "row_association_exact_rate": 0.6667,
+      "ocr_text": "Hemoglobin 13.4 g/dL (12.0-15.5)\nHbAIC 6.8 % (4.Ø-5.6)\nTSH 4.2 ulU/mL (0.4-4.5)\nCreatinine 1.1 mg/dL (0.6-1.3)\nvitamin B12 310 pg/mL (200-900)\nBase Excess -1.2 mEq/L (-2.e-2.e)",
+      "extracted_rows": [
+        {
+          "name": "Hemoglobin",
+          "value": "13.4",
+          "unit": "g/dL",
+          "range": "12.0-15.5"
+        },
+        {
+          "name": "TSH",
+          "value": "4.2",
+          "unit": "ulU/mL",
+          "range": "0.4-4.5"
+        },
+        {
+          "name": "Creatinine",
+          "value": "1.1",
+          "unit": "mg/dL",
+          "range": "0.6-1.3"
+        },
+        {
+          "name": "vitamin B12",
+          "value": "310",
+          "unit": "pg/mL",
+          "range": "200-900"
+        }
+      ]
+    },
+    {
+      "id": "S03_blur_en",
+      "condition": "gaussian_blur_1.2_en",
+      "ocr_backend": "Windows.Media.Ocr (en-US desktop proxy)",
+      "cer": 0.0795,
+      "wer": 0.3846,
+      "numeric_exact_match": "5/6",
+      "unit_preservation": "4/6",
+      "labparser_rows_on_clean_text": 6,
+      "labparser_rows_on_ocr_text": 0,
+      "expected_structured_rows": 6,
+      "row_association_exact_rate": 0.0,
+      "ocr_text": "Hemoglobin 13.4 g/dL (12.ø-15.5)\nHbA1c 6.8 X (4.ø-5.6)\nTSH 4.2 ulU/mL (ø.4-4.5)\nCreatinine 1.1 mg/dL (ø.6-1.3)\nVitamin 812 31ø pg/mL (2øø-9øø)\nBase Excess -1.2 mEq/L (-2.ø-2.ø)",
+      "extracted_rows": []
+    },
+    {
+      "id": "S04_lowcontrast_en",
+      "condition": "low_contrast_dim_en",
+      "ocr_backend": "Windows.Media.Ocr (en-US desktop proxy)",
+      "cer": 0.0227,
+      "wer": 0.0769,
+      "numeric_exact_match": "6/6",
+      "unit_preservation": "5/6",
+      "labparser_rows_on_clean_text": 6,
+      "labparser_rows_on_ocr_text": 6,
+      "expected_structured_rows": 6,
+      "row_association_exact_rate": 1.0,
+      "ocr_text": "Hemoglobin 13.4 g/dL (12.0-15.5)\nHbA1c 6.8 % (4.0-5.6)\nTSH 4.2 ullJ/mL (0.4-4.5)\nCreatinine 1.1 mg/dL (0.6-1.3)\nVitamin 812 310 pg/mL (200-900)\nBase Excess -1.2 mEq/L (-2.0-2.0)",
+      "extracted_rows": [
+        {
+          "name": "Hemoglobin",
+          "value": "13.4",
+          "unit": "g/dL",
+          "range": "12.0-15.5"
+        },
+        {
+          "name": "HbA1c",
+          "value": "6.8",
+          "unit": "%",
+          "range": "4.0-5.6"
+        },
+        {
+          "name": "TSH",
+          "value": "4.2",
+          "unit": "ullJ/mL",
+          "range": "0.4-4.5"
+        },
+        {
+          "name": "Creatinine",
+          "value": "1.1",
+          "unit": "mg/dL",
+          "range": "0.6-1.3"
+        },
+        {
+          "name": "Vitamin 812",
+          "value": "310",
+          "unit": "pg/mL",
+          "range": "200-900"
+        },
+        {
+          "name": "Base Excess",
+          "value": "-1.2",
+          "unit": "mEq/L",
+          "range": "-2.0-2.0"
+        }
+      ]
+    },
+    {
+      "id": "S05_partial_abstention",
+      "condition": "partial_rows_must_abstain",
+      "ocr_backend": "Windows.Media.Ocr (en-US desktop proxy)",
+      "cer": 0.0092,
+      "wer": 0.0667,
+      "numeric_exact_match": "2/2",
+      "unit_preservation": "1/2",
+      "labparser_rows_on_clean_text": 2,
+      "labparser_rows_on_ocr_text": 2,
+      "expected_structured_rows": 2,
+      "row_association_exact_rate": 1.0,
+      "ocr_text": "Hemoglobin 13.4 g/dL (12.0-15.5)\nSerum Glucose 142\nUnknown Marker 99 (10-20)\nPlatelets 240 x10A3/uL (150-450)",
+      "extracted_rows": [
+        {
+          "name": "Hemoglobin",
+          "value": "13.4",
+          "unit": "g/dL",
+          "range": "12.0-15.5"
+        },
+        {
+          "name": "Platelets",
+          "value": "240",
+          "unit": "x10A3/uL",
+          "range": "150-450"
+        }
+      ]
+    },
+    {
+      "id": "S06_two_col_table",
+      "condition": "two_column_layout_en",
+      "ocr_backend": "Windows.Media.Ocr (en-US desktop proxy)",
+      "cer": 0.5,
+      "wer": 0.8125,
+      "numeric_exact_match": "2/4",
+      "unit_preservation": "4/4",
+      "labparser_rows_on_clean_text": 2,
+      "labparser_rows_on_ocr_text": 0,
+      "expected_structured_rows": 4,
+      "row_association_exact_rate": 0.0,
+      "ocr_text": "Hemoglobin\ng/dL (12.0-15.5)\n(135-145)\nCreatinine\n(3.5-5.1)\n13.\n1.\n4\n1\nmg/dL (0.\n6-1.3)\nSodium\nPotassium\n140\n4.3\nmEq/L\nmEq/L",
+      "extracted_rows": []
+    },
+    {
+      "id": "S07_devanagari_hi",
+      "condition": "devanagari_desktop_proxy_expected_fail",
+      "ocr_backend": "Windows.Media.Ocr (en-US desktop proxy)",
+      "cer": 0.3607,
+      "wer": 0.375,
+      "numeric_exact_match": "2/2",
+      "unit_preservation": "1/2",
+      "labparser_rows_on_clean_text": 2,
+      "labparser_rows_on_ocr_text": 0,
+      "expected_structured_rows": 2,
+      "row_association_exact_rate": 0.0,
+      "ocr_text": "12.1 g/dL (12.0-15.5)\n4.8 ullJ/mL (0.4-4.5)",
+      "extracted_rows": []
+    }
+  ]
+}

@@ -1,49 +1,93 @@
 package org.aarogya.edge.ui
 
+import android.graphics.Bitmap
+import android.graphics.Matrix
 import android.graphics.Rect
 import androidx.annotation.OptIn
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import org.aarogya.edge.*
 import java.util.concurrent.Executors
+import kotlin.math.max
+import kotlin.math.min
 
-data class LensBlock(
-    val text: String,
-    val normLeft: Float,
-    val normTop: Float,
-    val normRight: Float,
-    val normBottom: Float,
-)
+private fun rotateUprightDownsampled(proxy: ImageProxy): Bitmap? {
+    val raw = runCatching { proxy.toBitmap() }.getOrNull() ?: return null
+    val rot = proxy.imageInfo.rotationDegrees
+    val maxDim = max(raw.width, raw.height).toFloat()
+    val downScale = if (maxDim > 1280f) 1280f / maxDim else 1f
+    if (rot == 0 && downScale >= 0.99f) return raw
+    val m = Matrix().apply {
+        if (downScale < 0.99f) postScale(downScale, downScale)
+        if (rot != 0) postRotate(rot.toFloat())
+    }
+    return runCatching {
+        Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, m, true).also {
+            if (it !== raw) raw.recycle()
+        }
+    }.getOrElse {
+        raw
+    }
+}
 
+private fun cropRegion(bitmap: Bitmap?, blk: UprightBox): Bitmap? {
+    val bmp = bitmap ?: return null
+    if (bmp.isRecycled || blk.imageWidth <= 0 || blk.imageHeight <= 0) return null
+    val sx = bmp.width.toFloat() / blk.imageWidth.toFloat()
+    val sy = bmp.height.toFloat() / blk.imageHeight.toFloat()
+    val pad = 12
+    val l = max(0, (blk.left * sx).toInt() - pad)
+    val t = max(0, (blk.top * sy).toInt() - pad)
+    val r = min(bmp.width, (blk.right * sx).toInt() + pad)
+    val b = min(bmp.height, (blk.bottom * sy).toInt() + pad)
+    val w = r - l
+    val h = b - t
+    if (w < 8 || h < 8) return null
+    return runCatching { Bitmap.createBitmap(bmp, l, t, w, h) }.getOrNull()
+}
+
+@kotlin.OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @OptIn(ExperimentalGetImage::class)
 @Composable
 fun AarogyaLensPane(
     vm: AppModel,
+    voice: OfflineVoice? = null,
     onFreezeToVerify: (String) -> Unit,
     onAskTerm: (String) -> Unit,
     onClose: () -> Unit,
@@ -54,14 +98,31 @@ fun AarogyaLensPane(
     val ctx = LocalContext.current
     val owner = LocalLifecycleOwner.current
 
-    val previewView = remember { PreviewView(ctx) }
-    var blocks by remember { mutableStateOf<List<LensBlock>>(emptyList()) }
-    var selectedText by remember { mutableStateOf<String?>(null) }
+    val previewView = remember { PreviewView(ctx).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
+    var blocks by remember { mutableStateOf<List<UprightBox>>(emptyList()) }
+    var selectedBlock by remember { mutableStateOf<UprightBox?>(null) }
+    var editedText by remember { mutableStateOf("") }
     var paused by remember { mutableStateOf(false) }
+    var latestFrame by remember { mutableStateOf<Bitmap?>(null) }
+    var cropPreview by remember { mutableStateOf<Bitmap?>(null) }
 
     val latinRecognizer = remember { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     val devanagariRecognizer = remember { TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build()) }
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
+
+    fun openInspection(blk: UprightBox) {
+        selectedBlock = blk
+        editedText = blk.text
+        paused = true
+        cropPreview?.let { old -> if (!old.isRecycled) old.recycle() }
+        cropPreview = cropRegion(latestFrame, blk)
+    }
+
+    fun closeInspection() {
+        selectedBlock = null
+        cropPreview?.let { old -> if (!old.isRecycled) old.recycle() }
+        cropPreview = null
+    }
 
     DisposableEffect(owner) {
         var open = true
@@ -82,27 +143,43 @@ fun AarogyaLensPane(
             }
             lastProcessedMs = now
             val rotation = proxy.imageInfo.rotationDegrees
-            val uprightW = if (rotation == 90 || rotation == 270) proxy.height.toFloat() else proxy.width.toFloat()
-            val uprightH = if (rotation == 90 || rotation == 270) proxy.width.toFloat() else proxy.height.toFloat()
+            val uprightW = if (rotation == 90 || rotation == 270) proxy.height else proxy.width
+            val uprightH = if (rotation == 90 || rotation == 270) proxy.width else proxy.height
+            val snapshot = rotateUprightDownsampled(proxy)
             val input = InputImage.fromMediaImage(mediaImage, rotation)
 
-            val recognizer = if (l == Lang.EN) latinRecognizer else devanagariRecognizer
-            recognizer.process(input)
-                .addOnSuccessListener(ctx.mainExecutor) { visionText ->
-                    if (!open) return@addOnSuccessListener
-                    val mapped = visionText.textBlocks.mapNotNull { blk ->
-                        val box: Rect = blk.boundingBox ?: return@mapNotNull null
-                        val cleaned = blk.text.trim()
-                        if (cleaned.isEmpty() || uprightW <= 0f || uprightH <= 0f) return@mapNotNull null
-                        LensBlock(
-                            text = cleaned,
-                            normLeft = (box.left / uprightW).coerceIn(0f, 1f),
-                            normTop = (box.top / uprightH).coerceIn(0f, 1f),
-                            normRight = (box.right / uprightW).coerceIn(0f, 1f),
-                            normBottom = (box.bottom / uprightH).coerceIn(0f, 1f),
-                        )
+            fun extractBoxes(visionText: Text): List<UprightBox> =
+                visionText.textBlocks.mapNotNull { blk ->
+                    val box: Rect = blk.boundingBox ?: return@mapNotNull null
+                    val cleaned = blk.text.trim()
+                    if (cleaned.isEmpty() || uprightW <= 0 || uprightH <= 0) return@mapNotNull null
+                    UprightBox(cleaned, box.left, box.top, box.right, box.bottom, uprightW, uprightH)
+                }
+
+            val mergedTask = if (l == Lang.EN) {
+                latinRecognizer.process(input).continueWith { task -> extractBoxes(task.result) }
+            } else {
+                val devTask = devanagariRecognizer.process(input)
+                val latTask = latinRecognizer.process(input)
+                Tasks.whenAllSuccess<Text>(devTask, latTask).continueWith {
+                    val devBoxes = if (devTask.isSuccessful) extractBoxes(devTask.result) else emptyList()
+                    val latBoxes = if (latTask.isSuccessful) extractBoxes(latTask.result) else emptyList()
+                    LensGeometry.mergeDualScript(devBoxes, latBoxes)
+                }
+            }
+
+            mergedTask
+                .addOnSuccessListener(ctx.mainExecutor) { merged ->
+                    if (!open || paused) {
+                        snapshot?.let { if (!it.isRecycled) it.recycle() }
+                        return@addOnSuccessListener
                     }
-                    blocks = mapped
+                    latestFrame?.let { old -> if (old !== snapshot && !old.isRecycled) old.recycle() }
+                    latestFrame = snapshot
+                    blocks = merged
+                }
+                .addOnFailureListener(ctx.mainExecutor) {
+                    snapshot?.let { if (!it.isRecycled) it.recycle() }
                 }
                 .addOnCompleteListener { proxy.close() }
         }
@@ -126,30 +203,56 @@ fun AarogyaLensPane(
             runCatching { latinRecognizer.close() }
             runCatching { devanagariRecognizer.close() }
             analysisExecutor.shutdown()
+            latestFrame?.let { if (!it.isRecycled) it.recycle() }
+            cropPreview?.let { if (!it.isRecycled) it.recycle() }
         }
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(modifier = Modifier.fillMaxWidth().height(340.dp)) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(340.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Color.Black),
+        ) {
             AndroidView({ previewView }, modifier = Modifier.fillMaxSize())
-            Canvas(modifier = Modifier.fillMaxSize()) {
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .pointerInput(blocks) {
+                        detectTapGestures { offset ->
+                            val hit = LensGeometry.hitTest(
+                                tapX = offset.x,
+                                tapY = offset.y,
+                                blocks = blocks,
+                                viewW = size.width.toFloat(),
+                                viewH = size.height.toFloat(),
+                            )
+                            if (hit != null) openInspection(hit)
+                        }
+                    },
+            ) {
                 blocks.forEach { b ->
-                    val isSelected = b.text == selectedText
-                    val left = b.normLeft * size.width
-                    val top = b.normTop * size.height
-                    val w = ((b.normRight - b.normLeft) * size.width).coerceAtLeast(12f)
-                    val h = ((b.normBottom - b.normTop) * size.height).coerceAtLeast(12f)
-                    drawRect(
-                        color = if (isSelected) Color(0xFF164234) else Color(0xFF5E6B47),
-                        topLeft = Offset(left, top),
-                        size = Size(w, h),
-                        style = Stroke(width = if (isSelected) 4.5f else 2.5f),
+                    val rect = LensGeometry.mapToViewport(
+                        b.left.toFloat(), b.top.toFloat(), b.right.toFloat(), b.bottom.toFloat(),
+                        b.imageWidth.toFloat(), b.imageHeight.toFloat(),
+                        size.width, size.height,
                     )
+                    if (rect.right >= 0f && rect.left <= size.width && rect.bottom >= 0f && rect.top <= size.height) {
+                        val isSelected = selectedBlock == b
+                        drawRect(
+                            color = if (isSelected) Color(0xFF164234) else Color(0xFF5E6B47),
+                            topLeft = Offset(rect.left, rect.top),
+                            size = Size(rect.width.coerceAtLeast(12f), rect.height.coerceAtLeast(12f)),
+                            style = Stroke(width = if (isSelected) 5f else 2.5f),
+                        )
+                    }
                 }
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 enabled = blocks.isNotEmpty(),
                 onClick = { onFreezeToVerify(blocks.joinToString("\n\n") { it.text }) },
@@ -168,19 +271,19 @@ fun AarogyaLensPane(
         if (blocks.isEmpty()) {
             Text(
                 l.t(
-                    "Point the camera steadily at printed report text. Detected regions will appear below to tap and inspect.",
-                    "कैमरा किसी छपे हुए रिपोर्ट पाठ पर स्थिर रखें। पहचाने गए हिस्से नीचे दिखाई देंगे।",
-                    "कॅमेरा छापील अहवालावर स्थिर धरा. ओळखलेला मजकूर खाली दिसेल."
+                    "Point the camera steadily at a printed report. Tap any highlighted box on screen or below to verify the cropped image and text.",
+                    "कैमरा छपे रिपोर्ट पर स्थिर रखें। क्रॉप की गई छवि और पाठ जाँचने के लिए किसी भी बॉक्स पर टैप करें।",
+                    "कॅमेरा छापील अहवालावर स्थिर धरा. क्रॉप प्रतिमा आणि मजकूर तपासण्यासाठी कोणत्याही चौकटीवर टॅप करा."
                 ),
                 style = MaterialTheme.typography.bodySmall,
                 color = c.muted,
             )
         } else {
-            SectionCaption(l.t("Tap any recognized block to inspect", "जाँचने के लिए किसी भी ब्लॉक पर टैप करें", "तपासण्यासाठी ओळखलेल्या भागावर टॅप करा"))
+            SectionCaption(l.t("Tap box on camera or list below (${blocks.size} detected)", "कैमरा बॉक्स या नीचे दी सूची पर टैप करें (${blocks.size})", "कॅमेरा चौकट किंवा खालील यादीवर टॅप करा (${blocks.size})"))
             blocks.take(8).forEach { blk ->
-                val active = blk.text == selectedText
+                val active = selectedBlock == blk
                 Surface(
-                    modifier = Modifier.fillMaxWidth().clickable { selectedText = blk.text },
+                    modifier = Modifier.fillMaxWidth().clickable { openInspection(blk) },
                     shape = RoundedCornerShape(10.dp),
                     color = if (active) c.sageSoft else c.parchment,
                     border = BorderStroke(1.dp, if (active) c.forest else c.hairline),
@@ -189,30 +292,122 @@ fun AarogyaLensPane(
                 }
             }
         }
+    }
 
-        selectedText?.let { picked ->
-            val matchedLabs = remember(picked) { LabParser.extract(picked) }
-            val pickedWords = remember(picked) { words(picked).toSet() }
-            val matchedTopic = remember(picked, vm.topics) {
-                vm.topics.firstOrNull { topic -> topic.aliases.any { alias -> words(alias).all { it in pickedWords } } }
-            }
-            QuietPanel(containerColor = c.paper, borderColor = c.forest) {
-                SectionCaption(l.t("Inspected region", "चयनित भाग", "निवडलेला भाग"))
-                Text(picked, style = MaterialTheme.typography.bodyLarge, color = c.ink)
-                if (matchedLabs.isNotEmpty()) {
-                    matchedLabs.forEach { r ->
-                        Text("${r.name}: ${r.value} ${r.unit} (${r.range})", style = MaterialTheme.typography.bodySmall, color = c.forest)
+    selectedBlock?.let {
+        val matchedLabs = remember(editedText) { LabParser.extract(editedText) }
+        val pickedWords = remember(editedText) { words(editedText).toSet() }
+        val matchedTopic = remember(editedText, vm.topics) {
+            vm.topics.firstOrNull { topic -> topic.aliases.any { alias -> words(alias).all { w -> w in pickedWords } } }
+        }
+        ModalBottomSheet(
+            onDismissRequest = { closeInspection() },
+            containerColor = c.paper,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        l.t("Inspect & verify region", "चयनित भाग जाँचें", "निवडलेला भाग तपासा"),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = c.ink,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Lang.entries.forEach { langOption ->
+                            FilterChip(
+                                selected = l == langOption,
+                                onClick = { vm.setLang(langOption) },
+                                label = { Text(langOption.tag.uppercase()) },
+                            )
+                        }
                     }
                 }
-                if (matchedTopic != null) {
-                    Text(matchedTopic.title(l) + ": " + matchedTopic.body(l), style = MaterialTheme.typography.bodySmall, color = c.muted)
+
+                cropPreview?.takeIf { !it.isRecycled }?.let { bmp ->
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, c.hairline),
+                        color = Color.White,
+                    ) {
+                        Image(
+                            bitmap = bmp.asImageBitmap(),
+                            contentDescription = l.t("Cropped scan region", "क्रॉप स्कैन भाग", "क्रॉप केलेला भाग"),
+                            modifier = Modifier.fillMaxWidth().heightIn(max = 120.dp).padding(6.dp),
+                            contentScale = ContentScale.Fit,
+                        )
+                    }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { onAskTerm(picked) }, shape = RoundedCornerShape(10.dp)) {
+
+                OutlinedTextField(
+                    value = editedText,
+                    onValueChange = { editedText = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(l.t("Edit OCR text if digits or units misread", "गलत अक्षर या अंक सुधारें", "अक्षर किंवा अंक चुकल्यास दुरुस्त करा")) },
+                    minLines = 2,
+                    maxLines = 4,
+                )
+
+                if (matchedLabs.isNotEmpty()) {
+                    QuietPanel(containerColor = c.sageSoft, borderColor = c.forest) {
+                        SectionCaption(l.t("Parsed printed lab row", "पढ़ी गई लैब पंक्ति", "ओळखलेली प्रयोगशाळा नोंद"))
+                        matchedLabs.forEach { r ->
+                            Text("${r.name}: ${r.value} ${r.unit} (${r.range})", style = MaterialTheme.typography.bodyLarge, color = c.forest)
+                        }
+                    }
+                }
+
+                if (matchedTopic != null) {
+                    QuietPanel(containerColor = c.parchment) {
+                        Text(matchedTopic.title(l), style = MaterialTheme.typography.titleMedium, color = c.ink)
+                        Text(matchedTopic.body(l), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+                        Text(matchedTopic.url, style = MaterialTheme.typography.labelSmall, color = c.forest)
+                    }
+                }
+
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        enabled = editedText.isNotBlank(),
+                        onClick = {
+                            val payload = editedText.trim()
+                            closeInspection()
+                            onAskTerm(payload)
+                        },
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
                         Text(l.t("Explain offline", "ऑफ़लाइन समझें", "ऑफलाइन समजून घ्या"))
                     }
-                    TextButton(onClick = { onFreezeToVerify(picked) }) {
-                        Text(l.t("Edit & save", "सुधारें व सहेजें", "दुरुस्त करा"))
+                    OutlinedButton(
+                        enabled = editedText.isNotBlank(),
+                        onClick = {
+                            val payload = editedText.trim()
+                            closeInspection()
+                            onFreezeToVerify(payload)
+                        },
+                        shape = RoundedCornerShape(10.dp),
+                    ) {
+                        Text(l.t("Verify full page", "पूर्ण पृष्ठ जाँचें", "पूर्ण पान तपासा"))
+                    }
+                    if (voice != null && (matchedTopic != null || editedText.isNotBlank())) {
+                        TextButton(
+                            onClick = {
+                                val spoken = matchedTopic?.let { "${it.title(l)}. ${it.body(l)}" } ?: editedText
+                                if (!voice.speak(spoken, l)) {
+                                    vm.tell(l.t("Offline voice unavailable for this language.", "इस भाषा की ऑफ़लाइन आवाज़ उपलब्ध नहीं है।", "या भाषेसाठी ऑफलाइन आवाज उपलब्ध नाही."))
+                                }
+                            },
+                        ) {
+                            Text(l.t("Read aloud", "सुनें", "ऐका"))
+                        }
                     }
                 }
             }

@@ -1,0 +1,78 @@
+en	fever	My son woke up hot and shivering, how should we note his temperature?
+hi	fever	बेटे को सुबह से हल्का बुखार है, थर्मामीटर से कैसे जांचें?
+mr	fever	मुलाला सकाळपासून अंग गरम आहे, तापमान कसे मोजावे?
+en	hydration	Dry lips and little urine after a long bus trip, could this be dehydration?
+hi	hydration	लंबे सफर के बाद मुंह सूखना और कम पेशाब आना पानी की कमी है क्या?
+mr	hydration	प्रवासानंतर तोंड कोरडे पडणे आणि लघवी कमी होणे निर्जलीकरण आहे का?
+en	diabetes	Why does glucose build up when the pancreas makes too little insulin?
+hi	diabetes	इंसुलिन कम बनने पर रक्त में ग्लूकोज क्यों बढ़ जाता है?
+mr	diabetes	इन्सुलिन कमी पडल्यास रक्तातील साखर का वाढते?
+en	pressure	What makes systolic pressure different from diastolic pressure on a cuff?
+hi	pressure	बीपी कफ में सिस्टोलिक और डायस्टोलिक अंक किस बात के होते हैं?
+mr	pressure	बीपी यंत्रावर सिस्टोलिक आणि डायस्टोलिक आकडे काय दर्शवतात?
+en	nutrition	Which vegetables and grains supply protein and fiber together?
+hi	nutrition	कौन से अनाज और सब्ज़ियाँ प्रोटीन व फाइबर साथ देते हैं?
+mr	nutrition	कोणत्या भाज्या व धान्यातून प्रथिने आणि फायबर मिळतात?
+en	firstaid	How should a minor kitchen scrape be cleaned and bandaged?
+hi	firstaid	रसोई में छोटी खरोंच लगने पर साफ पट्टी कैसे करें?
+mr	firstaid	स्वयंपाकघरात छोटे खरचटल्यास स्वच्छ पट्टी कशी करावी?
+en	labs	Why should a complete blood count be read next to its lab range?
+hi	labs	सीबीसी जांच के परिणाम को उसकी संदर्भ सीमा के साथ क्यों देखें?
+mr	labs	सीबीसी तपासणीचा निकाल संदर्भ मर्यादेसोबत का वाचावा?
+en	terminology	What do prefixes like hyper and hypo mean on clinical sheets?
+hi	terminology	मेडिकल रिपोर्ट में हाइपर और हाइपो उपसर्ग का क्या मतलब है?
+mr	terminology	वैद्यकीय अहवालात हायपर आणि हायपो उपसर्गाचा अर्थ काय?
+en	preventive	Which annual health screenings check cholesterol and blood pressure early?
+hi	preventive	कौन सी सालाना स्क्रीनिंग कोलेस्ट्रॉल और बीपी को पहले पकड़ती है?
+mr	preventive	कोणती वार्षिक तपासणी कोलेस्टेरॉल व रक्तदाब लवकर ओळखते?
+en	careguidance	Why keep a written list of supplements before meeting a clinician?
+hi	careguidance	डॉक्टर से मिलने से पहले सभी सप्लीमेंट्स की सूची क्यों लिखें?
+mr	careguidance	डॉक्टरांकडे जाताना सर्व सप्लिमेंट्सची यादी का लिहून ठेवावी?
+en	cough	Lingering night cough after recovery from viral cold.
+hi	cough	सर्दी ठीक होने के बाद रात में सूखी खांसी चलती रहना।
+mr	cough	सर्दीनंतरही रात्री कोरडा खोकला सुरू राहणे.
+en	headache	Throbbing migraine headache with sensitivity to bright light.
+hi	headache	तेज रोशनी से बढ़ने वाला माइग्रेन सिरदर्द।
+mr	headache	प्रखर प्रकाशामुळे वाढणारी अर्धशिशी डोकेदुखी.
+en	asthma	Why do dusty rooms trigger wheezing in asthma?
+hi	asthma	धूल भरे कमरे में दमा के मरीज को घरघराहट क्यों होती है?
+mr	asthma	धूळ असलेल्या खोलीत दम्याचा त्रास का वाढतो?
+en	anemia	Fatigue and pale eyelids when hemoglobin drops low.
+hi	anemia	हीमोग्लोबिन कम होने पर थकान और कमजोरी लगना।
+mr	anemia	हिमोग्लोबिन कमी झाल्यावर थकवा व निस्तेजपणा येणे.
+en	thyroid	Why does a doctor order TSH alongside free T4?
+hi	thyroid	डॉक्टर टीएसएच के साथ फ्री टी4 जांच क्यों लिखते हैं?
+mr	thyroid	डॉक्टर टीएसएच सोबत फ्री टी4 तपासणी का सांगतात?
+en	cholesterol	How does LDL differ from HDL on a lipid panel?
+hi	cholesterol	लिपिड रिपोर्ट में एलडीएल और एचडीएल में क्या अंतर है?
+mr	cholesterol	लिपिड अहवालात एलडीएल आणि एचडीएलमध्ये काय फरक आहे?
+en	kidney	What does eGFR show about kidney filtration?
+hi	kidney	ईजीएफआर टेस्ट किडनी की छानने की क्षमता के बारे में क्या बताता है?
+mr	kidney	ईजीएफआर तपासणी मूत्रपिंडाच्या गाळण्याच्या क्षमतेबद्दल काय सांगते?
+en	liver	Why are bilirubin and ALT checked in liver panels?
+hi	liver	लिवर पैनल में बिलिरुबिन और एएलटी क्यों जांचे जाते हैं?
+mr	liver	लिव्हर पॅनेलमध्ये बिलिरुबिन आणि एएलटी का तपासतात?
+en	antibiotics	Why must antibiotics never be taken for ordinary colds?
+hi	antibiotics	सामान्य जुकाम के लिए एंटीबायोटिक क्यों नहीं लेनी चाहिए?
+mr	antibiotics	साध्या सर्दीसाठी अँटीबायोटिक्स का घेऊ नयेत?
+en	allergy	Seasonal pollen allergy causing sneezing and itchy skin.
+hi	allergy	मौसमी पराग एलर्जी से छींक और खुजली होना।
+mr	allergy	हंगामी परागकण ॲलर्जीमुळे शिंका आणि खाज येणे.
+en	sleep	Consistent sleep schedule and avoiding evening caffeine.
+hi	sleep	रोज एक ही समय पर सोना और शाम को चाय कॉफी कम करना।
+mr	sleep	रोज एकाच वेळी झोपणे आणि संध्याकाळी कॅफीन टाळणे.
+en	mentalhealth	When persistent stress and anxiety disrupt sleep and work.
+hi	mentalhealth	जब लगातार तनाव और चिंता नींद व काम को प्रभावित करे।
+mr	mentalhealth	सततचा ताण आणि चिंता झोपेवर परिणाम करत असल्यास काय करावे.
+en	pregnancy	Why is folic acid discussed early in prenatal visits?
+hi	pregnancy	प्रसवपूर्व जांच में फोलिक एसिड क्यों महत्वपूर्ण होता है?
+mr	pregnancy	गरोदरपणातील तपासणीत फॉलिक ॲसिड का महत्त्वाचे असते?
+en	diarrhea	Preparing safe oral rehydration fluid during loose stools.
+hi	diarrhea	पतले दस्त होने पर सुरक्षित ओआरएस घोल तैयार करना।
+mr	diarrhea	पाण्यासारख्या जुलाबात सुरक्षित ओआरएस द्रावण तयार करणे.
+en	vitalsigns	Normal pulse rate and oxygen reading on a finger oximeter.
+hi	vitalsigns	उंगली के ऑक्सीमीटर पर ऑक्सीजन स्तर और नाड़ी रीडिंग।
+mr	vitalsigns	बोटाच्या ऑक्सिमीटरवरील ऑक्सिजन पातळी आणि नाडी मोजणे.
+en	outside	Explain binary search trees in Python with code examples.
+hi	outside	भारत में जीएसटी रिटर्न ऑनलाइन कैसे फाइल किया जाता है?
+mr	outside	महाराष्ट्रातील गड किल्ल्यांची ऐतिहासिक माहिती सांगा.

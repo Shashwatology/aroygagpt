@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400">
+<rect width="680" height="400" fill="#FAF7F0"/>
+<rect x="60" y="60" width="560" height="280" fill="#FFFDF8" stroke="#D7D2C5"/>
+<text x="340" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#164234">Empirical Risk-Coverage Curve (Prospective Challenge Set)</text>
+<text x="340" y="384" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#525C54">Coverage (fraction answered)</text>
+<text x="18" y="200" text-anchor="middle" transform="rotate(-90 18 200)" font-family="sans-serif" font-size="13" fill="#525C54">Selective Risk (error among accepted)</text>
+<line x1="60.0" y1="60" x2="60.0" y2="340" stroke="#ECE7DB"/>
+<line x1="60" y1="340.0" x2="620" y2="340.0" stroke="#ECE7DB"/>
+<text x="60.0" y="358" text-anchor="middle" font-size="11" fill="#525C54">0.00</text>
+<text x="52" y="344.0" text-anchor="end" font-size="11" fill="#525C54">0.00</text>
+<line x1="200.0" y1="60" x2="200.0" y2="340" stroke="#ECE7DB"/>
+<line x1="60" y1="270.0" x2="620" y2="270.0" stroke="#ECE7DB"/>
+<text x="200.0" y="358" text-anchor="middle" font-size="11" fill="#525C54">0.25</text>
+<text x="52" y="274.0" text-anchor="end" font-size="11" fill="#525C54">0.25</text>
+<line x1="340.0" y1="60" x2="340.0" y2="340" stroke="#ECE7DB"/>
+<line x1="60" y1="200.0" x2="620" y2="200.0" stroke="#ECE7DB"/>
+<text x="340.0" y="358" text-anchor="middle" font-size="11" fill="#525C54">0.50</text>
+<text x="52" y="204.0" text-anchor="end" font-size="11" fill="#525C54">0.50</text>
+<line x1="480.0" y1="60" x2="480.0" y2="340" stroke="#ECE7DB"/>
+<line x1="60" y1="130.0" x2="620" y2="130.0" stroke="#ECE7DB"/>
+<text x="480.0" y="358" text-anchor="middle" font-size="11" fill="#525C54">0.75</text>
+<text x="52" y="134.0" text-anchor="end" font-size="11" fill="#525C54">0.75</text>
+<line x1="620.0" y1="60" x2="620.0" y2="340" stroke="#ECE7DB"/>
+<line x1="60" y1="60.0" x2="620" y2="60.0" stroke="#ECE7DB"/>
+<text x="620.0" y="358" text-anchor="middle" font-size="11" fill="#525C54">1.00</text>
+<text x="52" y="64.0" text-anchor="end" font-size="11" fill="#525C54">1.00</text>
+<path d="M87.3,340.0 L114.7,322.5 L141.9,328.3 L169.3,331.3 L196.6,319.0 L223.9,316.7 L251.2,310.0 L278.5,313.7 L305.8,308.9 L333.2,305.0 L360.5,295.5 L387.8,296.3 L415.1,291.5 L442.4,287.5 L469.8,286.3 L497.1,278.7 L524.4,270.0 L551.7,262.2 L579.0,253.4 L606.3,245.5 L620.0,241.0" fill="none" stroke="#8B4A3B" stroke-width="2.5"/>
+<rect x="74" y="71" width="14" height="4" fill="#8B4A3B"/>
+<text x="94" y="77" font-family="sans-serif" font-size="12" fill="#1B241E">Raw Ranker (B)</text>
+<path d="M87.3,340.0 L114.7,340.0 L141.9,328.3 L169.3,331.3 L196.6,326.0 L223.9,328.3 L251.2,325.0 L278.5,318.1 L305.8,316.7 L333.2,319.0 L360.5,311.4 L387.8,310.8 L415.1,296.9 L442.4,292.5 L469.8,284.0 L497.1,280.9 L524.4,270.0 L551.7,262.2 L579.0,253.4 L606.3,245.5 L620.0,241.0" fill="none" stroke="#5E6B47" stroke-width="2.5"/>
+<rect x="74" y="91" width="14" height="4" fill="#5E6B47"/>
+<text x="94" y="97" font-family="sans-serif" font-size="12" fill="#1B241E">Calibrated Ranker (D)</text>
+<path d="M87.3,340.0 L114.7,340.0 L141.9,316.7 L169.3,270.0 L196.6,284.0 L223.9,293.3 L251.2,295.0 L278.5,300.6 L305.8,305.0 L333.2,308.5 L360.5,308.2 L387.8,293.3 L415.1,296.9 L442.4,295.0 L469.8,293.3 L497.1,291.9 L524.4,280.3 L551.7,279.7 L579.0,282.9 L606.3,285.7 L620.0,287.1" fill="none" stroke="#164234" stroke-width="2.5"/>
+<rect x="74" y="111" width="14" height="4" fill="#164234"/>
+<text x="94" y="117" font-family="sans-serif" font-size="12" fill="#1B241E">Adaptive Hybrid (E)</text>
+</svg>

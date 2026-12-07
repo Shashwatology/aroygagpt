@@ -244,6 +244,7 @@ fun AarogyaShell(vm: AppModel) {
                         AppScreen.CONVERSATION -> ConversationScreen(vm, voice) { navigateTo(AppScreen.LIBRARY) }
                         AppScreen.SCANNER -> ScannerScreen(
                             vm = vm,
+                            voice = voice,
                             onScanned = { navigateTo(AppScreen.OCR_VERIFY) },
                             onOpenDetail = { navigateTo(AppScreen.DOCUMENT_DETAIL) },
                             onAskTerm = { navigateTo(AppScreen.CONVERSATION) },

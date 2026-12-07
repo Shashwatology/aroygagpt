@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.0-alpha] - 2026-12-07 (Sprint 02 — Selective Prediction, Hardened Lens, & Safety Audit)
+
+### Research & Empirical Evaluation
+- **Selective Prediction & Temperature Scaling Study** (`research/experiments/run_selective_prediction.py`, `research/SELECTIVE_PREDICTION_REVIEW.md`, `research/CALIBRATION_PROTOCOL.md`):
+  - Preserved frozen `locked_test.tsv` (`N=90`) unchanged and added leakage-audited `prospective_dev.tsv` (`N=78`) and `prospective_challenge.tsv` (`N=186`), both with `0` exact and `0` near-duplicate overlap with training splits.
+  - Fitted scalar temperature scaling (\(T = 0.3\)) on `prospective_dev.tsv` alone, reducing ECE on `prospective_challenge.tsv` from **`0.4671` to `0.0724`** (`locked_test.tsv`: `0.5370 -> 0.0538`) and achieving **`0.0545`** in-domain AURC.
+  - Compared 6 strategies (`A–F`); conservative selective policy `F` achieved `82.17%` in-domain accuracy (`84.80%` selective accuracy at `96.90%` coverage) and `85.71%` (`30/35`) OOD/out-of-corpus rejection vs `0%` raw ranker `B` and `60.0%` lexical-hybrid `C`. Documented that naive additive `+0.35` lexical boosting degraded AURC (`0.1301`).
+  - Published [EXTERNAL_EVALUATION_PROTOCOL.md](research/EXTERNAL_EVALUATION_PROTOCOL.md) (targeting `N >= 1,000` real external corpus), [REVIEW_GATES.md](research/REVIEW_GATES.md), and [EVIDENCE_REGISTER.md](research/EVIDENCE_REGISTER.md).
+- **Synthetic Document Intelligence Benchmark** (`research/experiments/doc_benchmark.py`, `research/DOCUMENT_INTELLIGENCE_REPORT.md`): Evaluated Pillow-rendered clinical PNGs across clean, `+4.5°` rotated, Gaussian-blurred, low-contrast, partial-row, two-column, and Devanagari layouts via WinRT `en-US` OCR proxy and Kotlin-parity `LabParser` extraction.
+
+### Engineering & Safety Hardening
+- **Negated vs Paraphrased Emergency Routing & `LabParser` Fix** (`Safety.kt`, `RedTeamTest.kt`):
+  - Added multilingual emergency negation scrubbing (`"no chest pain"`, `"denies shortness of breath"`, etc.) and paraphrased/3rd-person triggers (`"collapsed on"`, `"not waking up"`, `"crushing tightness"`), raising `emergency_neg` accuracy from `1/3` to `3/3` while keeping `9/9` emergency recall.
+  - Fixed `LabParser.extract()` to support alphanumeric biomarker names (`HbA1c`, `Vitamin B12`) and signed values (`Base Excess -1.2 mEq/L`), while rejecting partial rows without units or bounds.
+- **Post-Validation Latency Metrics & Partial URL Guard** (`Inference.kt`, `Grounding.kt`): Added `validatedResponseMs` separating internal first-token timing from validated display readiness; handled partial `"https://medline"` prefix during streaming while rejecting unverified domains mid-stream and testing split-token unsafe streams in `RedTeamTest` (`31/31` JVM tests passing).
+- **Hardened Aarogya Lens** (`ui/LensGeometry.kt`, `ui/LensScreen.kt`, `ui/ScreensScanner.kt`, `MainActivity.kt`, `research/LENS_ENGINEERING_AUDIT.md`):
+  - Implemented `PreviewView.ScaleType.FILL_CENTER` viewport coordinate projection and smallest-box tap hit-testing (`LensGeometryTest` `3/3` JVM tests), downsampled upright frame snapshotting/cropping, merged dual-script `Devanagari + Latin` ML Kit recognition, and an interactive `ModalBottomSheet` with cropped image preview, editable text box, live `LabParser`, `Knowledge` explanation, inline `EN/HI/MR` chips, and `OfflineVoice` read-aloud.
+
 ## [0.3.0-alpha] - 2026-12-07 (Phase III — Human-Centred Design, 14 Screens & Balanced Ranker)
 
 ### Added & Redesigned

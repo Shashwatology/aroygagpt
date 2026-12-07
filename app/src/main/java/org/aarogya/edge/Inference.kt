@@ -72,6 +72,7 @@ data class GenerationMetrics(
     val loadMs: Long = 0L,
     val firstTokenMs: Long = 0L,
     val totalMs: Long = 0L,
+    val validatedResponseMs: Long = 0L,
     val outputChars: Int = 0,
     val grounded: Boolean = false,
 )
@@ -207,6 +208,7 @@ abstract class LocalGroundedEngine(
         } else {
             OutputValidator.validate(raw.toString(), options)
         }
+        val validatedMs = (System.nanoTime() - genStartNs) / 1_000_000L
         if (validation.accepted) {
             emit(
                 Answer(
@@ -214,7 +216,7 @@ abstract class LocalGroundedEngine(
                     mode = spec.display + l.t(" · grounded", " · संदर्भ-आधारित", " · संदर्भ-आधारित"),
                     generatedText = validation.text,
                     citations = options.map { it.url },
-                    metrics = GenerationMetrics(loadMs, ttftMs, totalMs, validation.text.length, grounded = true),
+                    metrics = GenerationMetrics(loadMs, ttftMs, totalMs, validatedMs, validation.text.length, grounded = true),
                     streaming = false,
                 )
             )
@@ -225,7 +227,7 @@ abstract class LocalGroundedEngine(
                     mode = spec.display + l.t(" · fallback reference", " · सुरक्षित संदर्भ", " · सुरक्षित संदर्भ"),
                     generatedText = null,
                     citations = listOf(top.url),
-                    metrics = GenerationMetrics(loadMs, ttftMs, totalMs, 0, grounded = false),
+                    metrics = GenerationMetrics(loadMs, ttftMs, totalMs, validatedMs, 0, grounded = false),
                     streaming = false,
                 )
             )

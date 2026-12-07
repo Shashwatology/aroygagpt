@@ -18,6 +18,7 @@ import org.aarogya.edge.*
 @Composable
 fun ScannerScreen(
     vm: AppModel,
+    voice: OfflineVoice? = null,
     onScanned: () -> Unit,
     onOpenDetail: () -> Unit,
     onAskTerm: () -> Unit,
@@ -60,6 +61,7 @@ fun ScannerScreen(
             QuietPanel {
                 AarogyaLensPane(
                     vm = vm,
+                    voice = voice,
                     onFreezeToVerify = { text ->
                         liveLens = false
                         vm.loadFromLens(text)

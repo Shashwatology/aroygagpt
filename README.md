@@ -35,22 +35,23 @@ The goal is not to build an autonomous doctor. It is to make health information 
 
 <div align="center">
 
-| 25 | 750 | 80.0% (`82.7%` top-3) | 25 / 25 |
+| 25 | 750 | 82.17% (`84.8%` selective) | 31 / 31 |
 | :---: | :---: | :---: | :---: |
-| Referenced health topics | Balanced ranker phrases | Locked test hybrid retrieval (`0` OOD false accepts) | JVM unit, policy & red-team tests |
+| Referenced health topics | Balanced ranker phrases | Conservative OOD/challenge policy (`85.7%` OOD reject) | JVM unit, Lens geometry & red-team tests |
 
 </div>
 
-<sub>Reported development baseline, 7 December 2026. Topic classification accuracy is not clinical accuracy. Android hardware and instrumentation verification remain separate milestones.</sub>
+<sub>Reported development Sprint 02 update, 7 December 2026. Topic classification and desktop proxy metrics are not clinical accuracy or physical phone verification. Android hardware and clinical evaluations remain separate gates ([Review Gates](research/REVIEW_GATES.md)).</sub>
 
 | Capability | Current engineering status |
 |---|---|
 | Offline healthcare knowledge | Implemented: SQLite FTS5 / BM25, 25 MedlinePlus-referenced topics, external `knowledge-pack.json` support |
-| Grounded local generation | Implemented: buffered `LocalGroundedEngine` + `AdaptivePolicy` + `OutputValidator`; OLMo desktop CPU tested; handset inference pending |
-| MedGemma 2 E4B | Provider and SHA-256 verification implemented; gated HAI-DEF weights and handset validation pending |
+| Grounded local generation | Implemented: post-validation gated `LocalGroundedEngine` (`validatedResponseMs`), `AdaptivePolicy`, `OutputValidator`; OLMo 2 1B desktop tested; handset pending |
+| MedGemma 2 E4B | Provider and SHA-256 verification implemented; gated HAI-DEF weights (HTTP 401) and handset validation pending |
 | Human-centred Android UI | Implemented: 14-screen Compose UI (warm ivory / forest green, dark & high-contrast modes, responsive `NavigationRail` / `NavigationBar`); handset verification pending |
-| Multilingual access | English, Hindi, Marathi UI, curated reference cards, bundled OCR and balanced topic ranker |
-| Document intelligence | **Aarogya Lens** (live CameraX + ML Kit bounding-box tap-to-inspect), gallery images, PDF (up to 6 pages) and sampled video frames; handset testing pending |
+| Multilingual access | English, Hindi, Marathi UI, curated reference cards, dual-script OCR and balanced topic ranker |
+| Document intelligence | **Aarogya Lens** (`FILL_CENTER` projection, tap-on-box pause & crop preview sheet, dual-script `Latin + Devanagari`, editable field & hardened `LabParser`); handset camera testing pending |
+| Selective prediction & safety | Temperature scaling (`ECE 0.4671 -> 0.0724`), emergency negation guard (`3/3`), split-token stream aborts; external `1,000`-query corpus & clinician grading pending |
 | Speech | Capability-gated on-device recognition (Android 13+) and offline TTS voices |
 | Privacy | Zero `INTERNET` / `ACCESS_NETWORK_STATE` permissions, `allowBackup=false`, `FLAG_SECURE`, Keystore AES-GCM notes & opt-in encrypted history |
 | Clinical evaluation | Not completed |
@@ -294,12 +295,15 @@ Hindi grammar drift was observed in the lightweight 1B model, supporting the nee
 
 | Build / verification | Reported result |
 |---|---|
-| JVM unit & red-team tests | **25 passed** (`AdaptivePolicyTest`: 4, `CoreTest`: 10, `DocumentSectionsTest`: 3, `RedTeamTest`: 8); 0 failures; 0 skipped |
-| Debug APK | `80,057,356` bytes (~76.3 MiB / 80.1 MB decimal), excluding model weights |
-| Physical Android testing | Pending (no USB-connected device detected) |
-| MedGemma inference | Pending gated HAI-DEF model access and handset validation |
+| JVM unit, Lens geometry & red-team tests | **31 passed** (`AdaptivePolicyTest`: 4, `CoreTest`: 10, `DocumentSectionsTest`: 3, `LensGeometryTest`: 3, `RedTeamTest`: 11); 0 failures; 0 skipped |
+| Debug APK | `80,106,508` bytes (~76.4 MiB / 80.1 MB decimal, SHA-256 `F98748FA...EFA7`), excluding model weights |
+| Selective prediction (`N = 186` challenge) | Temperature-scaled `ECE 0.4671 -> 0.0724` (`AURC 0.0545`); conservative policy `82.17%` acc / `85.71%` (`30/35`) OOD reject |
+| Adaptive vs Fixed OLMo (`N = 10` desktop CPU) | `AdaptivePolicy` mean validated latency `7,129.0 ms` vs Fixed-OLMo `18,019.7 ms`; prevented `C09` under-triage & `C08` Python leak |
+| Synthetic OCR proxy (`doc_benchmark.py`) | WinRT `en-US` proxy + `LabParser`: `6/6` clean rows (`HbA1c`, signed values), `2/2` partial-row abstention, `0/4` two-column (known limit) |
+| Physical Android testing | Pending / blocked (`adb devices -l` shows `emulator-5554 offline`, no handset connected) |
+| MedGemma inference | Pending / blocked (gated HAI-DEF model access, HTTP 401 anonymous) |
 | Emulator instrumentation / CI | Compiled cleanly (`assembleDebugAndroidTest`); CI emulator result pending |
-| Clinical evaluation | Pending |
+| External `1,000+` corpus & Clinical evaluation | Pending / protocol only ([External Evaluation Protocol](research/EXTERNAL_EVALUATION_PROTOCOL.md)) |
 
 See [Test Report](TEST_REPORT.md), [Model Card](MODEL_CARD.md), and [Limitations](LIMITATIONS.md).
 
@@ -369,9 +373,13 @@ Enable airplane mode and disable Wi-Fi. Ask a supported health question, import 
 | [Technical Audit](research/audit/CLAIMS_AND_EVIDENCE.md) | Independent code-to-claim verification matrix & audit catches |
 | [Research Proposal & Hypotheses](research/RESEARCH_PROPOSAL.md) | Problem statement, gap analysis, variables and falsifiable hypotheses |
 | [Experiments & Locked Eval](research/experiments/EXPERIMENTS_MATRIX.md) | E1–E9 results (`locked_test.tsv`, Wilson CIs, raw outputs) |
-| [Safety Risk Register](research/safety/RISK_REGISTER.md) | Hazard taxonomy, failure analysis and evaluation protocol |
+| [Selective Prediction & Calibration](research/SELECTIVE_PREDICTION_REVIEW.md) | Risk–coverage curves, AURC, ECE (`0.4671 -> 0.0724`), paired bootstrap CIs & plots |
+| [Adaptive Routing Comparison](research/ADAPTIVE_ROUTING_COMPARISON.md) | Desktop `OLMo 2 1B` fixed vs `AdaptivePolicy` trial table & latency split |
+| [Document Intelligence & Lens Audit](research/DOCUMENT_INTELLIGENCE_REPORT.md) | Synthetic OCR degradation, `LabParser` fixes & [Aarogya Lens audit](research/LENS_ENGINEERING_AUDIT.md) |
+| [Calibration & External Protocols](research/CALIBRATION_PROTOCOL.md) | Split-isolated calibration & pending `1,000`-query external [evaluation plan](research/EXTERNAL_EVALUATION_PROTOCOL.md) |
+| [Safety Risk Register](research/safety/RISK_REGISTER.md) | Hazard taxonomy, [Sprint 02 failure analysis](research/safety/FAILURE_ANALYSIS.md) and [response evaluation](research/safety/MEDICAL_RESPONSE_EVALUATION.md) |
 | [Human-Centred Research & Lens](design/PRODUCT_RESEARCH.md) | Target users, JTBD, user journeys and pending MAUQ usability protocol |
-| [Review Gates](research/REVIEW_GATES.md) | Independent Gates 1–7 pass/blocked status |
+| [Evidence Register & Gates](research/EVIDENCE_REGISTER.md) | Granular artifact verification register and reopened [Gates 1–7](research/REVIEW_GATES.md) |
 
 ## Roadmap
 

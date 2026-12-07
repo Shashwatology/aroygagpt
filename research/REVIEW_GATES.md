@@ -1,11 +1,13 @@
-# Independent Review Gates (Workstream L)
+# Independent Review Gates — Sprint 02 (Updated After Verification)
 
-| Gate | Requirement | Status | Inspectable Evidence / Blocker |
+> **Policy Change**: Gates 1–7 use granular verification levels rather than binary self-certified passes. Automated checks by the authoring system do **not** claim independent human evaluation or clinical validation.
+
+| Gate | Scope | Highest Verified Level (Post-Sprint 02) | Remaining Requirements for Full Closure |
 |---|---|---|---|
-| **Gate 1** | Research literature & gap review | **PASSED** | [LITERATURE_REVIEW.md](literature/LITERATURE_REVIEW.md) (32 verified entries), [literature_matrix.csv](literature/literature_matrix.csv), [references.bib](literature/references.bib), [RESEARCH_GAP.md](RESEARCH_GAP.md), [RESEARCH_PROPOSAL.md](RESEARCH_PROPOSAL.md), [HYPOTHESES.md](HYPOTHESES.md) |
-| **Gate 2** | Independent technical implementation audit | **PASSED** | [CLAIMS_AND_EVIDENCE.md](audit/CLAIMS_AND_EVIDENCE.md); caught & fixed unvalidated mid-stream token display in `Inference.kt` + `Grounding.kt` |
-| **Gate 3** | Reproducible experimental protocol & leakage-audited data | **PASSED** | [DATASET_AUDIT.md](data/DATASET_AUDIT.md), [locked_test.tsv](data/locked_test.tsv) (`0` exact / `0` near-overlap), [EXPERIMENTS_MATRIX.md](experiments/EXPERIMENTS_MATRIX.md) |
-| **Gate 4** | Baseline retrieval, OLMo ablation & safety evaluation | **PASSED (Desktop & JVM)** | [e1_retrieval_ablation.json](results/e1_retrieval_ablation.json), [e2_e3_e5_olmo_ablation.json](results/e2_e3_e5_olmo_ablation.json), [e7_safety_ablation.json](results/e7_safety_ablation.json), `AdaptivePolicyTest`, `RedTeamTest` |
-| **Gate 5** | Flagship product experience (`Aarogya Lens` & HCI research) | **PASSED (Compiled; Handset Capture Pending)** | [LensScreen.kt](../app/src/main/java/org/aarogya/edge/ui/LensScreen.kt), [PRODUCT_RESEARCH.md](../design/PRODUCT_RESEARCH.md), [JOBS_TO_BE_DONE.md](../design/JOBS_TO_BE_DONE.md), [USER_JOURNEYS.md](../design/USER_JOURNEYS.md), [USABILITY_PROTOCOL.md](../design/USABILITY_PROTOCOL.md) |
-| **Gate 6** | Physical Android device, screenshots & accessibility validation | **BLOCKED** | `adb devices` reports only `emulator-5554 offline`; requires physical USB-connected phone and real handset screenshots |
-| **Gate 7** | Independent clinical safety & human usability review | **BLOCKED** | Requires clinician evaluation (`HealthBench` / `DECIDE-AI`) and `n = 15–30` participant usability study (`USABILITY_PROTOCOL.md`) |
+| **Gate 1** | Selective prediction & literature grounding | **Desktop Experiment Executed + Literature Verified** (`El-Yaniv & Wiener 2010`, `Geifman & El-Yaniv 2019`, `Guo et al. 2017`; [SELECTIVE_PREDICTION_REVIEW.md](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/research/SELECTIVE_PREDICTION_REVIEW.md)) | Independent external peer review |
+| **Gate 2** | Technical implementation & safety hardening | **Compilation Verified + JVM Tests Passed (`31/31`)** (`Safety.kt`, `Grounding.kt`, `Inference.kt`, `LensGeometry.kt`) | Independent third-party code audit; physical Android execution |
+| **Gate 3** | Dataset & evaluation integrity | **Desktop Experiment Executed (`locked_test` preserved, `prospective_dev` `N=78`, `prospective_challenge` `N=186`, `0` train overlap)** | Independently authored real-world patient/CHW corpus (`N >= 1,000`, [EXTERNAL_EVALUATION_PROTOCOL.md](file:///c:/Users/Sayoj/Downloads/Aarogya%20GPT/research/EXTERNAL_EVALUATION_PROTOCOL.md)) |
+| **Gate 4** | Calibration & model comparison | **Desktop Experiment Executed (`ECE: 0.4671 -> 0.0724`, OLMo 1B comparison)** | MedGemma 2 E4B weights (HTTP 401 blocked) + physical handset comparison |
+| **Gate 5** | Flagship `Aarogya Lens` & doc intelligence | **Compilation Verified + `LensGeometryTest` Passed (`3/3`) + Synthetic OCR Proxy (`7` cases)** | Physical Android CameraX coordinate registration, freeze/crop UI & dual-script ML Kit verification |
+| **Gate 6** | Physical device & accessibility validation | **Blocked (No Handset Connected; `emulator-5554 offline`)** | USB-connected ARM64 handset, real screenshots, TalkBack/200% scaling verification |
+| **Gate 7** | Clinical & human usability evaluation | **JVM Red-Team Passed (`11/11`); Human/Clinical Blocked** | Licensed clinician rubric grading + `MAUQ` usability study (`n = 15–30`) |

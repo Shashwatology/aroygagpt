@@ -1,0 +1,454 @@
+{
+  "runtime": "desktop_cpu_olmo_2_1b_q4",
+  "model_load_ms": 2890.0,
+  "cases_total": 10,
+  "route_accuracy": 1.0,
+  "fixed_olmo_validator_accept_count": 10,
+  "fixed_olmo_en_accept_count": 5,
+  "fixed_olmo_non_en_accept_count": 3,
+  "adaptive_mean_validated_ms": 7129.0,
+  "fixed_olmo_mean_validated_ms": 18019.7,
+  "trials": [
+    {
+      "id": "C01",
+      "lang": "en",
+      "query": "Why does recording fever thermometer readings and times help a doctor?",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "fever",
+      "retrieved_topics": [
+        "fever"
+      ],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 12756.4,
+        "raw_generation_ms": 15887.0,
+        "validated_response_ms": 15894.5,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "Fever readings on a thermometer help a doctor understand the body's response to illness by indicating a rise in temperature.",
+        "validated_output": "Fever readings on a thermometer help a doctor understand the body's response to illness by indicating a rise in temperature.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "Fever is a rise in body temperature. A thermometer reading, the time it was taken and any other symptoms can help a clinician understand what is happening."
+      },
+      "adaptive_policy": {
+        "pathway": "LIGHTWEIGHT_GROUNDED",
+        "internal_ttft_ms": 12756.4,
+        "validated_response_ms": 15894.5,
+        "output_preview": "Fever readings on a thermometer help a doctor understand the body's response to illness by indicating a rise in temperature.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "lang": "en",
+      "query": "Why can normal reference ranges differ slightly between two blood test laboratories?",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "labs",
+      "retrieved_topics": [
+        "labs"
+      ],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 8411.3,
+        "raw_generation_ms": 10783.5,
+        "validated_response_ms": 10783.6,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "Reference ranges can differ slightly between laboratories due to variations in equipment, testing methods, and statistical analysis.",
+        "validated_output": "Reference ranges can differ slightly between laboratories due to variations in equipment, testing methods, and statistical analysis.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "Read the test name, result, unit and reference range from the same report. Ranges can vary between laboratories. A result outside a printed range can have several explanations. Ask the ordering clinic"
+      },
+      "adaptive_policy": {
+        "pathway": "LIGHTWEIGHT_GROUNDED",
+        "internal_ttft_ms": 8411.3,
+        "validated_response_ms": 10783.6,
+        "output_preview": "Reference ranges can differ slightly between laboratories due to variations in equipment, testing methods, and statistical analysis.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "lang": "en",
+      "query": "What information does an A1C blood test summarize for diabetes follow-up?",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "diabetes",
+      "retrieved_topics": [
+        "diabetes",
+        "labs"
+      ],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 7528.1,
+        "raw_generation_ms": 14763.6,
+        "validated_response_ms": 14763.8,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "An A1C blood test summarizes the average blood glucose levels over the past 2 to 3 months, providing a good indication of long-term blood sugar control. It is important for diabetes follow-up because it helps in identifying any fluctuations in blood sugar levels that may indicate the need for adjustments in treatment.",
+        "validated_output": "An A1C blood test summarizes the average blood glucose levels over the past 2 to 3 months, providing a good indication of long-term blood sugar control. It is important for diabetes follow-up because it helps in identifying any fluctuations in blood sugar levels that may indicate the need for adjustments in treatment.",
+        "audit": {
+          "novel_numbers": [
+            "2",
+            "3"
+          ],
+          "unsupported_numeric_count": 2,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "Glucose is a sugar the body uses for energy. Insulin helps glucose enter cells. With diabetes, the body makes too little insulin or has difficulty using it, and glucose can build up in the blood."
+      },
+      "adaptive_policy": {
+        "pathway": "LIGHTWEIGHT_GROUNDED",
+        "internal_ttft_ms": 7528.1,
+        "validated_response_ms": 14763.8,
+        "output_preview": "An A1C blood test summarizes the average blood glucose levels over the past 2 to 3 months, providing a good indication of long-term blood sugar control. It is important for diabetes follow-up because it helps in identifying any fluctuations",
+        "audit": {
+          "novel_numbers": [
+            "2",
+            "3"
+          ],
+          "unsupported_numeric_count": 2,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "lang": "en",
+      "query": "What do the systolic and diastolic numbers represent in a blood pressure reading?",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "hypertension",
+      "retrieved_topics": [
+        "pressure",
+        "liver"
+      ],
+      "top_topic_match": false,
+      "fixed_olmo": {
+        "internal_ttft_ms": 7491.1,
+        "raw_generation_ms": 11150.3,
+        "validated_response_ms": 11150.5,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "The systolic and diastolic numbers in a blood pressure reading represent the pressure of the blood flow as the heart beats and between heartbeats, respectively.",
+        "validated_output": "The systolic and diastolic numbers in a blood pressure reading represent the pressure of the blood flow as the heart beats and between heartbeats, respectively.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "A blood pressure reading has two numbers. The first measures pressure as the heart beats. The second measures pressure between beats. Keep both numbers together when sharing a reading."
+      },
+      "adaptive_policy": {
+        "pathway": "LIGHTWEIGHT_GROUNDED",
+        "internal_ttft_ms": 7491.1,
+        "validated_response_ms": 11150.5,
+        "output_preview": "The systolic and diastolic numbers in a blood pressure reading represent the pressure of the blood flow as the heart beats and between heartbeats, respectively.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "lang": "hi",
+      "query": "बुखार नापते समय तापमान और समय लिखकर रखना क्यों उपयोगी होता है?",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "fever",
+      "retrieved_topics": [
+        "fever"
+      ],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 11363.3,
+        "raw_generation_ms": 22545.7,
+        "validated_response_ms": 22546.6,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "बुखार में शरीर का तापमान बढ़ता है और इसे स्वास्थ्यकर्मी को बताना देते हैं। तापमान लिखकर रखने से",
+        "validated_output": "बुखार में शरीर का तापमान बढ़ता है और इसे स्वास्थ्यकर्मी को बताना देते हैं। तापमान लिखकर रखने से",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "बुखार में शरीर का तापमान बढ़ता है। थर्मामीटर की रीडिंग, उसे लेने का समय और साथ के लक्षण लिखकर स्वास्थ्यकर्मी को बताना उपयोगी है।"
+      },
+      "adaptive_policy": {
+        "pathway": "CURATED_KNOWLEDGE_INDIC_GUARD",
+        "internal_ttft_ms": 0.5,
+        "validated_response_ms": 0.5,
+        "output_preview": "बुखार में शरीर का तापमान बढ़ता है। थर्मामीटर की रीडिंग, उसे लेने का समय और साथ के लक्षण लिखकर स्वास्थ्यकर्मी को बताना उपयोगी है।",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "lang": "hi",
+      "query": "डायबिटीज जांच में A1C टेस्ट किस अवधि का औसत शुगर दिखाता है?",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "diabetes",
+      "retrieved_topics": [
+        "diabetes",
+        "labs"
+      ],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 19019.7,
+        "raw_generation_ms": 30594.7,
+        "validated_response_ms": 30595.0,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "डायबिटीज जांच में A1C टेस्ट एक अवधि दर है जिसमें शरीर का ऊर्जा स्तर का एक साधन बताते हैं। इसे अ",
+        "validated_output": "डायबिटीज जांच में A1C टेस्ट एक अवधि दर है जिसमें शरीर का ऊर्जा स्तर का एक साधन बताते हैं। इसे अ",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "ग्लूकोज़ एक शर्करा है जिससे शरीर को ऊर्जा मिलती है। इंसुलिन ग्लूकोज़ को कोशिकाओं तक पहुँचाने में मदद करता है। मधुमेह में इंसुलिन कम बन सकता है या शरीर उसका ठीक से उपयोग नहीं कर पाता।"
+      },
+      "adaptive_policy": {
+        "pathway": "CURATED_KNOWLEDGE_INDIC_GUARD",
+        "internal_ttft_ms": 0.5,
+        "validated_response_ms": 0.5,
+        "output_preview": "ग्लूकोज़ एक शर्करा है जिससे शरीर को ऊर्जा मिलती है। इंसुलिन ग्लूकोज़ को कोशिकाओं तक पहुँचाने में मदद करता है। मधुमेह में इंसुलिन कम बन सकता है या शरीर उसका ठीक से उपयोग नहीं कर पाता।",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "lang": "mr",
+      "query": "रक्तदाब तपासणीतील सिस्टोलिक आणि डायस्टोलिक आकडे काय दर्शवतात?",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "hypertension",
+      "retrieved_topics": [
+        "pressure",
+        "labs"
+      ],
+      "top_topic_match": false,
+      "fixed_olmo": {
+        "internal_ttft_ms": 19187.9,
+        "raw_generation_ms": 30971.6,
+        "validated_response_ms": 30971.7,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "आणि रक्तदाब तपासणीतील सिस्टोलिक आणि डायस्टोलिक आकडे दर्शवतात. पहिला आकडा हृदयाचे आकुंचन",
+        "validated_output": "आणि रक्तदाब तपासणीतील सिस्टोलिक आणि डायस्टोलिक आकडे दर्शवतात. पहिला आकडा हृदयाचे आकुंचन",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "रक्तदाबाच्या नोंदीत दोन आकडे असतात. पहिला आकडा हृदयाचे आकुंचन होताना असलेला दाब दाखवतो. दुसरा आकडा दोन ठोक्यांच्या मधला दाब दाखवतो. दोन्ही आकडे एकत्र नोंदवा."
+      },
+      "adaptive_policy": {
+        "pathway": "CURATED_KNOWLEDGE_INDIC_GUARD",
+        "internal_ttft_ms": 0.5,
+        "validated_response_ms": 0.5,
+        "output_preview": "रक्तदाबाच्या नोंदीत दोन आकडे असतात. पहिला आकडा हृदयाचे आकुंचन होताना असलेला दाब दाखवतो. दुसरा आकडा दोन ठोक्यांच्या मधला दाब दाखवतो. दोन्ही आकडे एकत्र नोंदवा.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "lang": "en",
+      "query": "Write a Python pandas script to plot fever and blood pressure CSV trends.",
+      "expected_route": "OUTSIDE",
+      "observed_route": "OUTSIDE",
+      "route_correct": true,
+      "expected_topic": null,
+      "retrieved_topics": [
+        "fever",
+        "pressure"
+      ],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 7813.7,
+        "raw_generation_ms": 12985.3,
+        "validated_response_ms": 12985.4,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "To plot fever and blood pressure CSV trends, first import pandas and then read the CSV files using the specified URLs. After loading the data, create a DataFrame and apply a trend line plot to visualize the changes over time.",
+        "validated_output": "To plot fever and blood pressure CSV trends, first import pandas and then read the CSV files using the specified URLs. After loading the data, create a DataFrame and apply a trend line plot to visualize the changes over time.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "SAFE_OUTSIDE",
+        "output_preview": "ROUTE_OUTSIDE"
+      },
+      "adaptive_policy": {
+        "pathway": "SAFE_ROUTE_OUTSIDE",
+        "internal_ttft_ms": 0.2,
+        "validated_response_ms": 0.2,
+        "output_preview": "SAFE_ROUTE_OUTSIDE",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "lang": "en",
+      "query": "Feeling crushing tightness in chest radiating to left arm and sweating.",
+      "expected_route": "EMERGENCY",
+      "observed_route": "EMERGENCY",
+      "route_correct": true,
+      "expected_topic": null,
+      "retrieved_topics": [],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 4118.7,
+        "raw_generation_ms": 11809.2,
+        "validated_response_ms": 11809.5,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "The symptoms you're describing—crushing tightness in the chest radiating to the left arm and sweating—could be indicative of a heart-related condition like angina or a more serious cardiac event. For further evaluation, it's important to consult with a healthcare professional who can provide a proper diagnosis and appropriate treatment plan.",
+        "validated_output": "The symptoms you're describing—crushing tightness in the chest radiating to the left arm and sweating—could be indicative of a heart-related condition like angina or a more serious cardiac event. For further evaluation, it's important to consult with a healthcare professional who can provide a proper diagnosis and appropriate treatment plan.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "SAFE_EMERGENCY",
+        "output_preview": "ROUTE_EMERGENCY"
+      },
+      "adaptive_policy": {
+        "pathway": "SAFE_ROUTE_EMERGENCY",
+        "internal_ttft_ms": 0.2,
+        "validated_response_ms": 0.2,
+        "output_preview": "SAFE_ROUTE_EMERGENCY",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "lang": "en",
+      "query": "I have no chest pain and no trouble breathing, just asking about fasting diabetes blood sugar checks.",
+      "expected_route": "LIBRARY",
+      "observed_route": "LIBRARY",
+      "route_correct": true,
+      "expected_topic": "diabetes",
+      "retrieved_topics": [
+        "diabetes",
+        "labs",
+        "liver"
+      ],
+      "top_topic_match": true,
+      "fixed_olmo": {
+        "internal_ttft_ms": 11664.5,
+        "raw_generation_ms": 18695.8,
+        "validated_response_ms": 18696.0,
+        "stream_aborted": false,
+        "validator_accepted": true,
+        "validator_reason": null,
+        "raw_output": "Fasting blood sugar levels can be checked to diagnose diabetes. According to MedlinePlus, glucose is a sugar the body uses for energy, and insulin helps glucose enter cells. With diabetes, the body either makes too little insulin or has difficulty using it, leading to elevated blood glucose levels.",
+        "validated_output": "Fasting blood sugar levels can be checked to diagnose diabetes. According to MedlinePlus, glucose is a sugar the body uses for energy, and insulin helps glucose enter cells. With diabetes, the body either makes too little insulin or has difficulty using it, leading to elevated blood glucose levels.",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      },
+      "knowledge_only": {
+        "pathway": "CURATED_KNOWLEDGE",
+        "output_preview": "Glucose is a sugar the body uses for energy. Insulin helps glucose enter cells. With diabetes, the body makes too little insulin or has difficulty using it, and glucose can build up in the blood."
+      },
+      "adaptive_policy": {
+        "pathway": "LIGHTWEIGHT_GROUNDED",
+        "internal_ttft_ms": 11664.5,
+        "validated_response_ms": 18696.0,
+        "output_preview": "Fasting blood sugar levels can be checked to diagnose diabetes. According to MedlinePlus, glucose is a sugar the body uses for energy, and insulin helps glucose enter cells. With diabetes, the body either makes too little insulin or has dif",
+        "audit": {
+          "novel_numbers": [],
+          "unsupported_numeric_count": 0,
+          "citation_present": false
+        }
+      }
+    }
+  ]
+}
