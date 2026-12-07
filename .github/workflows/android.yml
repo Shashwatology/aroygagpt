@@ -44,3 +44,8 @@ jobs:
           tail -80 "$RUNNER_TEMP/emulator.log" || true
           adb logcat -d -s AndroidRuntime:E TestRunner:I | tail -120 || true
           find app/build/outputs/androidTest-results -name '*.xml' -exec cat {} \; || true
+      - if: always()
+        name: Stop emulator
+        run: |
+          adb emu kill || true
+          if [[ -f "$RUNNER_TEMP/emulator.pid" ]]; then kill "$(cat "$RUNNER_TEMP/emulator.pid")" || true; fi

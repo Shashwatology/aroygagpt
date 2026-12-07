@@ -1,0 +1,150 @@
+en	fever	How can tracking fever temperature and time help a clinician during an evaluation?
+en	fever	What does an elevated thermometer reading indicate about body temperature?
+en	hydration	Why are dry mouth, thirst, and lower urine output linked with dehydration?
+en	hydration	How does losing fluid faster than taking it in affect hydration balance?
+en	diabetes	How does insulin help move glucose from the blood into body cells?
+en	diabetes	Why can sugar build up in the bloodstream when insulin action is reduced?
+en	pressure	Why do blood pressure devices record both a top systolic and bottom diastolic number?
+en	pressure	How should someone record two-number blood pressure readings at home?
+en	nutrition	Why should everyday meals combine vegetables, fruit, whole grains, and protein?
+en	nutrition	How do varied food groups contribute different essential nutrients?
+en	firstaid	What immediate steps define basic first aid when an injury occurs suddenly?
+en	firstaid	When should someone call emergency dispatchers instead of relying only on first aid?
+en	labs	Why can laboratory test reference intervals differ from one pathology lab to another?
+en	labs	Why should an observed lab result be read alongside its unit and printed range?
+en	terminology	How do medical word roots, prefixes, and suffixes help explain report terms?
+en	terminology	Why should patients ask a pharmacist to clarify unfamiliar abbreviations on notes?
+en	preventive	Why are health screenings done even before a person feels sick or notices symptoms?
+en	preventive	How do regular checkups support early awareness of high blood pressure and sugar?
+en	careguidance	What details about current medicines, supplements, and allergies help at a clinic visit?
+en	careguidance	Why is writing down questions and symptom timing useful before meeting a doctor?
+en	cough	Why does a cough reflex happen when mucus or irritants affect the airways?
+en	cough	What details about cough duration and sputum help a clinician evaluate it?
+en	headache	What everyday factors like tension or dehydration can contribute to headaches?
+en	headache	Which headache warning signs like stiff neck or vision changes need prompt care?
+en	asthma	Why does airway narrowing in asthma cause wheezing and shortness of breath?
+en	asthma	Why should patients with asthma follow a clinician-provided action plan?
+en	anemia	How does low hemoglobin affect oxygen delivery in anemia?
+en	anemia	Why can anemia cause fatigue and require clinical evaluation of its root cause?
+en	thyroid	What does a TSH blood test help clinicians understand about the thyroid gland?
+en	thyroid	How do thyroid hormones influence body metabolism and energy balance?
+en	cholesterol	Why does a lipid panel measure LDL, HDL, and triglycerides together?
+en	cholesterol	How do clinicians evaluate cholesterol results alongside overall heart health?
+en	kidney	What do serum creatinine and eGFR tests indicate about kidney filtration?
+en	kidney	Why are urine protein checks useful when monitoring renal health?
+en	liver	What functions does the liver perform when processing nutrients and blood?
+en	liver	Why should bilirubin and liver enzyme results be reviewed with a doctor?
+en	antibiotics	Why do antibiotics treat bacterial infections but fail against viral colds?
+en	antibiotics	Why is completing an instructed antibiotic course important against resistance?
+en	allergy	What triggers allergic reactions such as sneezing or hives?
+en	allergy	When do lip swelling or breathing trouble during an allergy become an emergency?
+en	sleep	Which bedtime habits like dark quiet rooms support healthy sleep hygiene?
+en	sleep	Why should persistent insomnia or loud snoring be discussed with a clinician?
+en	mentalhealth	When should stress, anxiety, or ongoing sadness prompt talking with a counselor?
+en	mentalhealth	How does mental health connect with daily coping and overall wellness?
+en	pregnancy	Why do regular antenatal visits review nutrition, supplements, and safe medicines?
+en	pregnancy	Why should an obstetric clinician be consulted before taking medicines in pregnancy?
+en	diarrhea	Why does frequent watery diarrhea increase the risk of fluid and salt loss?
+en	diarrhea	Which warning signs with diarrhea, like high fever or bloody stools, need urgent care?
+en	vitalsigns	Which four core measurements make up routine vital signs in a checkup?
+en	vitalsigns	How does noting pulse rate and oxygen readings with timestamps help clinicians?
+hi	fever	बुखार आने पर थर्मामीटर की रीडिंग और समय लिखने से डॉक्टर को क्या मदद मिलती है?
+hi	fever	शरीर का तापमान सामान्य से ऊपर जाने को बुखार क्यों कहा जाता है?
+hi	hydration	प्यास बढ़ना, मुँह सूखना और पेशाब कम आना किस स्थिति के संकेत हो सकते हैं?
+hi	hydration	शरीर से ज़्यादा पानी निकलने पर निर्जलीकरण की समस्या कैसे पैदा होती है?
+hi	diabetes	रक्त से कोशिकाओं तक ग्लूकोज़ पहुँचाने में इंसुलिन की क्या भूमिका है?
+hi	diabetes	इंसुलिन कम बनने पर खून में शुगर का स्तर क्यों बढ़ सकता है?
+hi	pressure	रक्तचाप की रीडिंग में ऊपर और नीचे की दो संख्याएँ क्या दर्शाती हैं?
+hi	pressure	बीपी जांच की दोनों संख्याओं को एक साथ नोट करना क्यों ज़रूरी होता है?
+hi	nutrition	संतुलित भोजन में फल, सब्ज़ियाँ, साबुत अनाज और प्रोटीन क्यों शामिल होने चाहिए?
+hi	nutrition	अलग-अलग खाद्य समूह शरीर को विभिन्न पोषक तत्व कैसे प्रदान करते हैं?
+hi	firstaid	चोट लगने के तुरंत बाद दिए जाने वाले प्राथमिक उपचार का मुख्य उद्देश्य क्या है?
+hi	firstaid	गंभीर आपात स्थिति में प्राथमिक सहायता के साथ आपात सेवा को कब कॉल करना चाहिए?
+hi	labs	अलग-अलग पैथोलॉजी लैब की संदर्भ सीमा में थोड़ा अंतर क्यों हो सकता है?
+hi	labs	लैब रिपोर्ट में मिली संख्या को इकाई और संदर्भ सीमा के साथ क्यों देखना चाहिए?
+hi	terminology	चिकित्सा शब्दावली में उपसर्ग और प्रत्यय शब्दों का अर्थ समझने में कैसे मदद करते हैं?
+hi	terminology	रिपोर्ट के संक्षिप्त शब्दों का स्पष्ट मतलब डॉक्टर या फार्मासिस्ट से क्यों पूछना चाहिए?
+hi	preventive	बीमारी के लक्षण दिखने से पहले नियमित स्वास्थ्य जांच और स्क्रीनिंग क्यों की जाती है?
+hi	preventive	सालाना जांच और टीकाकरण निवारक स्वास्थ्य देखभाल में कैसे मदद करते हैं?
+hi	careguidance	डॉक्टर से परामर्श के समय वर्तमान दवाओं और एलर्जी की सूची क्यों रखनी चाहिए?
+hi	careguidance	क्लिनिक जाने से पहले अपने लक्षण और सवाल लिख लेने से क्या लाभ होता है?
+hi	cough	श्वसन मार्ग से बलगम या जलन हटाने में खांसी किस तरह काम करती है?
+hi	cough	डॉक्टर को दिखाते समय खांसी की अवधि और साथ के लक्षण बताना क्यों जरूरी है?
+hi	headache	तनाव, माइग्रेन या पानी की कमी से सिरदर्द की समस्या कैसे हो सकती है?
+hi	headache	गर्दन अकड़ने या देखने में बदलाव वाले तेज़ सिरदर्द पर तुरंत जांच क्यों करानी चाहिए?
+hi	asthma	दमा में श्वसन नलियों के सिकुड़ने से घरघराहट और सांस की तकलीफ क्यों होती है?
+hi	asthma	अस्थमा के रोगियों को चिकित्सक की कार्ययोजना का पालन करना क्यों आवश्यक है?
+hi	anemia	खून में हीमोग्लोबिन की कमी से शरीर के ऊतकों तक ऑक्सीजन कैसे प्रभावित होती है?
+hi	anemia	एनीमिया के कारण होने वाली थकान की जड़ जानने के लिए डॉक्टर जांच क्यों करते हैं?
+hi	thyroid	टीएसएच रक्त जांच से चिकित्सक थायरॉइड हार्मोन के बारे में क्या देखते हैं?
+hi	thyroid	थायरॉइड ग्रंथि से निकलने वाले हार्मोन चयापचय को कैसे प्रभावित करते हैं?
+hi	cholesterol	लिपिड प्रोफाइल जांच में एलडीएल, एचडीएल और ट्राइग्लिसराइड्स एक साथ क्यों देखे जाते हैं?
+hi	cholesterol	चिकित्सक कोलेस्ट्रॉल के आंकड़ों को समग्र हृदय जोखिम के साथ क्यों समझते हैं?
+hi	kidney	क्रिएटिनिन और ईजीएफआर परीक्षण किडनी के कामकाज के बारे में क्या बताते हैं?
+hi	kidney	गुर्दे की कार्यप्रणाली जांचने में पेशाब के प्रोटीन टेस्ट की क्या भूमिका होती है?
+hi	liver	पोषक तत्वों को संसाधित करने और रक्त साफ करने में लिवर क्या भूमिका निभाता है?
+hi	liver	बिलिरुबिन और लिवर एंजाइम के परिणामों पर चिकित्सक से चर्चा क्यों करनी चाहिए?
+hi	antibiotics	एंटीबायोटिक दवाएँ वायरल सर्दी के बजाय केवल जीवाणु संक्रमण पर ही क्यों काम करती हैं?
+hi	antibiotics	एंटीबायोटिक का पूरा कोर्स चिकित्सक के निर्देश अनुसार लेना क्यों आवश्यक है?
+hi	allergy	धूल, पराग या किसी खाद्य पदार्थ से एलर्जी की प्रतिक्रिया कैसे शुरू होती है?
+hi	allergy	एलर्जी में होंठ सूजने या सांस फूलने पर तुरंत आपातकालीन देखभाल क्यों ज़रूरी है?
+hi	sleep	शांत अंधेरा कमरा और नियमित समय स्वस्थ नींद की आदतों में कैसे मदद करते हैं?
+hi	sleep	लगातार अनिद्रा या तेज़ खर्राटों की समस्या पर डॉक्टर से परामर्श क्यों लेना चाहिए?
+hi	mentalhealth	रोज़मर्रा के कामों को प्रभावित करने वाले तनाव या उदासी पर परामर्शदाता से बात क्यों करें?
+hi	mentalhealth	मानसिक स्वास्थ्य हमारी सोच, भावनाओं और तनाव से निपटने की क्षमता को कैसे प्रभावित करता है?
+hi	pregnancy	गर्भावस्था के दौरान नियमित प्रसवपूर्व जांच माँ और शिशु के स्वास्थ्य की निगरानी कैसे करती है?
+hi	pregnancy	गर्भवती महिलाओं को कोई भी दवा लेने से पहले प्रसूति चिकित्सक से क्यों पूछना चाहिए?
+hi	diarrhea	दस्त के कारण शरीर में पानी और इलेक्ट्रोलाइट्स की कमी होने का खतरा क्यों बढ़ जाता है?
+hi	diarrhea	अतिसार के साथ तेज़ बुखार या मल में खून दिखने पर तुरंत चिकित्सकीय जांच क्यों ज़रूरी है?
+hi	vitalsigns	नियमित स्वास्थ्य जांच में चार मुख्य वाइटल साइन्स कौन-कौन से मापे जाते हैं?
+hi	vitalsigns	समय के साथ नाड़ी, तापमान और सांस की दर रिकॉर्ड करने से डॉक्टर को क्या सहायता मिलती है?
+mr	fever	ताप मोजल्यावर थर्मामीटरचा आकडा आणि वेळ आरोग्यकर्म्याला का सांगावा लागतो?
+mr	fever	शरीराचे तापमान सामान्यपेक्षा वाढल्यास ताप आला असे का म्हणतात?
+mr	hydration	तोंड कोरडे पडणे, तहान लागणे आणि लघवी कमी होणे हे कशाचे संकेत आहेत?
+mr	hydration	शरीरातील द्रव कमी झाल्यामुळे निर्जलीकरणाचा त्रास कसा होतो?
+mr	diabetes	पेशींना ऊर्जा मिळण्यासाठी ग्लुकोज पोहोचवण्यात इन्सुलिनची भूमिका काय असते?
+mr	diabetes	इन्सुलिनचा योग्य वापर न झाल्यास रक्तात साखर का साठते?
+mr	pressure	रक्तदाबाच्या मोजणीत पहिला आणि दुसरा आकडा कोणता दाब दाखवतो?
+mr	pressure	बीपी तपासताना दोन्ही संख्या एकत्र नोंदवून ठेवणे का महत्त्वाचे आहे?
+mr	nutrition	विविध आहारात भाज्या, फळे, धान्य आणि प्रथिने यांचा समावेश का असावा?
+mr	nutrition	वेगवेगळ्या अन्नपदार्थांतून शरीराला कोणती पोषकतत्त्वे मिळतात?
+mr	firstaid	इजा झाल्यावर किंवा अचानक त्रास सुरू झाल्यावर तातडीने दिलेल्या मदतीला प्रथमोपचार का म्हणतात?
+mr	firstaid	गंभीर आपत्कालीन प्रसंगी स्थानिक आपत्कालीन सेवेला कधी फोन करावा?
+mr	labs	वेगवेगळ्या प्रयोगशाळांमधील संदर्भ मर्यादेत थोडा फरक का असू शकतो?
+mr	labs	रक्त तपासणीचा निकाल एकक आणि छापील मर्यादेसोबत का वाचावा?
+mr	terminology	मूळ शब्द, उपसर्ग आणि प्रत्ययांमुळे वैद्यकीय संज्ञा कशा समजतात?
+mr	terminology	अहवालातील कठीण संक्षिप्त शब्दांचा अर्थ डॉक्टर किंवा फार्मासिस्टला का विचारावा?
+mr	preventive	आजाराची लक्षणे दिसण्याआधीच नियमित आरोग्य तपासणी व स्क्रीनिंग का केले जाते?
+mr	preventive	लसीकरण अद्ययावत ठेवणे आणि तपासण्या करणे प्रतिबंधात्मक आरोग्यात कसे मदत करते?
+mr	careguidance	डॉक्टरांकडे जाताना सध्याची औषधे, लक्षणे आणि ॲलर्जीची यादी सोबत का ठेवावी?
+mr	careguidance	वैद्यकीय भेटीपूर्वी अस्पष्ट मुद्दे विचारण्यासाठी प्रश्न लिहून ठेवण्याचा काय फायदा होतो?
+mr	cough	श्वसनमार्गातील कफ किंवा त्रासदायक घटक बाहेर काढण्यासाठी खोकला कसा मदत करतो?
+mr	cough	खोकला किती दिवस आहे आणि सोबत कोणती लक्षणे आहेत हे डॉक्टरांना का सांगावे?
+mr	headache	ताण, मायग्रेन किंवा पाण्याची कमतरता यामुळे डोकेदुखी का होऊ शकते?
+mr	headache	अचानक तीव्र डोकेदुखी किंवा दृष्टीतील बदलांसाठी तातडीने डॉक्टर का दाखवावेत?
+mr	asthma	दम्यामध्ये श्वसननलिका अरुंद झाल्यामुळे घरघर आणि श्वास घेण्यास त्रास का होतो?
+mr	asthma	अस्थमा नियंत्रणासाठी डॉक्टरांच्या कृती आराखड्याचे पालन का करावे?
+mr	anemia	रक्तात हिमोग्लोबिन कमी झाल्यास ऑक्सिजन पुरवठ्यावर काय परिणाम होतो?
+mr	anemia	ॲनिमियामुळे येणाऱ्या थकव्याचे मूळ कारण तपासणे का गरजेचे असते?
+mr	thyroid	टीएसएच रक्त तपासणीतून डॉक्टर थायरॉईड ग्रंथीबद्दल काय पाहतात?
+mr	thyroid	थायरॉईड संप्रेरक शरीराची चयापचय क्रिया आणि ऊर्जा कशी नियंत्रित करतात?
+mr	cholesterol	लिपिड प्रोफाइल तपासणीत एलडीएल, एचडीएल आणि ट्रायग्लिसराइड्स एकत्र का तपासतात?
+mr	cholesterol	डॉक्टर कोलेस्टेरॉलचे आकडे एकूण हृदय आरोग्यासोबत का तपासतात?
+mr	kidney	रक्त व लघवीतील क्रिएटिनिन आणि ईजीएफआर तपासणी मूत्रपिंडाबद्दल काय दर्शवते?
+mr	kidney	मूत्रपिंडाचे कार्य तपासताना लघवीतील प्रथिनांची चाचणी का उपयुक्त ठरते?
+mr	liver	पोषकतत्त्वांचे पचन आणि रक्त शुद्ध करण्यास यकृत कशी मदत करते?
+mr	liver	बिलिरुबिन आणि यकृताच्या एन्झाईम्सचे अहवाल डॉक्टरांसोबत का तपासावेत?
+mr	antibiotics	अँटीबायोटिक्स सर्दीसारख्या विषाणूजन्य आजारांवर का काम करत नाहीत?
+mr	antibiotics	डॉक्टरांनी सांगितलेला अँटीबायोटिकचा कोर्स पूर्ण करणे का आवश्यक असते?
+mr	allergy	धूळ, परागकण किंवा अन्नामुळे ॲलर्जीची प्रतिक्रिया कशी उद्भवते?
+mr	allergy	ॲलर्जीत ओठ सुजणे किंवा श्वास घेण्यास त्रास झाल्यास तातडीची मदत का घ्यावी?
+mr	sleep	झोपण्याची नियमित वेळ आणि शांत खोली चांगल्या झोपेला कशी मदत करतात?
+mr	sleep	सतत निद्रानाश किंवा मोठ्याने घोरण्याचा त्रास डॉक्टरांना का सांगावा?
+mr	mentalhealth	दैनिक कामकाजावर परिणाम करणाऱ्या चिंता किंवा उदासीनतेसाठी तज्ज्ञांचा सल्ला का घ्यावा?
+mr	mentalhealth	मानसिक आरोग्य आपल्या भावना आणि ताण हाताळण्याशी कसे जोडलेले असते?
+mr	pregnancy	गरोदरपणातील नियमित तपासण्या आई आणि बाळाच्या आरोग्याचे रक्षण कसे करतात?
+mr	pregnancy	गर्भारपणात कोणतेही औषध घेण्यापूर्वी डॉक्टरांचा सल्ला घेणे का आवश्यक असते?
+mr	diarrhea	वारंवार जुलाब झाल्यास शरीरातील पाणी व क्षार कमी होण्याचा धोका का वाढतो?
+mr	diarrhea	जुलाबासोबत जास्त ताप किंवा रक्ताचे प्रमाण दिसल्यास तात्काळ तपासणी का करावी?
+mr	vitalsigns	आरोग्य तपासणीत मोजल्या जाणाऱ्या चार मुख्य व्हायटल साइन्स कोणत्या आहेत?
+mr	vitalsigns	नाडीचे ठोके, श्वसनवेग आणि तापमान वेळेसह नोंदवल्याने डॉक्टरांना काय मदत होते?

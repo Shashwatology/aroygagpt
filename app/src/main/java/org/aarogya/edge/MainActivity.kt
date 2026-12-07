@@ -159,6 +159,9 @@ class MainActivity : ComponentActivity() {
                 if (turn.title.isNotBlank() && turn.q != turn.title) Text(turn.title,fontWeight=FontWeight.Bold)
                 SelectionContainer { Text(turn.text) }
                 if (turn.mode.isNotBlank()) Label(turn.mode)
+                turn.metrics?.let { m ->
+                    Label("TTFT ${m.firstTokenMs}ms · Total ${m.totalMs}ms · " + if (m.grounded) "Grounded" else "Curated")
+                }
                 turn.source?.let { SelectionContainer { Text(it,style=MaterialTheme.typography.bodySmall,color=Pine) } }
                 TextButton(onClick={if (!voice.speak(turn.text,turn.language)) vm.tell(unavailable)}) { Text(l.t("Read aloud","सुनें","ऐका")) }
             }
@@ -217,7 +220,7 @@ class MainActivity : ComponentActivity() {
                 "दवा का नाम और निर्देश जैसे लिखे हैं वैसे ही रखें। अस्पष्ट शब्द फार्मासिस्ट से जाँचें।",
                 "औषधाचे नाव आणि सूचना जशा लिहिल्या आहेत तशाच ठेवा. अस्पष्ट शब्द फार्मासिस्टकडून तपासा."))
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                Button(enabled=!vm.busy,onClick={vm.ask(vm.transcription);onOpenAsk()}) {
+                Button(enabled=!vm.busy,onClick={vm.ask(vm.transcription, scanContext = vm.transcription);onOpenAsk()}) {
                     Text(l.t("Ask about text","पाठ के बारे में पूछें","मजकुराविषयी विचारा"))
                 }
                 TextButton(enabled=!vm.busy,onClick=vm::saveNote) { Text(if (vm.hasNote) l.t("Replace saved note","सहेजा नोट बदलें","जतन केलेली नोंद बदला") else l.t("Save encrypted note","एन्क्रिप्टेड नोट सहेजें","कूटबद्ध नोंद जतन करा")) }

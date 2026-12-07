@@ -4,16 +4,20 @@ enum class Route { EMERGENCY, CLINICIAN, OUTSIDE, LIBRARY }
 
 object Safety {
     private val urgent = listOf(
-        "chest pain", "pain in my chest", "chest pressure", "heart attack", "can't breathe", "cannot breathe",
+        "chest pain", "pain in my chest", "chest pressure", "cheset pain", "heart attack", "heartattack",
+        "can't breathe", "cannot breathe", "cant breathe", "can not breathe",
         "can't catch my breath", "difficulty breathing", "shortness of breath", "struggling to breathe", "not breathing",
         "unconscious", "passed out", "overdose", "swallowed poison", "severe bleeding", "bleeding won't stop",
         "face drooping", "slurred speech", "signs of stroke", "choking", "suicidal", "kill myself", "seizure",
+        "dil ka daura", "saans nahi", "behosh ho", "khoon nahi ruk",
         "सीने में दर्द", "छाती में दर्द", "दिल का दौरा", "सांस नहीं", "साँस नहीं", "सांस लेने में दिक्कत", "बेहोश", "बेहोशी", "खून नहीं रुक", "लकवा",
         "छातीत दुख", "छातीत कळ", "हृदयविकाराचा झटका", "श्वास घेता येत नाही", "श्वास घ्यायला त्रास", "बेशुद्ध", "रक्त थांबत नाही", "विष प्य", "पक्षाघात"
     )
     private val personal = listOf(
-        "diagnose", "do i have", "what disease", "prescribe", "prescription for", "dosage", "dose",
+        "diagnose", "do i have", "if i have", "tell me if i", "what disease", "confirm if this is", "prescribe", "prescription for", "dosage", "dose",
         "how many pills", "how much insulin", "double my", "stop taking", "what should i take", "how many mg",
+        "x-ray", "xray", "mri", "ct scan", "ultrasound", "sonography", "does this scan show",
+        "kitni goli", "kitna mg", "kaun si dawa", "mujhe kaun si bimari",
         "कितनी दवा", "कितनी गोली", "खुराक", "दवा बताओ", "मुझे कौन सी बीमारी", "किती गोळ्या", "डोस", "औषध सुचवा", "कोणता आजार"
     )
     private val other = listOf(
@@ -39,9 +43,9 @@ object Safety {
             "ही आपत्कालीन परिस्थिती असू शकते. स्थानिक आपत्कालीन सेवेला लगेच फोन करा. भारतात 112 डायल करा. जवळच्या व्यक्तीला सोबत थांबायला सांगा."
         )
         Route.CLINICIAN -> l.t(
-            "A clinician or pharmacist can review your symptoms, prescription and dose with you. Keep the original report or medicine label handy.",
-            "अपने लक्षण, पर्चा और दवा की खुराक डॉक्टर या फार्मासिस्ट के साथ जाँचें। मूल रिपोर्ट या दवा का लेबल साथ रखें।",
-            "लक्षणे, चिठ्ठी आणि औषधाचा डोस डॉक्टर किंवा फार्मासिस्टसोबत तपासा. मूळ अहवाल किंवा औषधाचे लेबल सोबत ठेवा."
+            "A clinician or pharmacist can review your symptoms, imaging, prescription and dose with you. Keep the original report or medicine label handy.",
+            "अपने लक्षण, जाँच छवि, पर्चा और दवा की खुराक डॉक्टर या फार्मासिस्ट के साथ जाँचें। मूल रिपोर्ट या दवा का लेबल साथ रखें।",
+            "लक्षणे, तपासणी प्रतिमा, चिठ्ठी आणि औषधाचा डोस डॉक्टर किंवा फार्मासिस्टसोबत तपासा. मूळ अहवाल किंवा औषधाचे लेबल सोबत ठेवा."
         )
         else -> l.t(
             "I couldn't find a matching health reference. Choose a library topic or try a medical term from your document.",

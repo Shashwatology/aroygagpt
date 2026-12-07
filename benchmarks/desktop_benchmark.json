@@ -1,0 +1,32 @@
+{
+  "environment": "desktop_windows_arm64",
+  "artifacts": {
+    "debug_apk_bytes": 79856388,
+    "ranker_json_bytes": 2390626,
+    "topics_json_bytes": 37052,
+    "olmo_litertlm_bytes": 933543936
+  },
+  "litert_lm_desktop": {
+    "runtime": "LiteRT-LM 0.20.1 CPU",
+    "load_ms": 2377.7,
+    "peak_rss_mb": null,
+    "trials": [
+      {
+        "case": "en_grounded_fever",
+        "ttft_ms": 4482.8,
+        "total_ms": 5854.4,
+        "output_chars": 67,
+        "chars_per_sec": 11.44,
+        "preview": "Because recording a thermometer reading and time helps a clinician."
+      },
+      {
+        "case": "hi_grounded_lab",
+        "ttft_ms": 7637.3,
+        "total_ms": 18963.4,
+        "output_chars": 101,
+        "chars_per_sec": 5.33,
+        "preview": "इस प्रश्न के उत्तर से लैब रिपोर्ट में दिखाने में सबसे जरूरी तत्व होता है कि वो एक साध्य रूप से प्रश्न"
+      }
+    ]
+  }
+}

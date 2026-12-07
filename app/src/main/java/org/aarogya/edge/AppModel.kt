@@ -9,16 +9,25 @@ import kotlinx.coroutines.*
 import java.io.File
 import java.util.concurrent.Executors
 
-data class Turn(val q: String, val title: String, val text: String, val source: String?, val mode: String, val language: Lang)
+data class Turn(
+    val q: String,
+    val title: String,
+    val text: String,
+    val source: String?,
+    val mode: String,
+    val language: Lang,
+    val citations: List<String> = emptyList(),
+    val metrics: GenerationMetrics? = null,
+)
 
 class AppModel(val app: Application) : AndroidViewModel(app) {
     private val worker = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val library = lazy { Knowledge(app) }
-    private val preferences = app.getSharedPreferences("display",0)
+    private val preferences = app.getSharedPreferences("display", 0)
     val files = ModelFiles(app)
     private val note = PrivateNote(app)
     var hasNote by mutableStateOf(note.exists); private set
-    var language by mutableStateOf(Lang.entries.firstOrNull { it.tag == preferences.getString("language","en") } ?: Lang.EN); private set
+    var language by mutableStateOf(Lang.entries.firstOrNull { it.tag == preferences.getString("language", "en") } ?: Lang.EN); private set
     var draft by mutableStateOf("")
     var topics by mutableStateOf(emptyList<Topic>()); private set
     val turns = mutableStateListOf<Turn>()
@@ -54,18 +63,19 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
     }
     private fun problem(code: String?) {
         notice = when (code) {
-            "wrong_file" -> language.t("File size or checksum differs from the supported release.","फ़ाइल का आकार या चेकसम मेल नहीं खाता।","फाइलचा आकार किंवा चेकसम जुळत नाही.")
-            "space" -> language.t("Free more storage for this model.","मॉडल के लिए अधिक जगह खाली करें।","मॉडेलसाठी आणखी जागा मोकळी करा.")
-            "device" -> language.t("This model needs more device memory.","इस मॉडल को अधिक मेमोरी चाहिए।","या मॉडेलला अधिक मेमरी हवी.")
-            "runtime" -> language.t("The local model could not start. The library is available.","स्थानीय मॉडल शुरू नहीं हुआ। पुस्तकालय उपलब्ध है।","स्थानिक मॉडेल सुरू झाले नाही. ग्रंथालय उपलब्ध आहे.")
-            else -> language.t("This operation could not finish. Check the file or try again.","प्रक्रिया पूरी नहीं हुई। फ़ाइल जाँचें या फिर प्रयास करें।","प्रक्रिया पूर्ण झाली नाही. फाइल तपासा किंवा पुन्हा प्रयत्न करा.")
+            "wrong_file" -> language.t("File size or checksum differs from the supported release.", "फ़ाइल का आकार या चेकसम मेल नहीं खाता।", "फाइलचा आकार किंवा चेकसम जुळत नाही.")
+            "space" -> language.t("Free more storage for this model.", "मॉडल के लिए अधिक जगह खाली करें।", "मॉडेलसाठी आणखी जागा मोकळी करा.")
+            "device" -> language.t("This model needs more device memory.", "इस मॉडल को अधिक मेमोरी चाहिए।", "या मॉडेलला अधिक मेमरी हवी.")
+            "runtime" -> language.t("The local model could not start. The library is available.", "स्थानीय मॉडल शुरू नहीं हुआ। पुस्तकालय उपलब्ध है।", "स्थानिक मॉडेल सुरू झाले नाही. ग्रंथालय उपलब्ध आहे.")
+            else -> language.t("This operation could not finish. Check the file or try again.", "प्रक्रिया पूरी नहीं हुई। फ़ाइल जाँचें या फिर प्रयास करें।", "प्रक्रिया पूर्ण झाली नाही. फाइल तपासा किंवा पुन्हा प्रयत्न करा.")
         }
     }
-    private fun append(turn: Turn) {
+    private fun append(turn: Turn): Int {
         if (turns.size >= 24) turns.removeAt(0)
         turns.add(turn)
+        return turns.lastIndex
     }
-    fun ask(query: String = draft) {
+    fun ask(query: String = draft, scanContext: String? = null) {
         val q = query.trim().take(1500)
         if (q.isEmpty() || busy) return
         val l = language
@@ -73,32 +83,55 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
         val route = Safety.route(q)
         val emergencyUrl = "https://www.mha.gov.in/emergency-response-support-system-erss"
         if (route != Route.LIBRARY) {
-            append(Turn(q,"",Safety.message(route,l),if (route == Route.EMERGENCY) emergencyUrl else null,"",l))
+            append(Turn(q, "", Safety.message(route, l), if (route == Route.EMERGENCY) emergencyUrl else null, "", l))
             return
         }
         launchWork {
-            val answer = withContext(worker) {
-                val matches = library.value.retrieve(q)
-                if (matches.isEmpty()) Answer(null,"")
-                else try { engine.generate(q,matches,l) } catch (e: CancellationException) { throw e }
-                catch (e: Exception) {
+            val matches = withContext(worker) { library.value.retrieve(q) }
+            if (matches.isEmpty()) {
+                append(Turn(q, "", Safety.message(Route.OUTSIDE, l), null, "", l))
+                return@launchWork
+            }
+            val slot = append(Turn(q, matches.first().title(l), "", matches.first().url, "", l))
+            withContext(worker) {
+                try {
+                    engine.generateStream(q, matches, l, scanContext).collect { answer ->
+                        val topic = answer.topic
+                        val bodyText = answer.generatedText ?: topic?.body(l) ?: Safety.message(Route.OUTSIDE, l)
+                        val updated = Turn(
+                            q = q,
+                            title = topic?.title(l).orEmpty(),
+                            text = bodyText,
+                            source = topic?.url,
+                            mode = answer.mode,
+                            language = l,
+                            citations = answer.citations,
+                            metrics = answer.metrics,
+                        )
+                        withContext(Dispatchers.Main) { turns[slot] = updated }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
                     engine.release()
                     engine = KnowledgeOnlyEngine()
                     withContext(Dispatchers.Main) { activeSpec = null; problem("runtime") }
-                    engine.generate(q,matches,l)
+                    val fallback = engine.generate(q, matches, l)
+                    val topic = fallback.topic
+                    withContext(Dispatchers.Main) {
+                        turns[slot] = Turn(q, topic?.title(l).orEmpty(), topic?.body(l) ?: Safety.message(Route.OUTSIDE, l), topic?.url, fallback.mode, l, fallback.citations)
+                    }
                 }
             }
-            val topic = answer.topic
-            append(Turn(q,topic?.title(l).orEmpty(),topic?.body(l) ?: Safety.message(Route.OUTSIDE,l),topic?.url,answer.mode,l))
         }
     }
     fun chooseTopic(t: Topic) {
         val l = language
-        append(Turn(t.title(l),t.title(l),t.body(l),t.url,l.t("Library","पुस्तकालय","ग्रंथालय"),l))
+        append(Turn(t.title(l), t.title(l), t.body(l), t.url, l.t("Library", "पुस्तकालय", "ग्रंथालय"), l, listOf(t.url)))
     }
     fun clearChat() { if (!busy) turns.clear() }
     fun importModel(uri: Uri, spec: ModelSpec) = launchWork {
-        withContext(worker) { files.import(uri,spec) }
+        withContext(worker) { files.import(uri, spec) }
         installed = ModelSpec.entries.filter(files::installed)
         activate(spec)
     }
@@ -109,18 +142,18 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
             engine.release()
             engine = KnowledgeOnlyEngine()
             val candidate: InferenceEngine = when (spec) {
-                ModelSpec.MEDICAL -> LiteRtMedicalEngine(files,app.cacheDir)
-                ModelSpec.LIGHT -> LightweightLocalEngine(files,app.cacheDir)
+                ModelSpec.MEDICAL -> LiteRtMedicalEngine(files, app.cacheDir)
+                ModelSpec.LIGHT -> LightweightLocalEngine(files, app.cacheDir)
                 null -> KnowledgeOnlyEngine()
             }
             try { candidate.initialize(); engine = candidate }
-            catch (e: Exception) { candidate.release(); throw IllegalStateException("runtime",e) }
+            catch (e: Exception) { candidate.release(); throw IllegalStateException("runtime", e) }
         }
         activeSpec = spec
     }
     fun read(uri: Uri, temporary: File? = null) = launchWork {
         try {
-            val result = withContext(worker) { DocumentReader(app).read(uri,language) }
+            val result = withContext(worker) { DocumentReader(app).read(uri, language) }
             scan = result
             editText(result.text)
             pageType = null
@@ -134,8 +167,12 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
         pageType = withContext(worker) { engine.analyzeImage(bytes) } ?: "OTHER"
     }
     fun saveNote() = launchWork {
-        if (confirmed) { val copy = transcription; withContext(worker) { note.save(copy) }; hasNote = true
-            tell(language.t("Saved on this device.","इस डिवाइस पर सहेजा गया।","या उपकरणावर जतन केले.")) }
+        if (confirmed) {
+            val copy = transcription
+            withContext(worker) { note.save(copy) }
+            hasNote = true
+            tell(language.t("Saved on this device.", "इस डिवाइस पर सहेजा गया।", "या उपकरणावर जतन केले."))
+        }
     }
     fun loadNote() = launchWork { val copy = withContext(worker) { note.read() }; scan = null; pageType = null; editText(copy); confirm() }
     fun deleteNote() = launchWork { withContext(worker) { note.delete() }; hasNote = false }

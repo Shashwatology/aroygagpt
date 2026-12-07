@@ -1,53 +1,481 @@
 {
   "algorithm": "multinomial_logistic_regression_char_trigram",
-  "training_rows": 300,
-  "topic_count": 10,
-  "selected_l2": 0.001,
+  "training_rows": 570,
+  "topic_count": 25,
+  "dataset_audit": {
+    "train_exact_duplicates": 0,
+    "train_test_near_duplicates_jaccard_085": 0,
+    "class_min_count": 18,
+    "class_max_count": 30,
+    "language_counts": {
+      "en": 190,
+      "hi": 190,
+      "mr": 190
+    }
+  },
+  "selected_l2": 0.0005,
   "cross_validation_5fold": {
-    "0.001": {
-      "correct": 237,
-      "total": 300,
-      "accuracy": 0.79
+    "0.0005": {
+      "correct": 362,
+      "total": 570,
+      "accuracy": 0.6351
     },
-    "0.003": {
-      "correct": 237,
-      "total": 300,
-      "accuracy": 0.79
+    "0.002": {
+      "correct": 361,
+      "total": 570,
+      "accuracy": 0.6333
     },
-    "0.01": {
-      "correct": 237,
-      "total": 300,
-      "accuracy": 0.79
+    "0.005": {
+      "correct": 361,
+      "total": 570,
+      "accuracy": 0.6333
     }
   },
   "evaluation": {
     "en": {
       "correct": 7,
-      "total": 7
+      "total": 7,
+      "macro_f1": 1.0
     },
     "hi": {
       "correct": 7,
-      "total": 7
+      "total": 7,
+      "macro_f1": 1.0
     },
     "mr": {
       "correct": 7,
-      "total": 7
+      "total": 7,
+      "macro_f1": 1.0
     }
   },
+  "antigravity_macro_f1": 1.0,
   "errors": [],
   "extended_evaluation": {
     "en": {
       "correct": 20,
-      "total": 20
+      "total": 20,
+      "macro_f1": 1.0
     },
     "hi": {
       "correct": 20,
-      "total": 20
+      "total": 20,
+      "macro_f1": 1.0
     },
     "mr": {
       "correct": 20,
-      "total": 20
+      "total": 20,
+      "macro_f1": 1.0
     }
   },
-  "extended_errors": []
+  "extended_macro_f1": 1.0,
+  "extended_errors": [],
+  "v2_evaluation": {
+    "accuracy": 0.82,
+    "macro_f1": 0.8084,
+    "per_language": {
+      "en": {
+        "correct": 43,
+        "total": 50,
+        "macro_f1": 0.864
+      },
+      "hi": {
+        "correct": 40,
+        "total": 50,
+        "macro_f1": 0.7747
+      },
+      "mr": {
+        "correct": 40,
+        "total": 50,
+        "macro_f1": 0.7802
+      }
+    },
+    "per_class": {
+      "allergy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "anemia": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "antibiotics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "asthma": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "careguidance": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714
+      },
+      "cholesterol": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cough": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      "diabetes": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      },
+      "diarrhea": {
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857
+      },
+      "fever": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571
+      },
+      "firstaid": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091
+      },
+      "headache": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hydration": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "kidney": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      "labs": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "liver": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091
+      },
+      "mentalhealth": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "nutrition": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      },
+      "pregnancy": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "pressure": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "preventive": {
+        "precision": 0.5556,
+        "recall": 0.8333,
+        "f1": 0.6667
+      },
+      "sleep": {
+        "precision": 0.5,
+        "recall": 0.1667,
+        "f1": 0.25
+      },
+      "terminology": {
+        "precision": 0.625,
+        "recall": 0.8333,
+        "f1": 0.7143
+      },
+      "thyroid": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "vitalsigns": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      }
+    },
+    "confusion_matrix": {
+      "allergy": {
+        "allergy": 6
+      },
+      "anemia": {
+        "anemia": 3,
+        "terminology": 1,
+        "careguidance": 1,
+        "sleep": 1
+      },
+      "antibiotics": {
+        "antibiotics": 6
+      },
+      "asthma": {
+        "asthma": 6
+      },
+      "careguidance": {
+        "careguidance": 6
+      },
+      "cholesterol": {
+        "cholesterol": 6
+      },
+      "cough": {
+        "cough": 4,
+        "careguidance": 2
+      },
+      "diabetes": {
+        "diabetes": 6
+      },
+      "diarrhea": {
+        "hydration": 3,
+        "diarrhea": 1,
+        "fever": 1,
+        "labs": 1
+      },
+      "fever": {
+        "fever": 6
+      },
+      "firstaid": {
+        "firstaid": 5,
+        "careguidance": 1
+      },
+      "headache": {
+        "headache": 6
+      },
+      "hydration": {
+        "hydration": 6
+      },
+      "kidney": {
+        "kidney": 4,
+        "labs": 2
+      },
+      "labs": {
+        "labs": 6
+      },
+      "liver": {
+        "liver": 5,
+        "nutrition": 1
+      },
+      "mentalhealth": {
+        "mentalhealth": 6
+      },
+      "nutrition": {
+        "nutrition": 6
+      },
+      "pregnancy": {
+        "terminology": 1,
+        "pregnancy": 3,
+        "careguidance": 1,
+        "preventive": 1
+      },
+      "pressure": {
+        "pressure": 6
+      },
+      "preventive": {
+        "preventive": 5,
+        "diabetes": 1
+      },
+      "sleep": {
+        "sleep": 1,
+        "careguidance": 3,
+        "preventive": 2
+      },
+      "terminology": {
+        "terminology": 5,
+        "careguidance": 1
+      },
+      "thyroid": {
+        "thyroid": 6
+      },
+      "vitalsigns": {
+        "terminology": 1,
+        "vitalsigns": 3,
+        "preventive": 1,
+        "fever": 1
+      }
+    }
+  },
+  "v2_errors": [
+    [
+      "en",
+      "terminology",
+      "careguidance",
+      "Why should patients ask a pharmacist to clarify unfamiliar abbreviations on notes?"
+    ],
+    [
+      "en",
+      "preventive",
+      "diabetes",
+      "How do regular checkups support early awareness of high blood pressure and sugar?"
+    ],
+    [
+      "en",
+      "anemia",
+      "terminology",
+      "Why can anemia cause fatigue and require clinical evaluation of its root cause?"
+    ],
+    [
+      "en",
+      "sleep",
+      "careguidance",
+      "Why should persistent insomnia or loud snoring be discussed with a clinician?"
+    ],
+    [
+      "en",
+      "pregnancy",
+      "terminology",
+      "Why do regular antenatal visits review nutrition, supplements, and safe medicines?"
+    ],
+    [
+      "en",
+      "diarrhea",
+      "hydration",
+      "Why does frequent watery diarrhea increase the risk of fluid and salt loss?"
+    ],
+    [
+      "en",
+      "vitalsigns",
+      "terminology",
+      "Which four core measurements make up routine vital signs in a checkup?"
+    ],
+    [
+      "hi",
+      "cough",
+      "careguidance",
+      "डॉक्टर को दिखाते समय खांसी की अवधि और साथ के लक्षण बताना क्यों जरूरी है?"
+    ],
+    [
+      "hi",
+      "anemia",
+      "careguidance",
+      "एनीमिया के कारण होने वाली थकान की जड़ जानने के लिए डॉक्टर जांच क्यों करते हैं?"
+    ],
+    [
+      "hi",
+      "kidney",
+      "labs",
+      "गुर्दे की कार्यप्रणाली जांचने में पेशाब के प्रोटीन टेस्ट की क्या भूमिका होती है?"
+    ],
+    [
+      "hi",
+      "liver",
+      "nutrition",
+      "पोषक तत्वों को संसाधित करने और रक्त साफ करने में लिवर क्या भूमिका निभाता है?"
+    ],
+    [
+      "hi",
+      "sleep",
+      "preventive",
+      "शांत अंधेरा कमरा और नियमित समय स्वस्थ नींद की आदतों में कैसे मदद करते हैं?"
+    ],
+    [
+      "hi",
+      "sleep",
+      "careguidance",
+      "लगातार अनिद्रा या तेज़ खर्राटों की समस्या पर डॉक्टर से परामर्श क्यों लेना चाहिए?"
+    ],
+    [
+      "hi",
+      "pregnancy",
+      "careguidance",
+      "गर्भवती महिलाओं को कोई भी दवा लेने से पहले प्रसूति चिकित्सक से क्यों पूछना चाहिए?"
+    ],
+    [
+      "hi",
+      "diarrhea",
+      "hydration",
+      "दस्त के कारण शरीर में पानी और इलेक्ट्रोलाइट्स की कमी होने का खतरा क्यों बढ़ जाता है?"
+    ],
+    [
+      "hi",
+      "diarrhea",
+      "fever",
+      "अतिसार के साथ तेज़ बुखार या मल में खून दिखने पर तुरंत चिकित्सकीय जांच क्यों ज़रूरी है?"
+    ],
+    [
+      "hi",
+      "vitalsigns",
+      "preventive",
+      "नियमित स्वास्थ्य जांच में चार मुख्य वाइटल साइन्स कौन-कौन से मापे जाते हैं?"
+    ],
+    [
+      "mr",
+      "firstaid",
+      "careguidance",
+      "गंभीर आपत्कालीन प्रसंगी स्थानिक आपत्कालीन सेवेला कधी फोन करावा?"
+    ],
+    [
+      "mr",
+      "cough",
+      "careguidance",
+      "खोकला किती दिवस आहे आणि सोबत कोणती लक्षणे आहेत हे डॉक्टरांना का सांगावे?"
+    ],
+    [
+      "mr",
+      "anemia",
+      "sleep",
+      "ॲनिमियामुळे येणाऱ्या थकव्याचे मूळ कारण तपासणे का गरजेचे असते?"
+    ],
+    [
+      "mr",
+      "kidney",
+      "labs",
+      "मूत्रपिंडाचे कार्य तपासताना लघवीतील प्रथिनांची चाचणी का उपयुक्त ठरते?"
+    ],
+    [
+      "mr",
+      "sleep",
+      "preventive",
+      "झोपण्याची नियमित वेळ आणि शांत खोली चांगल्या झोपेला कशी मदत करतात?"
+    ],
+    [
+      "mr",
+      "sleep",
+      "careguidance",
+      "सतत निद्रानाश किंवा मोठ्याने घोरण्याचा त्रास डॉक्टरांना का सांगावा?"
+    ],
+    [
+      "mr",
+      "pregnancy",
+      "preventive",
+      "गरोदरपणातील नियमित तपासण्या आई आणि बाळाच्या आरोग्याचे रक्षण कसे करतात?"
+    ],
+    [
+      "mr",
+      "diarrhea",
+      "hydration",
+      "वारंवार जुलाब झाल्यास शरीरातील पाणी व क्षार कमी होण्याचा धोका का वाढतो?"
+    ],
+    [
+      "mr",
+      "diarrhea",
+      "labs",
+      "जुलाबासोबत जास्त ताप किंवा रक्ताचे प्रमाण दिसल्यास तात्काळ तपासणी का करावी?"
+    ],
+    [
+      "mr",
+      "vitalsigns",
+      "fever",
+      "नाडीचे ठोके, श्वसनवेग आणि तापमान वेळेसह नोंदवल्याने डॉक्टरांना काय मदत होते?"
+    ]
+  ]
 }
