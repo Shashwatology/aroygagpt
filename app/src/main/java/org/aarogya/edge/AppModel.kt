@@ -115,6 +115,7 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
     val files = ModelFiles(app)
     private val note = PrivateNote(app)
     private val historyStore = EncryptedHistoryStore(app)
+    private val recordStore = VerifiedRecordStore(app)
 
     var hasNote by mutableStateOf(note.exists); private set
     var language by mutableStateOf(Lang.entries.firstOrNull { it.tag == preferences.getString("language", "en") } ?: Lang.EN); private set
@@ -127,6 +128,8 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
     var topics by mutableStateOf(emptyList<Topic>()); private set
     val turns = mutableStateListOf<Turn>()
     val savedHistory = mutableStateListOf<Turn>()
+    val verifiedRecords = mutableStateListOf<VerifiedRecord>()
+    val unitComparisons get() = VerifiedRecordCodec.compareMatchingUnits(verifiedRecords)
     var busy by mutableStateOf(false); private set
     var loadingLabel by mutableStateOf(""); private set
     var notice by mutableStateOf(""); private set
@@ -147,6 +150,9 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
                 savedHistory.clear()
                 savedHistory.addAll(restored)
             }
+            val savedRecs = withContext(worker) { runCatching { recordStore.readAll() }.getOrDefault(emptyList()) }
+            verifiedRecords.clear()
+            verifiedRecords.addAll(savedRecs)
         }
     }
 
@@ -414,13 +420,47 @@ class AppModel(val app: Application) : AndroidViewModel(app) {
     fun loadNote() = launchWork { val copy = withContext(worker) { note.read() }; scan = null; pageType = null; editText(copy); confirm() }
     fun deleteNote() = launchWork { withContext(worker) { note.delete() }; hasNote = false }
 
+    fun saveVerifiedRecord(customTitle: String? = null) = launchWork {
+        if (!confirmed || transcription.isBlank()) return@launchWork
+        val textCopy = transcription
+        val extracted = LabParser.extract(textCopy).map {
+            VerifiedLabEntry(it.name, it.value, it.unit, it.range)
+        }
+        val title = customTitle?.takeIf { it.isNotBlank() }
+            ?: textCopy.lineSequence().firstOrNull { it.isNotBlank() }?.take(48)
+            ?: language.t("Verified document", "सत्यापित दस्तावेज़", "पडताळलेले कागदपत्र")
+        val rec = VerifiedRecord(
+            id = "rec-${System.currentTimeMillis()}",
+            timestampMs = System.currentTimeMillis(),
+            title = title,
+            rawText = textCopy,
+            labRows = extracted,
+        )
+        val next = (listOf(rec) + verifiedRecords).sortedByDescending { it.timestampMs }.take(50)
+        withContext(worker) { recordStore.saveAll(next) }
+        verifiedRecords.clear()
+        verifiedRecords.addAll(next)
+        tell(language.t("Added to local encrypted timeline.", "स्थानीय एन्क्रिप्टेड समयरेखा में सहेजा गया।", "स्थानिक कूटबद्ध टाइमलाइनमध्ये जतन केले."))
+    }
+
+    fun deleteVerifiedRecord(id: String) = launchWork {
+        val next = verifiedRecords.filterNot { it.id == id }
+        withContext(worker) {
+            if (next.isEmpty()) recordStore.deleteAll() else recordStore.saveAll(next)
+        }
+        verifiedRecords.clear()
+        verifiedRecords.addAll(next)
+    }
+
     fun deleteAllLocalData() = launchWork {
         withContext(worker) {
             note.delete()
             historyStore.delete()
+            recordStore.deleteAll()
         }
         turns.clear()
         savedHistory.clear()
+        verifiedRecords.clear()
         hasNote = false
         scan = null
         editText("")

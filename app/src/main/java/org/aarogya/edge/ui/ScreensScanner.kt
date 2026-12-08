@@ -185,6 +185,11 @@ fun OcrVerifyScreen(
             val scope = if (s.total == null) l.t("Video frames sampled", "देखे गए वीडियो फ़्रेम", "तपासलेल्या व्हिडिओ फ्रेम")
             else l.t("Pages read", "पढ़े गए पृष्ठ", "वाचलेली पाने")
             StatusPill(scope + " · " + s.processed + (s.total?.let { " / $it" } ?: ""))
+            s.quality?.takeIf { !it.usableForOcr }?.let { q ->
+                QuietPanel(containerColor = c.warnBg) {
+                    Text(q.guidance(l), style = MaterialTheme.typography.bodySmall, color = c.ink)
+                }
+            }
         }
 
         if (vm.scan == null && vm.transcription.isEmpty()) {
@@ -345,6 +350,13 @@ fun DocumentDetailScreen(vm: AppModel, onAskText: () -> Unit, onBackToVerify: ()
                         if (vm.hasNote) l.t("Replace encrypted note", "एन्क्रिप्टेड नोट बदलें", "कूटबद्ध नोंद बदला")
                         else l.t("Save encrypted note", "एन्क्रिप्टेड नोट सहेजें", "कूटबद्ध नोंद जतन करा")
                     )
+                }
+                OutlinedButton(
+                    enabled = vm.confirmed && !vm.busy,
+                    onClick = { vm.saveVerifiedRecord() },
+                    shape = RoundedCornerShape(10.dp),
+                ) {
+                    Text(l.t("Save to timeline", "समयरेखा में सहेजें", "टाइमलाइनमध्ये जतन करा"))
                 }
                 if (vm.activeSpec == ModelSpec.MEDICAL && vm.scan?.image != null) {
                     TextButton(enabled = !vm.busy, onClick = vm::classifyPage) {

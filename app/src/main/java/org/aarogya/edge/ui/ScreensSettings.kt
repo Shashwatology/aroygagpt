@@ -94,6 +94,49 @@ fun HistoryScreen(vm: AppModel) {
                 }
             }
         }
+
+        EditorialHeading(l.t("Verified document timeline", "सत्यापित दस्तावेज़ समयरेखा", "पडताळलेल्या नोंदींची टाइमलाइन"))
+        val comparisons = vm.unitComparisons
+        if (comparisons.isNotEmpty()) {
+            QuietPanel(containerColor = c.sageSoft, borderColor = c.forest) {
+                SectionCaption(l.t("Matching-unit records (no extrapolation)", "समान इकाई तुलना (कोई पूर्वानुमान नहीं)", "समान एकक तुलना (अंदाज नाही)"))
+                comparisons.forEach { (metricKey, pts) ->
+                    HorizontalDivider(color = c.hairline)
+                    Text(metricKey, style = MaterialTheme.typography.titleSmall, color = c.forest)
+                    Text(pts.joinToString("  →  ") { it.value }, style = MaterialTheme.typography.bodyMedium, color = c.ink)
+                }
+            }
+        }
+        if (vm.verifiedRecords.isEmpty()) {
+            QuietPanel(containerColor = c.parchment) {
+                Text(
+                    l.t("No user-verified documents saved yet. Confirm OCR text and tap Save to timeline.", "अभी कोई सत्यापित दस्तावेज़ सहेजा नहीं गया है।", "अद्याप कोणतेही पडताळलेले कागदपत्र जतन झालेले नाही."),
+                    color = c.muted,
+                )
+            }
+        } else {
+            val fmt = remember { java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault()) }
+            vm.verifiedRecords.forEach { rec ->
+                QuietPanel {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            SectionCaption(fmt.format(java.util.Date(rec.timestampMs)))
+                            Text(rec.title, style = MaterialTheme.typography.titleMedium, color = c.ink)
+                        }
+                        TextButton(onClick = { vm.deleteVerifiedRecord(rec.id) }) {
+                            Text(l.t("Delete", "हटाएँ", "हटवा"))
+                        }
+                    }
+                    if (rec.labRows.isNotEmpty()) {
+                        rec.labRows.forEach { r ->
+                            Text("${r.name}: ${r.value} ${r.unit} (${r.range})", style = MaterialTheme.typography.bodySmall, color = c.forest)
+                        }
+                    } else {
+                        Text(rec.rawText.take(180), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -275,7 +318,7 @@ fun AboutScreen(vm: AppModel) {
     ScreenColumn {
         EditorialHeading(l.t("About & limitations", "जानकारी और सीमाएँ", "माहिती आणि मर्यादा"))
         QuietPanel {
-            Text("Aarogya Edge · v0.2.0-alpha", style = MaterialTheme.typography.titleLarge, color = c.ink)
+            Text("Aarogya Edge · v0.6.0-alpha", style = MaterialTheme.typography.titleLarge, color = c.ink)
             Text(
                 l.t(
                     "This application is an offline health education and medical document reading prototype. It is not a certified medical device and cannot diagnose conditions, interpret radiology scans, or prescribe medications.",

@@ -76,14 +76,39 @@ class OfflineTest {
         compose.onNodeWithText("Library · retrieved text").assertExists()
     }
     @Test fun navigationLibraryPrivacyAndHindiDevanagariWork() {
+        val dir = java.io.File(ctx.getExternalFilesDir(null), "evidence").apply { mkdirs() }
+        fun snap(name: String) {
+            runCatching {
+                val bmp = compose.onRoot().captureToImage().let { img ->
+                    val b = Bitmap.createBitmap(img.width, img.height, Bitmap.Config.ARGB_8888)
+                    val arr = IntArray(img.width * img.height)
+                    img.readPixels(arr)
+                    b.setPixels(arr, 0, img.width, 0, 0, img.width, img.height)
+                    b
+                }
+                java.io.File(dir, name).outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                bmp.recycle()
+            }
+        }
+        compose.waitForIdle()
+        snap("01_home_en.png")
         compose.onNodeWithText("Library").performClick()
         compose.onNodeWithText("Offline health library").assertExists()
+        compose.waitForIdle()
+        snap("02_library_en.png")
+        compose.onNodeWithText("Scan").performClick()
+        compose.waitForIdle()
+        snap("03_scanner_en.png")
         compose.onNodeWithText("More").performClick()
         compose.onNodeWithText("Privacy centre").performClick()
         compose.onNodeWithText("• INTERNET permission: Removed").assertExists()
+        compose.waitForIdle()
+        snap("04_privacy_centre.png")
         compose.onNodeWithText("Home").performClick()
         compose.onNodeWithText("हिन्दी").performClick()
-        compose.onNodeWithText("पूछें").assertExists()
+        compose.onAllNodesWithText("पूछें").onFirst().assertExists()
+        compose.waitForIdle()
+        snap("05_home_hi.png")
         compose.onNodeWithText("EN").performClick()
     }
 
@@ -108,9 +133,35 @@ class OfflineTest {
             c.drawText(text, x, 54f + idx * 52f, paint)
         }
         if (simulateBlur) {
-            val tiny = Bitmap.createScaledBitmap(base, width / 5, height / 5, true)
-            base.recycle()
-            return Bitmap.createScaledBitmap(tiny, width, height, true).also { tiny.recycle() }
+            // Apply genuine separable 5x5 average defocus blur (3 passes) so pixels smooth naturally
+            val w = base.width
+            val h = base.height
+            var src = IntArray(w * h)
+            var dst = IntArray(w * h)
+            base.getPixels(src, 0, w, 0, 0, w, h)
+            repeat(3) {
+                for (y in 0 until h) {
+                    val row = y * w
+                    for (x in 0 until w) {
+                        var rs = 0; var gs = 0; var bs = 0; var cnt = 0
+                        for (dy in -2..2) {
+                            val yy = (y + dy).coerceIn(0, h - 1)
+                            val rOff = yy * w
+                            for (dx in -2..2) {
+                                val p = src[rOff + (x + dx).coerceIn(0, w - 1)]
+                                rs += (p shr 16) and 0xFF
+                                gs += (p shr 8) and 0xFF
+                                bs += p and 0xFF
+                                cnt++
+                            }
+                        }
+                        dst[row + x] = Color.rgb(rs / cnt, gs / cnt, bs / cnt)
+                    }
+                }
+                val tmp = src; src = dst; dst = tmp
+            }
+            base.setPixels(src, 0, w, 0, 0, w, h)
+            return base
         }
         if (rotateDeg != 0f) {
             val m = Matrix().apply { postRotate(rotateDeg) }
@@ -121,8 +172,41 @@ class OfflineTest {
         return base
     }
 
+    private fun editDistance(a: String, b: String): Int {
+        val m = a.length; val n = b.length
+        val dp = IntArray(n + 1) { it }
+        for (i in 1..m) {
+            var prev = dp[0]; dp[0] = i
+            for (j in 1..n) {
+                val tmp = dp[j]
+                dp[j] = if (a[i - 1] == b[j - 1]) prev else 1 + minOf(prev, dp[j], dp[j - 1])
+                prev = tmp
+            }
+        }
+        return dp[n]
+    }
+
     @Test fun androidNativeDocumentIntelligenceBenchmark() = runBlocking {
         val reader = DocumentReader(ctx)
+        val outArr = org.json.JSONArray()
+        fun record(id: String, ref: String, hyp: String, qual: DocumentQualityReport, rowsCount: Int, expectedRows: Int, extra: String = "") {
+            val rc = ref.replace(Regex("\\s+"), " ").trim()
+            val hc = hyp.replace(Regex("\\s+"), " ").trim()
+            val cer = editDistance(rc, hc).toDouble() / maxOf(1, rc.length)
+            outArr.put(
+                org.json.JSONObject()
+                    .put("id", id)
+                    .put("cer", kotlin.math.round(cer * 10000.0) / 10000.0)
+                    .put("blurVariance", kotlin.math.round(qual.blurVariance * 100.0) / 100.0)
+                    .put("sharpness", qual.sharpness.name)
+                    .put("lighting", qual.lighting.name)
+                    .put("usableForOcr", qual.usableForOcr)
+                    .put("labParserRows", rowsCount)
+                    .put("expectedRows", expectedRows)
+                    .put("ocrText", hyp)
+                    .put("note", extra)
+            )
+        }
         val coreLines = listOf(
             "Hemoglobin 13.4 g/dL (12.0-15.5)" to 40f,
             "HbA1c 6.8 % (4.0-5.6)" to 40f,
@@ -130,12 +214,13 @@ class OfflineTest {
             "Creatinine 1.1 mg/dL (0.6-1.3)" to 40f,
             "Base Excess -1.2 mEq/L (-2.0-2.0)" to 40f,
         )
+        val coreRef = coreLines.joinToString("\n") { it.first }
         // 1. Clean single-column panel via real bundled Android ML Kit OCR
         val cleanBmp = renderLinesBitmap(coreLines)
         val (cleanText, cleanQual) = reader.readBitmapStructured(cleanBmp, Lang.EN)
         cleanBmp.recycle()
         val cleanRows = LabParser.extract(cleanText)
-        println("MLKIT_BENCH_CLEAN: usable=${cleanQual.usableForOcr} blurVar=${cleanQual.blurVariance} rows=${cleanRows.size}/5 text=${cleanText.replace('\n', '|')}")
+        record("MLKIT_clean_en", coreRef, cleanText, cleanQual, cleanRows.size, 5)
         assertTrue("Expected ML Kit clean rows >= 3, got ${cleanRows.size}: $cleanText", cleanRows.size >= 3)
 
         // 2. Rotated +4.5 deg panel
@@ -143,22 +228,22 @@ class OfflineTest {
         val (rotText, rotQual) = reader.readBitmapStructured(rotBmp, Lang.EN)
         rotBmp.recycle()
         val rotRows = LabParser.extract(rotText)
-        println("MLKIT_BENCH_ROT4: usable=${rotQual.usableForOcr} blurVar=${rotQual.blurVariance} rows=${rotRows.size}/5 text=${rotText.replace('\n', '|')}")
+        record("MLKIT_rot4_en", coreRef, rotText, rotQual, rotRows.size, 5)
 
-        // 3. Simulated defocus blur -> CV gate catches BLURRY before silent row drops
+        // 3. Separable 5x5 defocus blur -> CV gate catches BLURRY before silent row drops
         val blurBmp = renderLinesBitmap(coreLines, simulateBlur = true)
         val (blurText, blurQual) = reader.readBitmapStructured(blurBmp, Lang.EN)
         blurBmp.recycle()
         val blurRows = LabParser.extract(blurText)
-        println("MLKIT_BENCH_BLUR: sharpness=${blurQual.sharpness} usable=${blurQual.usableForOcr} blurVar=${blurQual.blurVariance} rows=${blurRows.size}/5")
-        assertFalse("Expected simulated blur to trigger unusable/blurry gate", blurQual.usableForOcr)
+        record("MLKIT_blur5x5_en", coreRef, blurText, blurQual, blurRows.size, 5)
+        assertFalse("Expected simulated blur to trigger unusable/blurry gate (var=${blurQual.blurVariance})", blurQual.usableForOcr)
 
         // 4. Low contrast (dark gray ink on muted gray paper)
-        val lowBmp = renderLinesBitmap(coreLines, bgColor = Color.rgb(175, 175, 175), fgColor = Color.rgb(125, 125, 125))
+        val lowBmp = renderLinesBitmap(coreLines, bgColor = Color.rgb(175, 175, 175), fgColor = Color.rgb(138, 138, 138))
         val (lowText, lowQual) = reader.readBitmapStructured(lowBmp, Lang.EN)
         lowBmp.recycle()
         val lowRows = LabParser.extract(lowText)
-        println("MLKIT_BENCH_LOWCONTRAST: lighting=${lowQual.lighting} spread=${lowQual.contrastSpread} rows=${lowRows.size}/5")
+        record("MLKIT_lowcontrast_en", coreRef, lowText, lowQual, lowRows.size, 5)
 
         // 5. Two-column table reconstructed by SpatialTableParser on real Android ML Kit line boxes
         val twoColBmp = Bitmap.createBitmap(1200, 260, Bitmap.Config.ARGB_8888).apply {
@@ -170,10 +255,11 @@ class OfflineTest {
             cv.drawText("Creatinine 1.1 mg/dL (0.6-1.3)", 30f, 150f, p)
             cv.drawText("Potassium 4.3 mEq/L (3.5-5.1)", 640f, 150f, p)
         }
+        val twoRef = "Hemoglobin 13.4 g/dL (12.0-15.5)\nSodium 140 mEq/L (135-145)\nCreatinine 1.1 mg/dL (0.6-1.3)\nPotassium 4.3 mEq/L (3.5-5.1)"
         val (twoText, twoQual) = reader.readBitmapStructured(twoColBmp, Lang.EN)
         twoColBmp.recycle()
         val twoRows = LabParser.extract(twoText)
-        println("MLKIT_BENCH_TWOCOL: usable=${twoQual.usableForOcr} rows=${twoRows.size}/4 text=${twoText.replace('\n', '|')}")
+        record("MLKIT_two_col_spatial_en", twoRef, twoText, twoQual, twoRows.size, 4)
         assertTrue("Expected two-column spatial rows >= 2, got ${twoRows.size}: $twoText", twoRows.size >= 2)
 
         // 6. Partial-row abstention test
@@ -184,10 +270,10 @@ class OfflineTest {
                 "Unknown Marker 99 (10-20)" to 40f,
             )
         )
-        val (partText, _) = reader.readBitmapStructured(partialBmp, Lang.EN)
+        val (partText, partQual) = reader.readBitmapStructured(partialBmp, Lang.EN)
         partialBmp.recycle()
         val partRows = LabParser.extract(partText)
-        println("MLKIT_BENCH_PARTIAL: rows=${partRows.size}/1 text=${partText.replace('\n', '|')}")
+        record("MLKIT_partial_abstention", "Hemoglobin 13.4 g/dL (12.0-15.5)", partText, partQual, partRows.size, 1)
         assertTrue(partRows.size <= 1)
 
         // 7. Mixed Devanagari + English numeric via merged recognizer
@@ -197,9 +283,11 @@ class OfflineTest {
                 "टीएसएच 4.8 uIU/mL (0.4-4.5)" to 40f,
             )
         )
-        val (hiText, _) = reader.readBitmapStructured(hiBmp, Lang.HI)
+        val (hiText, hiQual) = reader.readBitmapStructured(hiBmp, Lang.HI)
         hiBmp.recycle()
-        println("MLKIT_BENCH_DEVANAGARI: text=${hiText.replace('\n', '|')}")
+        record("MLKIT_devanagari_merged", "हिमोग्लोबिन 12.1 g/dL (12.0-15.5)\nटीएसएच 4.8 uIU/mL (0.4-4.5)", hiText, hiQual, LabParser.extract(hiText).size, 2)
+        val evDir = java.io.File(ctx.getExternalFilesDir(null), "evidence").apply { mkdirs() }
+        java.io.File(evDir, "mlkit_benchmark_android.json").writeText(outArr.toString(2))
         assertTrue(hiText.contains("12.1") || hiText.contains("हिमोग्लोबिन"))
     }
 }

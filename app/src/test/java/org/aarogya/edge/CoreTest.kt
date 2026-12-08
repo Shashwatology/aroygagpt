@@ -66,4 +66,39 @@ class CoreTest {
         assertEquals(ProviderState.OFFLINE_DISABLED, bhashini.state)
         assertNull(BhashiniOnlineAdapter(hasNetworkPermission = true, userId = "u", ulcaApiKey = "k").translate("hello", Lang.EN, Lang.HI))
     }
+
+    @Test fun topicParserExtractsExtendedMetadataAndAll40TopicsHaveUniqueUrls() {
+        val raw = """
+            [
+              {
+                "id": "gout",
+                "aliases": ["gout", "uric acid"],
+                "url": "https://medlineplus.gov/gout.html",
+                "terminology": "Monosodium urate crystal arthritis",
+                "care_seeking": "Seek evaluation for acute hot swollen joint.",
+                "related": ["kidney", "labs"],
+                "review_status": "unreviewed_curated_reference",
+                "license": "MedlinePlus public reference",
+                "en": ["Gout", "Gout body"],
+                "hi": ["गाउट", "गाउट विवरण"],
+                "mr": ["गाउट", "गाउट माहिती"]
+              }
+            ]
+        """.trimIndent()
+        val parsed = TopicParser.parseTopics(raw)
+        assertEquals(1, parsed.size)
+        assertEquals("Monosodium urate crystal arthritis", parsed.first().terminology)
+        assertEquals(listOf("kidney", "labs"), parsed.first().relatedIds)
+
+        val topicsFile = java.io.File("src/main/assets/topics.json")
+            .takeIf { it.exists() }
+            ?: java.io.File("app/src/main/assets/topics.json")
+        if (topicsFile.exists()) {
+            val bundle = TopicParser.parseTopics(topicsFile.readText())
+            assertEquals(40, bundle.size)
+            assertEquals(40, bundle.map { it.url }.toSet().size)
+            val termTopic = bundle.first { it.id == "terminology" }
+            assertFalse(termTopic.aliases.contains("acute"))
+        }
+    }
 }

@@ -43,7 +43,9 @@ jobs:
           ./gradlew --console=plain -PtestAbi=x86_64 :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
           timeout 240 adb wait-for-device
           timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 3; done'
-          adb shell input keyevent 82 || true
+          adb shell input keyevent 224 || true
+          adb shell wm dismiss-keyguard || true
+          adb shell svc power stayon true || true
           adb shell settings put global window_animation_scale 0 || true
           adb shell settings put global transition_animation_scale 0 || true
           adb shell settings put global animator_duration_scale 0 || true
@@ -51,10 +53,8 @@ jobs:
           test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
           mkdir -p "$RUNNER_TEMP/screenshots"
           adb install -r app/build/outputs/apk/debug/app-debug.apk
-          adb shell am start -W -n org.aarogya.edge/.MainActivity
-          sleep 3
-          adb exec-out screencap -p > "$RUNNER_TEMP/screenshots/01_home_en.png" || true
           ./gradlew --console=plain -PtestAbi=x86_64 :app:connectedDebugAndroidTest
+          adb pull /sdcard/Android/data/org.aarogya.edge/files/evidence "$RUNNER_TEMP/screenshots/" || true
       - name: Upload test reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4

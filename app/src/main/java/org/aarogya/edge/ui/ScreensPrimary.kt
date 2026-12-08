@@ -236,7 +236,7 @@ fun HomeScreen(vm: AppModel, onNavigate: (AppScreen) -> Unit) {
         ) {
             HomeTile(
                 title = l.t("Health library", "स्वास्थ्य पुस्तकालय", "आरोग्य ग्रंथालय"),
-                subtitle = l.t("${vm.topics.size} verified topics", "${vm.topics.size} विषय", "${vm.topics.size} विषय"),
+                subtitle = l.t("${vm.topics.size} health topics", "${vm.topics.size} विषय", "${vm.topics.size} विषय"),
                 glyph = LineGlyph.LIBRARY,
                 onClick = { onNavigate(AppScreen.LIBRARY) },
                 modifier = Modifier.weight(1f, fill = false).widthIn(min = 140.dp),

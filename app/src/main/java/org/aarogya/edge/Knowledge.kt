@@ -13,7 +13,17 @@ enum class Lang(val tag: String, val label: String) {
     fun t(en: String, hi: String, mr: String) = when (this) { EN -> en; HI -> hi; MR -> mr }
 }
 
-data class Topic(val id: String, val url: String, val aliases: List<String>, val copies: Map<Lang, Pair<String, String>>) {
+data class Topic(
+    val id: String,
+    val url: String,
+    val aliases: List<String>,
+    val copies: Map<Lang, Pair<String, String>>,
+    val terminology: String = "",
+    val careSeeking: String = "",
+    val relatedIds: List<String> = emptyList(),
+    val reviewStatus: String = "unreviewed_curated_reference",
+    val license: String = "MedlinePlus public reference (adapted offline summary)",
+) {
     fun title(lang: Lang) = copies.getValue(lang).first
     fun body(lang: Lang) = copies.getValue(lang).second
 }
@@ -40,6 +50,8 @@ object TopicParser {
         return List(rows.length()) { i ->
             val item = rows.getJSONObject(i)
             val aliases = item.getJSONArray("aliases")
+            val relArr = item.optJSONArray("related")
+            val related = if (relArr == null) emptyList() else List(relArr.length(), relArr::getString)
             Topic(
                 id = item.getString("id"),
                 url = item.getString("url"),
@@ -48,6 +60,11 @@ object TopicParser {
                     val copy = item.getJSONArray(lang.tag)
                     copy.getString(0) to copy.getString(1)
                 },
+                terminology = item.optString("terminology", ""),
+                careSeeking = item.optString("care_seeking", ""),
+                relatedIds = related,
+                reviewStatus = item.optString("review_status", "unreviewed_curated_reference"),
+                license = item.optString("license", "MedlinePlus public reference (adapted offline summary)"),
             )
         }
     }
@@ -87,19 +104,30 @@ class Knowledge(private val context: Context) : AutoCloseable {
         val tokens = words(query).distinct().filter { it.length > 1 }.take(40)
         if (tokens.isEmpty()) return emptyList()
         val exact = (" " + words(query).joinToString(" ") + " ")
-        val candidates = mutableListOf<Topic>()
+        val bm25Rank = mutableMapOf<Topic, Int>()
+        var idx = 0
         db.prepare("SELECT id FROM search WHERE search MATCH ? ORDER BY bm25(search)").use { statement ->
             statement.bindText(1, tokens.joinToString(" OR ") { "\"$it\"" })
             while (statement.step()) {
                 val id = statement.getText(0)
                 val topic = topics.first { it.id == id }
-                if (topic.aliases.any { exact.contains(" " + words(it).joinToString(" ") + " ") }) candidates.add(topic)
+                if (topic.aliases.any { exact.contains(" " + words(it).joinToString(" ") + " ") }) {
+                    bm25Rank.putIfAbsent(topic, idx++)
+                }
             }
         }
         val scores = ranker.scores(query)
-        return candidates
+        // Reciprocal Rank Fusion between SQLite FTS5 BM25 order and softmax-normalized ranker probability
+        val rawLogits = scores.values
+        val maxLogit = rawLogits.maxOrNull() ?: 0.0
+        val expSum = rawLogits.sumOf { kotlin.math.exp(it - maxLogit) }.coerceAtLeast(1e-9)
+        return bm25Rank.keys
             .distinctBy { it.url.trimEnd('/') }
-            .sortedByDescending { scores[it.id] ?: 0.0 }
+            .sortedByDescending { t ->
+                val rrf = 1.0 / ((bm25Rank[t] ?: 50) + 1.0)
+                val rankProb = scores[t.id]?.let { kotlin.math.exp(it - maxLogit) / expSum } ?: 0.0
+                rrf + rankProb
+            }
             .take(3)
     }
 
